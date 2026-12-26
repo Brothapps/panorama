@@ -22,7 +22,7 @@ final class PassthroughHost<V: View>: NSHostingView<V> {
     let model = AppModel(); var window: NSWindow!, view: GalaxyView!, tests: SelfTest?, bar: StatusBar?
     func applicationDidFinishLaunching(_ n: Notification) {
         do {
-            guard let dev = MTLCreateSystemDefaultDevice() else { throw NSError(domain: "Panorama", code: 2, userInfo: [NSLocalizedDescriptionKey: "Aquest Mac no és compatible amb Metal."]) }
+            guard let dev = MTLCreateSystemDefaultDevice() else { throw NSError(domain: "Panorama", code: 2, userInfo: [NSLocalizedDescriptionKey: L("Aquest Mac no és compatible amb Metal.")]) }
             view = GalaxyView(renderer: try Renderer(device: dev), model: model)
         } catch { let a = NSAlert(error: error); a.runModal(); NSApp.terminate(nil); return }
         model.view = view
@@ -56,17 +56,17 @@ final class PassthroughHost<V: View>: NSHostingView<V> {
     @objc func trash() { if !model.caring { model.trash() } }
     @objc func clean() { model.caring = true; model.care.enter(.clean) }
     @objc func rescan() { model.refresh() }
-    @objc func help() { model.say("Espai enlaira i aterra. Ratolí: dirigeix. W i S: velocitat. A i D: gira. Maj: bat les ales. X: frena. Q i E: tonell.", 12) }
+    @objc func help() { model.say(L("Espai enlaira i aterra. Ratolí: dirigeix. W i S: velocitat. A i D: gira. Maj: bat les ales. X: frena. Q i E: tonell."), 12) }
     private func buildMenu() {
         let main = NSMenu()
         func menu(_ t: String, _ items: [NSMenuItem]) { let i = NSMenuItem(), m = NSMenu(title: t); items.forEach { m.addItem($0) }; i.submenu = m; main.addItem(i) }
         func it(_ t: String, _ a: Selector?, _ k: String = "", _ mod: NSEvent.ModifierFlags = .command, mine: Bool = true) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); i.keyEquivalentModifierMask = mod; if mine { i.target = self }; return i }
-        menu("Panorama", [Links.shared.aboutItem, .separator(), it("Amaga Panorama", #selector(NSApplication.hide(_:)), "h", mine: false), it("Surt de Panorama", #selector(NSApplication.terminate(_:)), "q", mine: false)])
-        menu("Fitxer", [it("Obre una carpeta…", #selector(openFolder), "o"), it("Torna a escanejar", #selector(rescan), "r", [.command, .shift]), .separator(), it("Obre l'element", #selector(openItem), "\u{F701}"), it("Vista Ràpida", #selector(quick), "y"), it("Mostra al Finder", #selector(reveal), "r"), it("Mou a la Paperera", #selector(trash), "\u{8}"), .separator(), it("Tanca la finestra", #selector(NSWindow.performClose(_:)), "w", mine: false)])
-        menu("Edició", [it("Retalla", #selector(NSText.cut(_:)), "x", mine: false), it("Copia", #selector(NSText.copy(_:)), "c", mine: false), it("Enganxa", #selector(NSText.paste(_:)), "v", mine: false), it("Selecciona-ho tot", #selector(NSText.selectAll(_:)), "a", mine: false), .separator(), it("Cerca", #selector(find), "f")])
-        menu("Vista", [it("Neteja", #selector(clean), "n"), it("Enrere", #selector(back), "["), it("Vola com un ocell", #selector(fly), "b")])
-        menu("Finestra", [it("Minimitza", #selector(NSWindow.performMiniaturize(_:)), "m", mine: false), it("Pantalla completa", #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control], mine: false)])
-        menu("Ajuda", [it("Com es vola", #selector(help), "?"), .separator()] + Links.shared.items)
+        menu("Panorama", [Links.shared.aboutItem, .separator(), it(L("Amaga Panorama"), #selector(NSApplication.hide(_:)), "h", mine: false), it(L("Surt de Panorama"), #selector(NSApplication.terminate(_:)), "q", mine: false)])
+        menu(L("Fitxer"), [it(L("Obre una carpeta…"), #selector(openFolder), "o"), it(L("Torna a escanejar"), #selector(rescan), "r", [.command, .shift]), .separator(), it(L("Obre l'element"), #selector(openItem), "\u{F701}"), it(L("Vista Ràpida"), #selector(quick), "y"), it(L("Mostra al Finder"), #selector(reveal), "r"), it(L("Mou a la Paperera"), #selector(trash), "\u{8}"), .separator(), it(L("Tanca la finestra"), #selector(NSWindow.performClose(_:)), "w", mine: false)])
+        menu(L("Edició"), [it(L("Retalla"), #selector(NSText.cut(_:)), "x", mine: false), it(L("Copia"), #selector(NSText.copy(_:)), "c", mine: false), it(L("Enganxa"), #selector(NSText.paste(_:)), "v", mine: false), it(L("Selecciona-ho tot"), #selector(NSText.selectAll(_:)), "a", mine: false), .separator(), it(L("Cerca"), #selector(find), "f")])
+        menu(L("Vista"), [it(L("Neteja"), #selector(clean), "n"), it(L("Enrere"), #selector(back), "["), it(L("Vola com un ocell"), #selector(fly), "b")])
+        menu(L("Finestra"), [it(L("Minimitza"), #selector(NSWindow.performMiniaturize(_:)), "m", mine: false), it(L("Pantalla completa"), #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control], mine: false)])
+        menu(L("Ajuda"), [it(L("Com es vola"), #selector(help), "?"), .separator()] + Links.shared.items)
         NSApp.mainMenu = main
     }
 }

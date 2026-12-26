@@ -75,47 +75,47 @@ final class Projects: @unchecked Sendable {
     }
 
     // ── Apps and tools ──
-    private static let tools: [String: String] = [".ollama": "Ollama", ".codex": "Codex", ".claude": "Claude Code", ".gradle": "Gradle", ".npm": "npm", ".expo": "Expo", ".cocoapods": "CocoaPods", ".cargo": "Rust", ".rustup": "Rust", ".bun": "Bun", ".pnpm-store": "pnpm", ".docker": "Docker", ".vscode": "VS Code", ".cursor": "Cursor", ".nvm": "Node.js", ".android": "Android", ".Trash": "Paperera"]
-    private static let places: [String: String] = ["Downloads": "Baixades", "Documents": "Documents", "Desktop": "Escriptori", "Movies": "Vídeos", "Music": "Música", "Pictures": "Imatges", "Applications": "Aplicacions", "Public": "Pública"]
+    private static let tools: [String: String] = [".ollama": "Ollama", ".codex": "Codex", ".claude": "Claude Code", ".gradle": "Gradle", ".npm": "npm", ".expo": "Expo", ".cocoapods": "CocoaPods", ".cargo": "Rust", ".rustup": "Rust", ".bun": "Bun", ".pnpm-store": "pnpm", ".docker": "Docker", ".vscode": "VS Code", ".cursor": "Cursor", ".nvm": "Node.js", ".android": "Android", ".Trash": L("Paperera")]
+    private static let places: [String: String] = ["Downloads": L("Baixades"), "Documents": L("Documents"), "Desktop": L("Escriptori"), "Movies": L("Vídeos"), "Music": L("Música"), "Pictures": L("Imatges"), "Applications": L("Aplicacions"), "Public": L("Pública")]
     private static func plain(_ s: String) -> String {      // com.google.Chrome → Chrome
         let p = s.split(separator: "."); let n = p.count >= 3 && ["com", "org", "net", "io", "app", "dev", "group"].contains(p[0]) ? String(p[p[0] == "group" && p.count > 3 ? 3 : 2]) : s; return n.prefix(1).uppercased() + n.dropFirst()
     }
     private func owner(_ i: Int) -> String {
         let full = t.path(i), c = full.split(separator: "/").map(String.init); func after(_ s: String) -> String? { c.firstIndex(of: s).flatMap { $0 + 1 < c.count ? c[$0 + 1] : nil } }
-        if let a = c.first(where: { $0.hasSuffix(".avd") }) { return "Emulador d'Android · " + a.dropLast(4).replacingOccurrences(of: "_", with: " ") }
+        if let a = c.first(where: { $0.hasSuffix(".avd") }) { return L("Emulador d'Android · \(a.dropLast(4).replacingOccurrences(of: "_", with: " "))") }
         if c.contains("CoreSimulator") {
-            if let u = after("Devices"), let r = c.firstIndex(of: "Devices"), let d = NSDictionary(contentsOfFile: "/" + c[0...r].joined(separator: "/") + "/" + u + "/device.plist"), let n = d["name"] as? String { return "Simulador · " + n }
-            return "Simulador d'iOS"
+            if let u = after("Devices"), let r = c.firstIndex(of: "Devices"), let d = NSDictionary(contentsOfFile: "/" + c[0...r].joined(separator: "/") + "/" + u + "/device.plist"), let n = d["name"] as? String { return L("Simulador · \(n)") }
+            return L("Simulador d'iOS")
         }
-        if let r = c.first(where: { $0.hasSuffix("SimulatorRuntime") }) { return "Simulador · " + (r.contains("watchOS") ? "watchOS" : r.contains("appleTV") || r.contains("tvOS") ? "tvOS" : r.contains("xrOS") ? "visionOS" : "iOS") }
+        if let r = c.first(where: { $0.hasSuffix("SimulatorRuntime") }) { let s = r.contains("watchOS") ? "watchOS" : r.contains("appleTV") || r.contains("tvOS") ? "tvOS" : r.contains("xrOS") ? "visionOS" : "iOS"; return L("Simulador · \(s)") }
         if let d = after("DerivedData") { return "Xcode · " + (d.lastIndex(of: "-").map { String(d[..<$0]) } ?? d) }
         if c.contains("Xcode.app") || full.contains("/Library/Developer/") { return "Xcode" }
         if full.hasPrefix(home + "/.local/share/claude") { return "Claude Code" }
         if full.hasPrefix(home + "/."), let f = full.dropFirst(home.count + 1).split(separator: "/").first, let n = Self.tools[String(f)] { return n }
-        if let a = c.first(where: { $0.contains(".app") && ($0.hasSuffix(".app") || $0.hasSuffix(".app.bundle")) }) { let n = a.components(separatedBy: ".app")[0]; return n + (c.contains { $0.contains("code_sign_clone") } ? " · còpia temporal" : "") }
-        if let k = c.first(where: { $0.hasSuffix(".code_sign_clone") }) { return Self.plain(k) + " · còpies temporals" }
+        if let a = c.first(where: { $0.contains(".app") && ($0.hasSuffix(".app") || $0.hasSuffix(".app.bundle")) }) { let n = a.components(separatedBy: ".app")[0]; return c.contains { $0.contains("code_sign_clone") } ? L("\(n) · còpia temporal") : n }
+        if let k = c.first(where: { $0.hasSuffix(".code_sign_clone") }) { return L("\(Self.plain(k)) · còpies temporals") }
         if c.contains("Homebrew") || full.hasPrefix("/opt/homebrew") { return "Homebrew" }
         let h = home.split(separator: "/").map(String.init)
         if c.count > h.count, Array(c.prefix(h.count)) == h {
             let r = Array(c.dropFirst(h.count))
             if let n = Self.tools[r[0]] { return n }
-            if [".cache", ".local", ".config"].contains(r[0]) { let s = r.dropFirst().first { !["share", "state", "lib", "bin"].contains($0) }; return s.map(Self.plain) ?? "Eines" }
+            if [".cache", ".local", ".config"].contains(r[0]) { let s = r.dropFirst().first { !["share", "state", "lib", "bin"].contains($0) }; return s.map(Self.plain) ?? L("Eines") }
             if r[0].hasPrefix(".") { return Self.plain(String(r[0].dropFirst())) }
-            if r[0] == "Library" { if r.count > 1, r[1] == "Android" { return "Android SDK" }; if r.count > 2, ["Application Support", "Caches", "Containers", "Group Containers", "Logs"].contains(r[1]) { return Self.plain(r[2]) }; return "Biblioteca" }
+            if r[0] == "Library" { if r.count > 1, r[1] == "Android" { return "Android SDK" }; if r.count > 2, ["Application Support", "Caches", "Containers", "Group Containers", "Logs"].contains(r[1]) { return Self.plain(r[2]) }; return L("Biblioteca") }
             if let p = Self.places[r[0]] { return p }
-            return r.count > 1 || t.isDir(i) ? r[0] : "La meva carpeta"
+            return r.count > 1 || t.isDir(i) ? r[0] : L("La meva carpeta")
         }
         if full.hasPrefix("/Volumes/"), c.count > 1 { return c[1] }
-        if full.hasPrefix("/Applications") { return "Aplicacions" }
-        if full.hasPrefix("/Users") { return "Usuaris" }
-        if full.hasPrefix("/private/tmp") || full.hasPrefix("/private/var/folders") { return "Fitxers temporals" }
+        if full.hasPrefix("/Applications") { return L("Aplicacions") }
+        if full.hasPrefix("/Users") { return L("Usuaris") }
+        if full.hasPrefix("/private/tmp") || full.hasPrefix("/private/var/folders") { return L("Fitxers temporals") }
         if c.isEmpty || full == "/" || Self.system.contains(c[0]) { return "macOS" }
-        return c.dropLast().last ?? "Disc"
+        return c.dropLast().last ?? L("Disc")
     }
 
     private func work(_ i: Int) -> Tag {
         let line = Array(t.ancestors(i).reversed())
-        if t.isDir(i), gathers(i), !isProject(i) { return Tag(name: "Carpeta de projectes", project: false) }
+        if t.isDir(i), gathers(i), !isProject(i) { return Tag(name: L("Carpeta de projectes"), project: false) }
         if let p = findProject(line) { return Tag(name: p, project: true) }
         for d in line where t.isDir(d) { let n = t.name(d); if n.hasPrefix("-"), let p = decode(n) { return Tag(name: p, project: true) } }
         if line.contains(where: { t.name($0).hasPrefix("worktree") }), let p = worktree(line) { return Tag(name: p, project: true) }

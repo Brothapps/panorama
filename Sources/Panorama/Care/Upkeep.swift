@@ -3,19 +3,19 @@ import SwiftUI
 
 struct Chore: Identifiable { let id: String, title: String, about: String, icon: String, admin: Bool, script: String
     static func all(_ p: Place) -> [Chore] {
-        var o = [Chore(id: "dns", title: "Refresca les adreces d'internet", about: "Si una web no carrega i les altres sí. Buida la memòria DNS.", icon: "network", admin: true, script: "/usr/bin/dscacheutil -flushcache; /usr/bin/killall -HUP mDNSResponder"),
-            Chore(id: "spotlight", title: "Refés l'índex de Spotlight", about: "Si la cerca no troba fitxers que hi són. Durant una estona el Mac anirà més carregat.", icon: "magnifyingglass", admin: true, script: "/usr/bin/mdutil -E /System/Volumes/Data"),
-            Chore(id: "snapshots", title: "Aprima les còpies locals de Time Machine", about: "Demana a macOS que tregui instantànies antigues del disc. No toca el disc de còpies.", icon: "clock.arrow.circlepath", admin: true, script: "/usr/bin/tmutil thinlocalsnapshots / 50000000000 4"),
-            Chore(id: "permissions", title: "Repara els permisos de la teva carpeta", about: "Només si no pots obrir o desar fitxers teus.", icon: "lock.open.fill", admin: true, script: "/usr/sbin/diskutil resetUserPermissions / \(getuid())"),
-            Chore(id: "openwith", title: "Refés el menú «Obre amb»", about: "Si hi surten apps repetides o que ja no tens.", icon: "contextualmenu.and.cursorarrow", admin: false, script: "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -r -domain local -domain user"),
-            Chore(id: "mail", title: "Compacta l'índex del Mail", about: "Pot fer més ràpida la cerca al Mail. Cal tenir-lo tancat.", icon: "envelope.fill", admin: false, script: "for f in \(Look.quote(p.lib + "/Mail"))/V*/MailData/Envelope\\ Index; do [ -f \"$f\" ] || exit 3; /usr/bin/sqlite3 \"$f\" vacuum || exit 1; done"),
-            Chore(id: "ram", title: "Buida la memòria inactiva", about: "Rarament cal: macOS ja la gestiona sol, i just després pot anar més lent.", icon: "memorychip.fill", admin: true, script: "/usr/sbin/purge")]
-        if Look.exists("/usr/sbin/periodic") { o.append(Chore(id: "periodic", title: "Executa els manteniments periòdics", about: "Els que macOS fa cada dia, setmana i mes.", icon: "calendar", admin: true, script: "/usr/sbin/periodic daily weekly monthly")) }; return o
+        var o = [Chore(id: "dns", title: L("Refresca les adreces d'internet"), about: L("Si una web no carrega i les altres sí. Buida la memòria DNS."), icon: "network", admin: true, script: "/usr/bin/dscacheutil -flushcache; /usr/bin/killall -HUP mDNSResponder"),
+            Chore(id: "spotlight", title: L("Refés l'índex de Spotlight"), about: L("Si la cerca no troba fitxers que hi són. Durant una estona el Mac anirà més carregat."), icon: "magnifyingglass", admin: true, script: "/usr/bin/mdutil -E /System/Volumes/Data"),
+            Chore(id: "snapshots", title: L("Aprima les còpies locals de Time Machine"), about: L("Demana a macOS que tregui instantànies antigues del disc. No toca el disc de còpies."), icon: "clock.arrow.circlepath", admin: true, script: "/usr/bin/tmutil thinlocalsnapshots / 50000000000 4"),
+            Chore(id: "permissions", title: L("Repara els permisos de la teva carpeta"), about: L("Només si no pots obrir o desar fitxers teus."), icon: "lock.open.fill", admin: true, script: "/usr/sbin/diskutil resetUserPermissions / \(getuid())"),
+            Chore(id: "openwith", title: L("Refés el menú «Obre amb»"), about: L("Si hi surten apps repetides o que ja no tens."), icon: "contextualmenu.and.cursorarrow", admin: false, script: "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -r -domain local -domain user"),
+            Chore(id: "mail", title: L("Compacta l'índex del Mail"), about: L("Pot fer més ràpida la cerca al Mail. Cal tenir-lo tancat."), icon: "envelope.fill", admin: false, script: "for f in \(Look.quote(p.lib + "/Mail"))/V*/MailData/Envelope\\ Index; do [ -f \"$f\" ] || exit 3; /usr/bin/sqlite3 \"$f\" vacuum || exit 1; done"),
+            Chore(id: "ram", title: L("Buida la memòria inactiva"), about: L("Rarament cal: macOS ja la gestiona sol, i just després pot anar més lent."), icon: "memorychip.fill", admin: true, script: "/usr/sbin/purge")]
+        if Look.exists("/usr/sbin/periodic") { o.append(Chore(id: "periodic", title: L("Executa els manteniments periòdics"), about: L("Els que macOS fa cada dia, setmana i mes."), icon: "calendar", admin: true, script: "/usr/sbin/periodic daily weekly monthly")) }; return o
     }
     /// nil when it went well
     func run() -> String? {
-        if id == "mail", !NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.mail").isEmpty { return "Tanca el Mail i torna-ho a provar." }
-        let r = admin ? Look.admin(script) : Look.run("/bin/sh", ["-c", script], seconds: 300); return r.code == 0 ? nil : r.code == -128 ? "Has cancel·lat la contrasenya." : r.code == 3 ? "Cal l'accés complet al disc, o no fas servir el Mail." : "No ha funcionat: " + String(r.out.suffix(120))
+        if id == "mail", !NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.mail").isEmpty { return L("Tanca el Mail i torna-ho a provar.") }
+        let r = admin ? Look.admin(script) : Look.run("/bin/sh", ["-c", script], seconds: 300); return r.code == 0 ? nil : r.code == -128 ? L("Has cancel·lat la contrasenya.") : r.code == 3 ? L("Cal l'accés complet al disc, o no fas servir el Mail.") : L("No ha funcionat: \(String(r.out.suffix(120)))")
     }
 }
 

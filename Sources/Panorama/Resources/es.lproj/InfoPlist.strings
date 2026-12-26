@@ -1,0 +1,6 @@
+NSDesktopFolderUsageDescription = "Para medir los archivos y mostrarlos como estrellas.";
+NSDocumentsFolderUsageDescription = "Para medir los archivos y mostrarlos como estrellas.";
+NSDownloadsFolderUsageDescription = "Para medir los archivos y mostrarlos como estrellas.";
+NSRemovableVolumesUsageDescription = "Para medir los archivos y mostrarlos como estrellas.";
+NSNetworkVolumesUsageDescription = "Para medir los archivos y mostrarlos como estrellas.";
+NSAppleEventsUsageDescription = "Para ver las pestañas abiertas de los navegadores y cerrar las que elijas.";

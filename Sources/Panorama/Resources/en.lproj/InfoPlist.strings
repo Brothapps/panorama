@@ -1,0 +1,6 @@
+NSDesktopFolderUsageDescription = "To measure your files and show them as stars.";
+NSDocumentsFolderUsageDescription = "To measure your files and show them as stars.";
+NSDownloadsFolderUsageDescription = "To measure your files and show them as stars.";
+NSRemovableVolumesUsageDescription = "To measure your files and show them as stars.";
+NSNetworkVolumesUsageDescription = "To measure your files and show them as stars.";
+NSAppleEventsUsageDescription = "To list the open tabs of your browsers and close the ones you choose.";

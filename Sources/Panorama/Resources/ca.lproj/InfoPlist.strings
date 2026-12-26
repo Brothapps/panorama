@@ -1,0 +1,6 @@
+NSDesktopFolderUsageDescription = "Per mesurar els fitxers i mostrar-los com a estrelles.";
+NSDocumentsFolderUsageDescription = "Per mesurar els fitxers i mostrar-los com a estrelles.";
+NSDownloadsFolderUsageDescription = "Per mesurar els fitxers i mostrar-los com a estrelles.";
+NSRemovableVolumesUsageDescription = "Per mesurar els fitxers i mostrar-los com a estrelles.";
+NSNetworkVolumesUsageDescription = "Per mesurar els fitxers i mostrar-los com a estrelles.";
+NSAppleEventsUsageDescription = "Per veure les pestanyes obertes dels navegadors i tancar les que triïs.";

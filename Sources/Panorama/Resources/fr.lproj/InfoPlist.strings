@@ -1,0 +1,6 @@
+NSDesktopFolderUsageDescription = "Pour mesurer vos fichiers et les afficher comme des étoiles.";
+NSDocumentsFolderUsageDescription = "Pour mesurer vos fichiers et les afficher comme des étoiles.";
+NSDownloadsFolderUsageDescription = "Pour mesurer vos fichiers et les afficher comme des étoiles.";
+NSRemovableVolumesUsageDescription = "Pour mesurer vos fichiers et les afficher comme des étoiles.";
+NSNetworkVolumesUsageDescription = "Pour mesurer vos fichiers et les afficher comme des étoiles.";
+NSAppleEventsUsageDescription = "Pour voir les onglets ouverts des navigateurs et fermer ceux que vous choisissez.";

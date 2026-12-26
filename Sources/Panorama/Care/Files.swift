@@ -18,7 +18,7 @@ enum Files {
     }
     static func large(_ p: Place, min: UInt64 = 100_000_000) -> [Find] {
         var o: [Find] = []; walk(p.home, min: min, projects: true) { i in let old = i.used.timeIntervalSinceNow < -365 * 86_400, b = Look.own(i.path, i.alloc); if b == 0 { return }
-            o.append(Find(path: i.path, group: old ? .old : .large, name: (i.path as NSString).lastPathComponent, note: old ? "Sense obrir des del " + Junk.day(i.used) : "", bytes: b, picked: false, how: .trash, date: i.used)) }
+            o.append(Find(path: i.path, group: old ? .old : .large, name: (i.path as NSString).lastPathComponent, note: old ? L("Sense obrir des del \(Junk.day(i.used))") : "", bytes: b, picked: false, how: .trash, date: i.used)) }
         return o.sorted { $0.bytes > $1.bytes }
     }
     private static func print(_ f: String, whole: Bool, _ size: UInt64) -> Data? {
@@ -31,12 +31,12 @@ enum Files {
         var by: [String: [Item]] = [:]; for (i, x) in all.enumerated() { if let d = p[i] { by["\(x.size)" + d.base64EncodedString(), default: []].append(x) } }; o = by.values.filter { $0.count > 1 }; return o
     }
     /// The one that stays: outside Downloads, not called "copy", then the oldest.
-    private static func bad(_ i: Item) -> Int { let n = (i.path as NSString).lastPathComponent.lowercased(); return (i.path.contains("/Downloads/") ? 2 : 0) + (n.contains("copy") || n.contains("còpia") || n.contains("copia") || n.range(of: #"\(\d+\)|[ _-]\d\.[a-z0-9]+$"#, options: .regularExpression) != nil ? 1 : 0) }
+    private static func bad(_ i: Item) -> Int { let n = (i.path as NSString).lastPathComponent.lowercased(); return (i.path.contains("/Downloads/") ? 2 : 0) + (["copy", "còpia", "copia", "copie", "kopie", "コピー"].contains { n.contains($0) } || n.range(of: #"\(\d+\)|[ _-]\d\.[a-z0-9]+$"#, options: .regularExpression) != nil ? 1 : 0) }
     private static func best(_ g: [Item]) -> Item { return g.min { (bad($0), $0.made, $0.path) < (bad($1), $1.made, $1.path) }! }
     static func duplicates(_ p: Place, min: UInt64 = 500_000) -> [Find] {
         var by: [UInt64: [Item]] = [:]; walk(p.home, min: min) { by[$0.size, default: []].append($0) }; let g = split(split(by.values.filter { $0.count > 1 }, whole: false), whole: true)
         // Copies that already share their data on disk (APFS clones) would give nothing back
-        return g.flatMap { s -> [Find] in let k = best(s); return s.filter { $0.path != k.path }.compactMap { i in let b = Look.own(i.path, i.alloc); return b < 100_000 ? nil : Find(path: i.path, group: .duplicates, name: (i.path as NSString).lastPathComponent, note: "Es queda la de " + short(k.path, p), bytes: b, picked: bad(i) > 0, how: .trash, twin: k.path) } }.sorted { $0.bytes > $1.bytes }
+        return g.flatMap { s -> [Find] in let k = best(s); return s.filter { $0.path != k.path }.compactMap { i in let b = Look.own(i.path, i.alloc); return b < 100_000 ? nil : Find(path: i.path, group: .duplicates, name: (i.path as NSString).lastPathComponent, note: L("Es queda la de \(short(k.path, p))"), bytes: b, picked: bad(i) > 0, how: .trash, twin: k.path) } }.sorted { $0.bytes > $1.bytes }
     }
     static func short(_ f: String, _ p: Place) -> String { let d = (f as NSString).deletingLastPathComponent; return d.hasPrefix(p.home) ? "~" + d.dropFirst(p.home.count) : d }
 
@@ -53,12 +53,12 @@ enum Files {
         var used = Set<Int>(), o: [Find] = [], seen: [Int: VNFeaturePrintObservation] = [:]; func eye(_ k: Int) -> VNFeaturePrintObservation? { if let x = seen[k] { return x }; let x = feature(ph[k].image); seen[k] = x; return x }
         for a in ph.indices where !used.contains(a) { for b in (a + 1)..<max(a + 1, ph.count) where !used.contains(b) && (ph[a].bits ^ ph[b].bits).nonzeroBitCount <= 10 && abs(ph[a].ratio - ph[b].ratio) < 0.03 {
             guard let x = eye(a), let y = eye(b) else { continue }; var d: Float = 9; try? x.computeDistance(&d, to: y); if d > 0.32 { continue }; used.insert(b); used.insert(a); let n = Look.own(ph[b].i.path, ph[b].i.alloc)
-            if n > 0 { o.append(Find(path: ph[b].i.path, group: .similar, name: (ph[b].i.path as NSString).lastPathComponent, note: "S'assembla a " + (ph[a].i.path as NSString).lastPathComponent, bytes: n, picked: false, how: .trash, twin: ph[a].i.path)) } } }
+            if n > 0 { o.append(Find(path: ph[b].i.path, group: .similar, name: (ph[b].i.path as NSString).lastPathComponent, note: L("S'assembla a \((ph[a].i.path as NSString).lastPathComponent)"), bytes: n, picked: false, how: .trash, twin: ph[a].i.path)) } } }
         return o.sorted { $0.bytes > $1.bytes }
     }
     /// Files that are also in iCloud, Drive, Dropbox or OneDrive and take up room here.
     static func cloud(_ p: Place) -> [Find] {
-        var o: [Find] = []; for r in [p.lib + "/Mobile Documents/com~apple~CloudDocs"] + Look.kids(p.lib + "/CloudStorage") { let n = r.contains("Mobile Documents") ? "iCloud Drive" : (r as NSString).lastPathComponent.split(separator: "-").first.map(String.init) ?? "Núvol"
+        var o: [Find] = []; for r in [p.lib + "/Mobile Documents/com~apple~CloudDocs"] + Look.kids(p.lib + "/CloudStorage") { let n = r.contains("Mobile Documents") ? "iCloud Drive" : (r as NSString).lastPathComponent.split(separator: "-").first.map(String.init) ?? L("Núvol")
             walk(r, min: 5_000_000, projects: true) { i in if r.contains("Mobile Documents"), (try? URL(fileURLWithPath: i.path).resourceValues(forKeys: [.ubiquitousItemIsUploadedKey]))?.ubiquitousItemIsUploaded != true, !p.fake { return }; o.append(Find(path: i.path, group: .cloud, name: (i.path as NSString).lastPathComponent, note: n, bytes: i.alloc, picked: false, how: .evict, date: i.used)) } }
         return o.sorted { $0.bytes > $1.bytes }
     }

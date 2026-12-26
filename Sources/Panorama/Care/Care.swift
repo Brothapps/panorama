@@ -3,7 +3,7 @@ import SwiftUI
 
 @MainActor final class Care: ObservableObject {
     enum Page: String, CaseIterable, Identifiable { case clean, files, apps, startup, privacy, tabs, mail, upkeep, state; var id: String { rawValue }
-        var title: String { switch self { case .clean: "Neteja"; case .files: "Fitxers"; case .apps: "Apps"; case .startup: "Arrencada"; case .privacy: "Privacitat"; case .tabs: "Pestanyes"; case .mail: "Correu"; case .upkeep: "Manteniment"; case .state: "Estat del Mac" } }
+        var title: String { switch self { case .clean: L("Neteja"); case .files: L("Fitxers"); case .apps: L("Apps"); case .startup: L("Arrencada"); case .privacy: L("Privacitat"); case .tabs: L("Pestanyes"); case .mail: L("Correu"); case .upkeep: L("Manteniment"); case .state: L("Estat del Mac") } }
         var icon: String { switch self { case .clean: "sparkles"; case .files: "doc.on.doc.fill"; case .apps: "square.grid.2x2.fill"; case .startup: "power"; case .privacy: "hand.raised.fill"; case .tabs: "rectangle.stack.fill"; case .mail: "envelope.fill"; case .upkeep: "wrench.and.screwdriver.fill"; case .state: "waveform.path.ecg" } }
         var tint: Int { switch self { case .clean: 4; case .files: 3; case .apps: 1; case .startup: 5; case .privacy: 2; case .tabs: 0; case .mail: 4; case .upkeep: 3; case .state: 5 } }
         var groups: [Group] { switch self { case .clean: [.appCache, .toolCache, .aiJunk, .xcode, .logs, .trash, .installers, .mail, .broken, .leftovers, .languages, .halves, .aiModels, .backups, .system, .users]; case .files: [.duplicates, .similar, .old, .large, .downloads, .cloud]; case .privacy: [.history, .cookies, .recents, .wifi]; default: [] } } }
@@ -61,8 +61,8 @@ import SwiftUI
     /// What cannot be brought back, in words, before doing it.
     func warnings(_ p: Page) -> [String] {
         let l = picked(p); var o: [String] = []; func n(_ g: Group) -> Int { l.filter { $0.group == g }.count }
-        if n(.system) + n(.users) > 0 { o.append("Els elements del sistema s'esborren de seguida, amb la teva contrasenya.") }; if n(.cloud) > 0 { o.append("Els fitxers del núvol es tornaran a baixar quan els obris.") }; if n(.wifi) > 0 { o.append("El Mac oblidarà \(n(.wifi) == 1 ? "una xarxa Wi-Fi" : "\(n(.wifi)) xarxes Wi-Fi").") }; if l.contains(where: { $0.group == .history && $0.name == "Firefox" }) { o.append("L'historial de Firefox no es pot recuperar.") }
-        if n(.cookies) > 0 { o.append("Hauràs de tornar a entrar als webs.") }; if n(.backups) > 0 { o.append("Sense la còpia no podràs restaurar l'iPhone des d'aquest Mac.") }; if n(.aiModels) > 0 { o.append("Hauràs de tornar a baixar els models d'IA.") }; return o
+        if n(.system) + n(.users) > 0 { o.append(L("Els elements del sistema s'esborren de seguida, amb la teva contrasenya.")) }; if n(.cloud) > 0 { o.append(L("Els fitxers del núvol es tornaran a baixar quan els obris.")) }; if n(.wifi) > 0 { o.append(n(.wifi) == 1 ? L("El Mac oblidarà una xarxa Wi-Fi.") : L("El Mac oblidarà \(n(.wifi)) xarxes Wi-Fi.")) }; if l.contains(where: { $0.group == .history && $0.name == "Firefox" }) { o.append(L("L'historial de Firefox no es pot recuperar.")) }
+        if n(.cookies) > 0 { o.append(L("Hauràs de tornar a entrar als webs.")) }; if n(.backups) > 0 { o.append(L("Sense la còpia no podràs restaurar l'iPhone des d'aquest Mac.")) }; if n(.aiModels) > 0 { o.append(L("Hauràs de tornar a baixar els models d'IA.")) }; return o
     }
 
     // ── Cleaning ──
@@ -76,7 +76,7 @@ import SwiftUI
             let out = await Task.detached(priority: .userInitiated) { () -> (gone: [Gone], why: [String]) in
                 let r = Remover(place); var g: [Gone] = [], bad: [String] = []; let admin = l.filter { $0.how == .admin }
                 for (i, f) in l.enumerated() where f.how != .admin { if i % 8 == 0 || f.bytes > 50_000_000 { let k = Double(i) / all, n = f.name; Task { @MainActor in if self.working != nil { self.working = k; self.workingOn = n } } }
-                    if keepNow.contains(where: { $0 == f.path || $0.hasPrefix(f.path + "/") }) { bad.append("\(f.name): és la còpia que es queda"); continue }
+                    if keepNow.contains(where: { $0 == f.path || $0.hasPrefix(f.path + "/") }) { bad.append(L("\(f.name): és la còpia que es queda")); continue }
                     do { g.append(try r.remove(f)) } catch { bad.append("\(f.name): \((error as? Refused)?.why ?? error.localizedDescription)") } }
                 if !admin.isEmpty { let a = r.removeAsAdmin(admin); if a.ok { g += admin.map { Gone(find: $0, now: "", slot: nil) } } else { bad.append(a.why) } }
                 return (g, bad)
@@ -90,11 +90,11 @@ import SwiftUI
     /// The minute is over (or the app closes): what was waiting is deleted for good. What went to the Trash stays there.
     func settle() {
         later?.cancel(); later = nil; let l = gone.filter { $0.slot != nil }; let freed = gone.filter { $0.find.how != .trash }.reduce(0) { $0 + $1.find.bytes }; guard !gone.isEmpty else { return }; gone = []; result?.undo = false; total += freed; store.set(Int(min(total, UInt64(Int.max))), forKey: "freed")
-        guard !l.isEmpty else { return }; let r = Remover(place), left = Task.detached(priority: .utility) { l.filter { !r.destroy($0) }.count }; Task { let n = await left.value; if n > 0 { result?.failed.append("\(n) elements no s'han pogut acabar d'esborrar") } }
+        guard !l.isEmpty else { return }; let r = Remover(place), left = Task.detached(priority: .utility) { l.filter { !r.destroy($0) }.count }; Task { let n = await left.value; if n > 0 { result?.failed.append(n == 1 ? L("1 element no s'ha pogut acabar d'esborrar") : L("\(n) elements no s'han pogut acabar d'esborrar")) } }
     }
     func undo() {
         guard working == nil, !gone.isEmpty else { return }; later?.cancel(); let l = gone; gone = []; let r = Remover(place)
-        Task { let back = await Task.detached { l.filter { r.putBack($0) } }.value; for g in back { if let t = g.find.twin { keepers.remove(t) } }; let have = Set(finds.map(\.id)); withAnimation(.spring(duration: 0.6)) { finds += back.map(\.find).filter { !have.contains($0.id) && page.groups.contains($0.group) }; result = Result(done: back.count, failed: back.count < l.filter { !$0.now.isEmpty }.count ? ["Alguns elements són a la Paperera: al seu lloc ja n'hi havia de nous"] : [], undone: true) }
+        Task { let back = await Task.detached { l.filter { r.putBack($0) } }.value; for g in back { if let t = g.find.twin { keepers.remove(t) } }; let have = Set(finds.map(\.id)); withAnimation(.spring(duration: 0.6)) { finds += back.map(\.find).filter { !have.contains($0.id) && page.groups.contains($0.group) }; result = Result(done: back.count, failed: back.count < l.filter { !$0.now.isEmpty }.count ? [L("Alguns elements són a la Paperera: al seu lloc ja n'hi havia de nous")] : [], undone: true) }
             apps = []; looked.remove(.apps); if page == .apps { look(.apps) } }
     }
     func dismiss() { settle(); result = nil }
@@ -111,13 +111,13 @@ import SwiftUI
     func toggleExtra(_ f: Find) { if let i = extras.firstIndex(of: f) { extras[i].picked.toggle() } }
     func quit(_ a: AppInfo) { NSRunningApplication.runningApplications(withBundleIdentifier: a.id).forEach { $0.terminate() }; Task { try? await Task.sleep(nanoseconds: 1_500_000_000); if NSRunningApplication.runningApplications(withBundleIdentifier: a.id).isEmpty, let i = apps.firstIndex(where: { $0.path == a.path }) { apps[i].open = false; if chosen?.path == a.path { chosen = apps[i] } } } }
     func uninstall() {
-        guard let a = chosen, working == nil else { return }; if !place.fake, !NSRunningApplication.runningApplications(withBundleIdentifier: a.id).isEmpty { result = Result(failed: ["Tanca \(a.name) abans de desinstal·lar-la"]); return }
+        guard let a = chosen, working == nil else { return }; if !place.fake, !NSRunningApplication.runningApplications(withBundleIdentifier: a.id).isEmpty { result = Result(failed: [L("Tanca \(a.name) abans de desinstal·lar-la")]); return }
         let app = Find(path: a.path, group: .leftovers, name: a.name, bytes: a.bytes, how: .trash, app: a.id), l = extras.filter(\.picked)
         // Its data only goes once the app itself is gone
         let rest: ([Find]) -> Void = { [weak self] d in guard let s = self, d.contains(where: { $0.path == a.path }) else { return }; s.apps.removeAll { $0.path == a.path }; s.chosen = nil; s.extras = [] }
         settle(); if (try? FileManager.default.attributesOfItem(atPath: a.path)[.ownerAccountID] as? Int) == 0 {       // belongs to the system: macOS asks for the password itself
-            NSWorkspace.shared.recycle([URL(fileURLWithPath: a.path)]) { m, e in Task { @MainActor in if e == nil, !m.isEmpty { rest([app]); if !l.isEmpty { self.run(l) } else { self.result = Result(binned: a.bytes, done: 1) } } else { self.result = Result(failed: ["\(a.name): macOS no ha deixat treure-la"]) } } }; return }
-        if place.fake || access((a.path as NSString).deletingLastPathComponent, W_OK) == 0 { run([app] + l, then: rest) } else { result = Result(failed: ["No tens permís per treure \(a.name)"]) }
+            NSWorkspace.shared.recycle([URL(fileURLWithPath: a.path)]) { m, e in Task { @MainActor in if e == nil, !m.isEmpty { rest([app]); if !l.isEmpty { self.run(l) } else { self.result = Result(binned: a.bytes, done: 1) } } else { self.result = Result(failed: [L("\(a.name): macOS no ha deixat treure-la")]) } } }; return }
+        if place.fake || access((a.path as NSString).deletingLastPathComponent, W_OK) == 0 { run([app] + l, then: rest) } else { result = Result(failed: [L("No tens permís per treure \(a.name)")]) }
     }
     func checkUpdates() { guard !updating else { return }; updating = true; let l = apps; Task { async let a = Apps.updates(l); async let b = Apps.system(); updates = await a; macUpdates = await b; updating = false } }
 
@@ -129,19 +129,19 @@ import SwiftUI
     @Published private(set) var tabNote: String?
     @Published private(set) var chores: [Chore] = []
     @Published private(set) var choreState: [String: String] = [:]
-    func turn(_ s: Starter, _ on: Bool) { let p = place; Task { let e = await Task.detached { p.fake ? nil : Startup.set(s, on) }.value; if e == nil, let i = starters.firstIndex(where: { $0.id == s.id }) { starters[i].on = on } else if let e { result = Result(failed: [e == "Cancel·lat" ? "Has cancel·lat la contrasenya" : "No s'ha pogut canviar \(s.name)"]) } } }
-    func revoke(_ x: Permit) { Task { if await Task.detached(operation: { Privacy.revoke(x) }).value { permits.removeAll { $0 == x } } else { result = Result(failed: ["macOS no ha deixat treure el permís de \(x.app)"]) } } }
-    func readTabs() { let b = browsers; busy[.tabs] = 1; Task { let r = await Task.detached { b.map { Tabs.list($0) } }.value; tabs = r.flatMap(\.tabs); tabNote = r.contains { $0.denied } ? "Falta permís: Configuració → Privacitat → Automatització → Panorama." : tabs.isEmpty ? "Cap pestanya oberta." : nil; busy[.tabs] = 0 } }
-    func closeTabs(_ l: [Tab]) { Task { let n = await Task.detached { Tabs.close(l) }.value; readTabs(); tabNote = "\(n) tancades" } }
-    func run(_ h: Chore) { guard choreState[h.id] != "…" else { return }; choreState[h.id] = "…"; Task { let e = await Task.detached { h.run() }.value; choreState[h.id] = e ?? "Fet" } }
+    func turn(_ s: Starter, _ on: Bool) { let p = place; Task { let e = await Task.detached { p.fake ? nil : Startup.set(s, on) }.value; if e == nil, let i = starters.firstIndex(where: { $0.id == s.id }) { starters[i].on = on } else if let e { result = Result(failed: [e == "-128" ? L("Has cancel·lat la contrasenya") : L("No s'ha pogut canviar \(s.name)")]) } } }
+    func revoke(_ x: Permit) { Task { if await Task.detached(operation: { Privacy.revoke(x) }).value { permits.removeAll { $0 == x } } else { result = Result(failed: [L("macOS no ha deixat treure el permís de \(x.app)")]) } } }
+    func readTabs() { let b = browsers; busy[.tabs] = 1; Task { let r = await Task.detached { b.map { Tabs.list($0) } }.value; tabs = r.flatMap(\.tabs); tabNote = r.contains { $0.denied } ? L("Falta permís: Configuració → Privacitat → Automatització → Panorama.") : tabs.isEmpty ? L("Cap pestanya oberta.") : nil; busy[.tabs] = 0 } }
+    func closeTabs(_ l: [Tab]) { Task { let n = await Task.detached { Tabs.close(l) }.value; readTabs(); tabNote = n == 1 ? L("1 tancada") : L("\(n) tancades") } }
+    func run(_ h: Chore) { guard choreState[h.id] != "…" else { return }; choreState[h.id] = "…"; Task { let e = await Task.detached { h.run() }.value; choreState[h.id] = e ?? "" } }
 
     @Published var box = Mailbox()
     @Published private(set) var report: Mailbox.Report?
     @Published private(set) var mailBusy: Double?
     @Published private(set) var mailNote: String?
-    func readMail() { guard mailBusy == nil else { return }; if box.host.isEmpty { box.host = Mailbox.server(box.user) ?? "" }; guard !box.host.isEmpty else { mailNote = "Escriu el servidor IMAP del teu correu."; return }; mailBusy = 0; mailNote = nil; let b = box
-        Task { do { report = try await b.look { k in Task { @MainActor in if self.mailBusy != nil { self.mailBusy = k } } } } catch { mailNote = (error as? Bother)?.text ?? "No s'ha pogut llegir el correu." }; mailBusy = nil } }
-    func moveMail(_ s: Sender, archive: Bool) { guard mailBusy == nil, let r = report else { return }; mailBusy = 0; let b = box; Task { do { try await b.move(s.uids, to: archive ? r.all : r.bin, valid: r.valid); report?.senders.removeAll { $0 == s }; mailNote = "\(formatCount(s.uids.count)) missatges de \(s.name) \(archive ? "arxivats" : "a la paperera del correu")" } catch { mailNote = (error as? Bother)?.text ?? "No s'ha pogut fer." }; mailBusy = nil } }
+    func readMail() { guard mailBusy == nil else { return }; if box.host.isEmpty { box.host = Mailbox.server(box.user) ?? "" }; guard !box.host.isEmpty else { mailNote = L("Escriu el servidor IMAP del teu correu."); return }; mailBusy = 0; mailNote = nil; let b = box
+        Task { do { report = try await b.look { k in Task { @MainActor in if self.mailBusy != nil { self.mailBusy = k } } } } catch { mailNote = (error as? Bother)?.text ?? L("No s'ha pogut llegir el correu.") }; mailBusy = nil } }
+    func moveMail(_ s: Sender, archive: Bool) { guard mailBusy == nil, let r = report else { return }; mailBusy = 0; let b = box; Task { do { try await b.move(s.uids, to: archive ? r.all : r.bin, valid: r.valid); report?.senders.removeAll { $0 == s }; let n = s.uids.count, k = formatCount(n); mailNote = archive ? n == 1 ? L("1 missatge de \(s.name) arxivat") : L("\(k) missatges de \(s.name) arxivats") : n == 1 ? L("1 missatge de \(s.name) a la paperera del correu") : L("\(k) missatges de \(s.name) a la paperera del correu") } catch { mailNote = (error as? Bother)?.text ?? L("No s'ha pogut fer.") }; mailBusy = nil } }
     func forgetMail() { box = Mailbox(); report = nil; mailNote = nil }
 
     @Published private(set) var vitals: Vitals?

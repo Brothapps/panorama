@@ -30,6 +30,8 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     @Published var inside: Inside?
     @Published var fps = 0
     @Published var toast: String?
+    /// The message on screen is about permissions: it carries a button to System Settings
+    @Published private(set) var toastAccess = false
     @Published var errorText: String?
     @Published private(set) var tree: FileTree?
     @Published var sizeTick = 0
@@ -104,7 +106,7 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
 
     func chooseFolder() {
         let p = NSOpenPanel(); p.canChooseDirectories = true; p.canChooseFiles = false; p.allowsMultipleSelection = false; p.showsHiddenFiles = false
-        p.prompt = "Escaneja"; p.message = "Tria la carpeta o el disc que vols convertir en galàxia"; p.directoryURL = URL(fileURLWithPath: "/")
+        p.prompt = L("Escaneja"); p.message = L("Tria la carpeta o el disc que vols convertir en galàxia"); p.directoryURL = URL(fileURLWithPath: "/")
         p.begin { [weak self] r in if r == .OK, let u = p.url { self?.startScan(u.path) } }
     }
 
@@ -129,7 +131,7 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
         Task.detached(priority: .userInitiated) {
             nonisolated(unsafe) let raw = cscan_finish(sp)
             await MainActor.run {
-                guard let raw else { self.phase = .welcome; self.errorText = "No he pogut llegir «\(root)». Comprova els permisos de la carpeta."; return }
+                guard let raw else { self.phase = .welcome; self.errorText = L("No he pogut llegir «\(root)». Comprova els permisos de la carpeta."); return }
                 let t = FileTree(raw); self.present(t)
                 self.remember(t)
             }
@@ -155,8 +157,8 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     }
     private func present(_ t: FileTree) {
         guard let v = view else { return }
-        guard t.raw.pointee.files > 0 else { phase = .welcome; errorText = "La carpeta «\(t.rootPath)» no té cap fitxer."; return }
-        _ = v; adopt(t); if t.raw.pointee.errors > 20 { say("\(formatCount(Int(t.raw.pointee.errors))) carpetes sense permís. Dona Accés complet al disc per veure-ho tot.", 9) }
+        guard t.raw.pointee.files > 0 else { phase = .welcome; errorText = L("La carpeta «\(t.rootPath)» no té cap fitxer."); return }
+        _ = v; adopt(t); if t.raw.pointee.errors > 20 { say(L("\(formatCount(Int(t.raw.pointee.errors))) carpetes sense permís. Dona Accés complet al disc per veure-ho tot."), 9, access: true) }
     }
     func adopt(_ t: FileTree) { _ = t.projects; tree = t; unsaved = true; saving = nil; query = ""; selected = nil; here = Self.unwrap(t, 0); set(.fresh) }
     func refresh() { if let p = tree?.rootPath ?? nap?.path { startScan(p) } }
@@ -171,7 +173,7 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
         guard let t = tree else { return }; let n = here, d = folders; job?.cancel()
         job = Task { let (s, big) = await Task.detached(priority: .userInitiated) { let s = Stage(t, root: n, folders: d), big = t.biggest(0, 150); for i in s.list + big.prefix(5) { _ = t.projects.tag(i) }; return (s, big) }.value; if Task.isCancelled { return }
             self.selected = nil; self.hovered = nil; self.top = s.list; let h = Heat(lo: max(1, big.last.map { Double(t.size[$0]) } ?? 1), hi: max(1, big.first.map { Double(t.size[$0]) } ?? 1)); self.leaders = big.prefix(5).map { Leader(id: $0, name: t.nick($0), size: t.size[$0], tag: t.projects.tag($0), color: h.color(t.size[$0])) }; self.phase = .galaxy; self.view?.present(s, way)
-            self.leaderRoot = t.rootPath == "/" ? "Tot el disc" : t.title(0)
+            self.leaderRoot = t.rootPath == "/" ? L("Tot el disc") : t.title(0)
             let p = self.pending; self.pending = nil; p?()
             if self.view?.window.map({ !$0.isVisible && !$0.isMiniaturized }) == true { self.sleep() } }
     }
@@ -216,7 +218,7 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     private func existing() -> URL? {
         guard let u = targetURL else { return nil }
         if FileManager.default.fileExists(atPath: u.path) { return u }
-        say("Aquest element ja no hi és. Torna a escanejar per actualitzar-ho."); return nil
+        say(L("Aquest element ja no hi és. Torna a escanejar per actualitzar-ho.")); return nil
     }
     func openTarget() { if let u = existing() { NSWorkspace.shared.open(u) } }
     func reveal() { if let u = existing() { NSWorkspace.shared.activateFileViewerSelecting([u]) } }
@@ -230,11 +232,11 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     var answer: ((NSAlert) -> NSApplication.ModalResponse)?      // only the self-test sets it
     func trash() {
         guard let t = tree, let n = target, let u = existing(), let w = view?.window else { return }
-        view?.land(); if n == 0 || Self.isProtected(u.path) { say("«\(u.lastPathComponent)» és una carpeta del sistema: Panorama no la pot esborrar."); return }
-        let a = NSAlert(); a.alertStyle = .warning; a.messageText = "Vols moure «\(u.lastPathComponent)» a la Paperera?"
-        let kind = t.isDir(n) ? "La carpeta conté \(formatCount(Int(t.sub[n]) - 1)) elements. " : ""
-        a.informativeText = "\(kind)Ocupa \(formatBytes(t.size[n])). L'espai s'alliberarà quan buidis la Paperera.\n\n\(u.path)"
-        a.addButton(withTitle: "Mou a la Paperera"); a.addButton(withTitle: "Cancel·la"); a.buttons[0].hasDestructiveAction = true; a.buttons[0].keyEquivalent = ""; a.buttons[1].keyEquivalent = "\r"
+        view?.land(); if n == 0 || Self.isProtected(u.path) { say(L("«\(u.lastPathComponent)» és una carpeta del sistema: Panorama no la pot esborrar.")); return }
+        let a = NSAlert(); a.alertStyle = .warning; a.messageText = L("Vols moure «\(u.lastPathComponent)» a la Paperera?")
+        let k = Int(t.sub[n]) - 1, b = formatBytes(t.size[n])
+        a.informativeText = (!t.isDir(n) || k < 1 ? L("Ocupa \(b). L'espai s'alliberarà quan buidis la Paperera.") : k == 1 ? L("La carpeta conté 1 element. Ocupa \(b). L'espai s'alliberarà quan buidis la Paperera.") : L("La carpeta conté \(formatCount(k)) elements. Ocupa \(b). L'espai s'alliberarà quan buidis la Paperera.")) + "\n\n\(u.path)"
+        a.addButton(withTitle: L("Mou a la Paperera")); a.addButton(withTitle: L("Cancel·la")); a.buttons[0].hasDestructiveAction = true; a.buttons[0].keyEquivalent = ""; a.buttons[1].keyEquivalent = "\r"
         // Any sheet brings the app to the front, so the self-test answers without showing it
         let ask: (@escaping (NSApplication.ModalResponse) -> Void) -> Void = { f in if let t = self.answer { f(t(a)) } else { a.beginSheetModal(for: w, completionHandler: f) } }
         ask { r in
@@ -242,8 +244,8 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
             do {
                 try FileManager.default.trashItem(at: u, resultingItemURL: nil)
                 self.view?.explode(n); let b = t.size[n]; t.remove(n); self.unsaved = true; self.select(nil); self.sizeTick += 1; DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { self.set(.swap) }
-                self.say("\(formatBytes(b)) a la Paperera")
-            } catch { self.say("No s'ha pogut moure a la Paperera: \(error.localizedDescription)", 6) }
+                self.say(L("\(formatBytes(b)) a la Paperera"))
+            } catch { self.say(L("No s'ha pogut moure a la Paperera: \(error.localizedDescription)"), 6) }
         }
     }
 
@@ -256,8 +258,8 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     }
 
     private var toastID = 0
-    func say(_ s: String, _ secs: Double = 4) {
-        toastID += 1; let id = toastID; withAnimation(.easeOut(duration: 0.25)) { toast = s }
+    func say(_ s: String, _ secs: Double = 4, access: Bool = false) {
+        toastID += 1; let id = toastID; withAnimation(.easeOut(duration: 0.25)) { toast = s; toastAccess = access }
         DispatchQueue.main.asyncAfter(deadline: .now() + secs) { if self.toastID == id { withAnimation(.easeIn(duration: 0.4)) { self.toast = nil } } }
     }
     static func openPrivacy() { NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!) }

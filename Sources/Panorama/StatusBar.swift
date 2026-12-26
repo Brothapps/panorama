@@ -22,7 +22,7 @@ final class BarHost<V: View>: NSHostingView<V> { override func acceptsFirstMouse
     private var low = "", looked = Date.distantPast
     private func look() { guard -looked.timeIntervalSinceNow > 600 else { return }; looked = Date(); m.readDisk(); low = m.disk.map { $0.free < 10_000_000_000 ? " " + formatBytes($0.free) : "" } ?? "" }
     /// While scanning, the progress shows next to the icon.
-    private func title() { look(); let s = m.phase == .scanning ? " \(Int(min(1, m.scanFraction) * 100)) %" : low; if item.button?.title != s { item.button?.title = s } }
+    private func title() { look(); let s = m.phase == .scanning ? " " + percent(Int(min(1, m.scanFraction) * 100)) : low; if item.button?.title != s { item.button?.title = s } }
     @objc func toggle() {
         if panel.isVisible { close(); return }
         m.care.watch(true, "bar"); m.readDisk(); panel.contentView?.layoutSubtreeIfNeeded(); place(panel.contentView?.fittingSize ?? .zero); if quiet { panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 2); panel.orderBack(nil) } else { panel.makeKeyAndOrderFront(nil) }; item.button?.highlight(true)
@@ -76,7 +76,7 @@ struct StatusPanel: View {
     }
     private var scanning: some View {
         VStack(alignment: .leading, spacing: 7) {
-            HStack { Text(m.phase == .building ? "Dibuixant el mapa…" : "Escanejant").font(.system(size: 13, weight: .semibold)); Spacer(); Text(formatBytes(m.scanBytes)).font(.system(size: 12).monospacedDigit()).foregroundStyle(.secondary) }
+            HStack { Text(m.phase == .building ? L("Dibuixant el mapa…") : L("Escanejant")).font(.system(size: 13, weight: .semibold)); Spacer(); Text(formatBytes(m.scanBytes)).font(.system(size: 12).monospacedDigit()).foregroundStyle(.secondary) }
             if m.phase == .building { ProgressView().progressViewStyle(.linear) } else { GeometryReader { g in ZStack(alignment: .leading) { Capsule().fill(.white.opacity(0.12)); Capsule().fill(LinearGradient(colors: Heat.ramp.map { Color($0) }, startPoint: .leading, endPoint: .trailing)).frame(width: g.size.width).mask(alignment: .leading) { Capsule().frame(width: max(8, g.size.width * min(1, m.scanFraction))) } } }.frame(height: 8) }
             HStack { Text("\(formatCount(m.scanFiles)) fitxers").font(.system(size: 11.5).monospacedDigit()).foregroundStyle(.secondary); Spacer(); if m.phase == .scanning { Button("Cancel·la") { m.cancelScan() }.controlSize(.small) } }
         }
@@ -104,28 +104,28 @@ struct StatusPanel: View {
                 VStack(alignment: .leading, spacing: 1) { Text("Neteja el Mac").font(.system(size: 14.5, weight: .semibold)); Text("Mira què sobra").font(.system(size: 12)).foregroundStyle(.secondary) }; Spacer(minLength: 0)
             }.padding(.vertical, 4) }.buttonStyle(MenuRow()).spot("bar-clean").padding(.bottom, 12)
             HStack(spacing: 6) {
-                tile("internaldrive.fill", 5, "Disc", busy) { m.startScan("/") }.spot("bar-disk")
-                tile("house.fill", 4, "Personal", busy) { m.startScan(NSHomeDirectory()) }.spot("bar-home")
-                tile("folder.fill", 3, "Tria…", busy) { window(); m.chooseFolder() }.spot("bar-choose")
-                tile("arrow.clockwise", 2, "Actualitza", busy || !map) { m.refresh() }.spot("bar-again")
+                tile("internaldrive.fill", 5, L("Disc"), busy) { m.startScan("/") }.spot("bar-disk")
+                tile("house.fill", 4, L("Personal"), busy) { m.startScan(NSHomeDirectory()) }.spot("bar-home")
+                tile("folder.fill", 3, L("Tria…"), busy) { window(); m.chooseFolder() }.spot("bar-choose")
+                tile("arrow.clockwise", 2, L("Actualitza"), busy || !map) { m.refresh() }.spot("bar-again")
             }.padding(.horizontal, 8)
             HStack(spacing: 6) {
-                tile("chart.bar.fill", 5, "Fitxers", !map) { self.map(); m.setFolders(false) }.spot("bar-files")
-                tile("square.grid.2x2.fill", 1, "Carpetes", !map) { self.map(); m.setFolders(true) }.spot("bar-folders")
-                tile("magnifyingglass", 0, "Cerca", !map) { self.map(); m.uiHidden = false; m.whenReady { DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { NotificationCenter.default.post(name: .focusSearch, object: nil) } } }.spot("bar-search")
-                tile("bird.fill", 2, "Vola", !map) { self.map(); m.whenReady { m.view?.takeOff() } }.spot("bar-fly")
+                tile("chart.bar.fill", 5, L("Fitxers"), !map) { self.map(); m.setFolders(false) }.spot("bar-files")
+                tile("square.grid.2x2.fill", 1, L("Carpetes"), !map) { self.map(); m.setFolders(true) }.spot("bar-folders")
+                tile("magnifyingglass", 0, L("Cerca"), !map) { self.map(); m.uiHidden = false; m.whenReady { DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { NotificationCenter.default.post(name: .focusSearch, object: nil) } } }.spot("bar-search")
+                tile("bird.fill", 2, L("Vola"), !map) { self.map(); m.whenReady { m.view?.takeOff() } }.spot("bar-fly")
             }.padding(.horizontal, 8).padding(.top, 12).padding(.bottom, 12)
-            opt("macwindow", 0, "Obre Panorama") { window() }.spot("bar-open")
+            opt("macwindow", 0, L("Obre Panorama")) { window() }.spot("bar-open")
             if !busy && !m.history.isEmpty {
                 Text("Recents").font(.system(size: 11.5, weight: .medium)).foregroundStyle(.secondary).padding(.horizontal, 8).padding(.top, 8).padding(.bottom, 2)
-                ForEach(m.history.prefix(3)) { h in opt("clock.fill", 1, h.path == "/" ? "Tot el disc" : (h.path as NSString).lastPathComponent, note: formatBytes(h.bytes)) { window(); m.open(h) } }
+                ForEach(m.history.prefix(3)) { h in opt("clock.fill", 1, h.path == "/" ? L("Tot el disc") : (h.path as NSString).lastPathComponent, note: formatBytes(h.bytes)) { window(); m.open(h) } }
             }
             Divider().padding(.horizontal, 8).padding(.vertical, 6)
-            opt("trash.fill", 4, "Obre la Paperera") { close(); NSWorkspace.shared.open(FileManager.default.urls(for: .trashDirectory, in: .userDomainMask)[0]) }
-            opt("lock.fill", 3, "Permisos d'accés al disc") { close(); AppModel.openPrivacy() }
-            opt("chevron.left.forwardslash.chevron.right", 0, "Codi a GitHub") { close(); Links.shared.openCode() }
-            if Links.coffee != nil { opt("cup.and.saucer.fill", 4, "Convida'ns a un cafè") { close(); Links.shared.openCoffee() } }
-            opt("power", 5, "Surt de Panorama") { NSApp.terminate(nil) }
+            opt("trash.fill", 4, L("Obre la Paperera")) { close(); NSWorkspace.shared.open(FileManager.default.urls(for: .trashDirectory, in: .userDomainMask)[0]) }
+            opt("lock.fill", 3, L("Permisos d'accés al disc")) { close(); AppModel.openPrivacy() }
+            opt("chevron.left.forwardslash.chevron.right", 0, L("Codi a GitHub")) { close(); Links.shared.openCode() }
+            if Links.coffee != nil { opt("cup.and.saucer.fill", 4, L("Convida'ns a un cafè")) { close(); Links.shared.openCoffee() } }
+            opt("power", 5, L("Surt de Panorama")) { NSApp.terminate(nil) }
         }.padding(.horizontal, -8)
     }
     private func tile(_ i: String, _ c: Int, _ s: String, _ off: Bool, _ a: @escaping () -> Void) -> some View {

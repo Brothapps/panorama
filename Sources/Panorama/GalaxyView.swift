@@ -253,7 +253,7 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
         case 36, 124: model.enterSelection()                                                    // return, →
         default:
             switch e.charactersIgnoringModifiers?.lowercased() {
-            case "g": if flight.flying { flight.free.toggle(); model.say(flight.free ? "Vol lliure: sense horitzó" : "Vol assistit: l'horitzó s'anivella sol", 2.5) }
+            case "g": if flight.flying { flight.free.toggle(); model.say(flight.free ? L("Vol lliure: sense horitzó") : L("Vol assistit: l'horitzó s'anivella sol"), 2.5) }
             case "v": bird.visible.toggle()
             case "h": model.uiHidden.toggle()
             case "+", "=": zoom(0.6)

@@ -40,12 +40,12 @@ struct Welcome: View {
     @ObservedObject var m: AppModel; @State private var out = false; @Environment(\.accessibilityReduceMotion) private var still
     private struct Ball: Identifiable { let id: String, r: CGFloat, color: SIMD3<Float>, icon: String, title: String, sub: String, act: () -> Void }
     private var balls: [Ball] {
-        let used = m.disk.map { "\(formatBytes($0.total - $0.free)) ocupats" } ?? "Tots els fitxers"
-        var o = [Ball(id: "disk", r: 122, color: Heat.ramp[5], icon: "internaldrive.fill", title: "Tot el disc", sub: used) { m.startScan("/") },
-                 Ball(id: "clean", r: 98, color: Heat.ramp[4], icon: "sparkles", title: "Neteja el Mac", sub: "Mira què sobra") { m.caring = true; m.care.enter(.clean) },
-                 Ball(id: "home", r: 84, color: Heat.ramp[3], icon: "house.fill", title: "La meva carpeta", sub: "Els teus fitxers") { m.startScan(NSHomeDirectory()) },
-                 Ball(id: "choose", r: 70, color: Heat.ramp[2], icon: "folder.fill", title: "Tria…", sub: "Carpeta o disc") { m.chooseFolder() }]
-        for (k, h) in m.history.enumerated() { o.append(Ball(id: "recent\(k)", r: k == 0 ? 62 : 56, color: Heat.ramp[k == 0 ? 1 : 0], icon: "clock.fill", title: h.path == "/" ? "Tot el disc" : (h.path as NSString).lastPathComponent, sub: formatBytes(h.bytes)) { m.open(h) }) }
+        let used = m.disk.map { L("\(formatBytes($0.total - $0.free)) ocupats") } ?? L("Tots els fitxers")
+        var o = [Ball(id: "disk", r: 122, color: Heat.ramp[5], icon: "internaldrive.fill", title: L("Tot el disc"), sub: used) { m.startScan("/") },
+                 Ball(id: "clean", r: 98, color: Heat.ramp[4], icon: "sparkles", title: L("Neteja el Mac"), sub: L("Mira què sobra")) { m.caring = true; m.care.enter(.clean) },
+                 Ball(id: "home", r: 84, color: Heat.ramp[3], icon: "house.fill", title: L("La meva carpeta"), sub: L("Els teus fitxers")) { m.startScan(NSHomeDirectory()) },
+                 Ball(id: "choose", r: 70, color: Heat.ramp[2], icon: "folder.fill", title: L("Tria…"), sub: L("Carpeta o disc")) { m.chooseFolder() }]
+        for (k, h) in m.history.enumerated() { o.append(Ball(id: "recent\(k)", r: k == 0 ? 62 : 56, color: Heat.ramp[k == 0 ? 1 : 0], icon: "clock.fill", title: h.path == "/" ? L("Tot el disc") : (h.path as NSString).lastPathComponent, sub: formatBytes(h.bytes)) { m.open(h) }) }
         return o
     }
     /// Each ball goes against two others, as near the middle as it fits; wide rather than tall, like the window.
@@ -69,7 +69,7 @@ struct Welcome: View {
             let b = balls, p = Self.pack(b.map(\.r)), i = b.indices, x0 = i.map { p[$0].x - b[$0].r }.min()!, x1 = i.map { p[$0].x + b[$0].r }.max()!, y0 = i.map { p[$0].y - b[$0].r }.min()!, y1 = i.map { p[$0].y + b[$0].r }.max()!
             let room = g.size.height - 250, k = min(1.25, (g.size.width - 80) / (x1 - x0), room / (y1 - y0)), w = (x1 - x0) * k, h = (y1 - y0) * k
             VStack(spacing: 0) {
-                Text("Panorama").font(.system(size: 46, weight: .semibold)).tracking(-1)
+                Text(verbatim: "Panorama").font(.system(size: 46, weight: .semibold)).tracking(-1)
                 Text("Com més ocupa un fitxer, més gran el veus.").font(.system(size: 15)).foregroundStyle(.white.opacity(0.72)).padding(.top, 6).padding(.bottom, 34)
                 ZStack { ForEach(Array(b.enumerated()), id: \.element.id) { n, q in let at = CGPoint(x: (p[n].x - x0) * k, y: (p[n].y - y0) * k)
                     ball(q, q.r * k).position(out || still ? at : CGPoint(x: w / 2, y: h / 2)).scaleEffect(out || still ? 1 : 0.2).opacity(out ? 1 : 0).animation(.spring(response: 0.6, dampingFraction: 0.74).delay(Double(n) * 0.035), value: out)
@@ -88,7 +88,7 @@ struct Welcome: View {
                 Text(q.title).font(.system(size: fs, weight: .semibold)).lineLimit(1).truncationMode(.middle)
                 Text(q.sub).font(.system(size: max(11, fs * 0.74), weight: .medium).monospacedDigit()).opacity(0.92).lineLimit(1)
             }.minimumScaleFactor(0.85).frame(width: r * 1.66).foregroundStyle(.white).shadow(color: .black.opacity(0.5), radius: 3)
-        }.frame(width: r * 2, height: r * 2).contentShape(Circle()) }.buttonStyle(OrbStyle()).spot(q.id).frame(width: r * 2, height: r * 2).accessibilityLabel(recent ? "Mapa recent: \(q.title), \(q.sub)" : "\(q.title). \(q.sub)").help(recent ? "Obre el mapa desat de \(q.title)" : q.title)
+        }.frame(width: r * 2, height: r * 2).contentShape(Circle()) }.buttonStyle(OrbStyle()).spot(q.id).frame(width: r * 2, height: r * 2).accessibilityLabel(recent ? L("Mapa recent: \(q.title), \(q.sub)") : "\(q.title). \(q.sub)").help(recent ? L("Obre el mapa desat de \(q.title)") : q.title)
     }
 }
 
@@ -97,11 +97,11 @@ struct Rail: View {
     @ObservedObject var m: AppModel; static let wide: CGFloat = 92
     var body: some View {
         VStack(spacing: 15) {
-            OrbButton(icon: "bird.fill", tint: 2, title: "Vola", size: 54) { if let v = m.view { v.takeOff(); v.window?.makeFirstResponder(v) } }.spot("fly").help("Sobrevola el mapa com un ocell (Espai)")
-            OrbButton(icon: "sparkles", tint: 4, title: "Neteja", size: 54) { m.caring = true }.spot("to-clean").help("Mira què sobra al Mac")
-            OrbButton(icon: "arrow.clockwise", tint: 1, title: "Actualitza", size: 40) { m.refresh() }.spot("rail-again").help("Torna a escanejar")
-            OrbButton(icon: "folder.fill", tint: 3, title: "Tria…", size: 40) { m.chooseFolder() }.spot("rail-choose").help("Obre una altra carpeta")
-            OrbButton(icon: "circle.hexagongrid.fill", tint: 0, title: "Inici", size: 40) { m.goHome() }.spot("rail-home").help("Pantalla d'inici")
+            OrbButton(icon: "bird.fill", tint: 2, title: L("Vola"), size: 54) { if let v = m.view { v.takeOff(); v.window?.makeFirstResponder(v) } }.spot("fly").help("Sobrevola el mapa com un ocell (Espai)")
+            OrbButton(icon: "sparkles", tint: 4, title: L("Neteja"), size: 54) { m.caring = true }.spot("to-clean").help("Mira què sobra al Mac")
+            OrbButton(icon: "arrow.clockwise", tint: 1, title: L("Actualitza"), size: 40) { m.refresh() }.spot("rail-again").help("Torna a escanejar")
+            OrbButton(icon: "folder.fill", tint: 3, title: L("Tria…"), size: 40) { m.chooseFolder() }.spot("rail-choose").help("Obre una altra carpeta")
+            OrbButton(icon: "circle.hexagongrid.fill", tint: 0, title: L("Inici"), size: 40) { m.goHome() }.spot("rail-home").help("Pantalla d'inici")
         }.padding(.vertical, 16).frame(width: Self.wide - 14).glass(26)
     }
 }
@@ -115,7 +115,7 @@ struct DiskBall: View {
             GeometryReader { g in let y = g.size.height * (1 - used), a = g.size.height * 0.035
                 Sphere(color: c, glow: 0).mask { Path { p in p.move(to: CGPoint(x: -40, y: y)); p.addLine(to: CGPoint(x: 0, y: y)); p.addCurve(to: CGPoint(x: g.size.width, y: y), control1: CGPoint(x: g.size.width * 0.33, y: y - a * 3), control2: CGPoint(x: g.size.width * 0.66, y: y + a * 3)); p.addLine(to: CGPoint(x: g.size.width + 40, y: y)); p.addLine(to: CGPoint(x: g.size.width + 40, y: g.size.height + 40)); p.addLine(to: CGPoint(x: -40, y: g.size.height + 40)) } } }
             Circle().strokeBorder(.white.opacity(0.14))
-            VStack(spacing: 0) { Text("\(Int(used * 100)) %").font(.system(size: 21, weight: .bold).monospacedDigit()); Text("ple").font(.system(size: 12, weight: .medium)) }.foregroundStyle(.white).shadow(color: .black.opacity(0.55), radius: 3)
+            VStack(spacing: 0) { Text(percent(Int(used * 100))).font(.system(size: 21, weight: .bold).monospacedDigit()); Text("ple").font(.system(size: 12, weight: .medium)) }.foregroundStyle(.white).shadow(color: .black.opacity(0.55), radius: 3)
         }.accessibilityElement().accessibilityLabel("Disc ple al \(Int(used * 100)) per cent")
     }
 }

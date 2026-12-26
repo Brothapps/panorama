@@ -33,7 +33,7 @@ struct RootUI: View {
             case .galaxy: if !m.uiHidden { Hud(m: m).transition(.opacity) }
             } }
             if let t = m.toast {
-                VStack { Spacer(); HStack(spacing: 12) { Text(t); if t.contains("Accés complet") { Button("Obre Configuració") { AppModel.openPrivacy() }.buttonStyle(.link) } }
+                VStack { Spacer(); HStack(spacing: 12) { Text(t); if m.toastAccess { Button("Obre Configuració") { AppModel.openPrivacy() }.buttonStyle(.link) } }
                     .font(.system(size: 13, weight: .medium)).padding(.horizontal, 18).padding(.vertical, 11).glass(20).padding(.bottom, 62) }.transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }
@@ -47,7 +47,7 @@ struct Progress: View {
     var body: some View {
         VStack { Spacer()
             VStack(alignment: .leading, spacing: 12) {
-                HStack { Text(m.phase == .building ? "Dibuixant el mapa…" : "Escanejant").font(.system(size: 15, weight: .semibold)); Spacer(); Text(formatBytes(m.scanBytes)).font(.system(size: 13).monospacedDigit()).foregroundStyle(.white.opacity(0.7)) }
+                HStack { Text(m.phase == .building ? L("Dibuixant el mapa…") : L("Escanejant")).font(.system(size: 15, weight: .semibold)); Spacer(); Text(formatBytes(m.scanBytes)).font(.system(size: 13).monospacedDigit()).foregroundStyle(.white.opacity(0.7)) }
                 if m.phase == .building { ProgressView().progressViewStyle(.linear) } else { ProgressView(value: min(1, m.scanFraction)) }
                 Text(m.phase == .building ? " " : m.scanPath).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).lineLimit(1).truncationMode(.middle)
                 HStack { Text("\(formatCount(m.scanDirs)) carpetes · \(formatCount(m.scanFiles)) fitxers").font(.system(size: 12).monospacedDigit()).foregroundStyle(.white.opacity(0.75)); Spacer()
@@ -70,7 +70,7 @@ struct Hud: View {
                 HStack { Spacer(); Ranking(m: m).frame(width: AppModel.panel - 24).padding(12) }.transition(.move(edge: .trailing).combined(with: .opacity))
             }
             if m.flying, let i = m.inside, !i.list.isEmpty { HStack { Spacer(); Within(m: m, i: i) }.padding(12).id(i.name).transition(.move(edge: .trailing).combined(with: .opacity)) }
-            if m.flying, let i = m.inside { VStack(spacing: 3) { Text(i.name).font(.system(size: 17, weight: .semibold)).lineLimit(1).truncationMode(.middle); Text(formatBytes(i.size) + (i.file ? " · la galàxia són els seus bytes, del centre a la vora" : " · \(formatCount(i.count)) elements · surt travessant la paret")).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.75)) }.padding(.horizontal, 20).padding(.vertical, 10).frame(maxWidth: 560).glass(20).padding(.top, 36).frame(maxWidth: .infinity).id(i.name).transition(.opacity) }
+            if m.flying, let i = m.inside { VStack(spacing: 3) { Text(i.name).font(.system(size: 17, weight: .semibold)).lineLimit(1).truncationMode(.middle); Text(i.file ? L("\(formatBytes(i.size)) · la galàxia són els seus bytes, del centre a la vora") : i.count == 1 ? L("\(formatBytes(i.size)) · 1 element · surt travessant la paret") : L("\(formatBytes(i.size)) · \(formatCount(i.count)) elements · surt travessant la paret")).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.75)) }.padding(.horizontal, 20).padding(.vertical, 10).frame(maxWidth: 560).glass(20).padding(.top, 36).frame(maxWidth: .infinity).id(i.name).transition(.opacity) }
             VStack { Spacer(); ZStack { if m.flying { HStack { LandButton(m: m); Spacer() }; Hint() } else { Legend(m: m) } }.frame(maxWidth: .infinity).padding(.leading, m.flying ? 0 : Rail.wide).padding(.trailing, m.flying ? 0 : AppModel.panel).padding(16) }
         }.animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.selected).animation(.easeInOut(duration: 0.4), value: m.flying).animation(.easeInOut(duration: 0.5), value: m.inside)
     }
@@ -83,7 +83,7 @@ struct Within: View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Dins de \(i.name)").font(.system(size: 14, weight: .semibold)).lineLimit(1).truncationMode(.middle).padding(.bottom, 10)
             ScrollView { LazyVStack(spacing: 1) { ForEach(i.list, id: \.self) { n in row(n) }
-                if i.more > 0 { Text("I \(formatCount(i.more)) més petits").font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).padding(.vertical, 8) } } }.scrollIndicators(.never)
+                if i.more > 0 { Text(i.more == 1 ? L("I 1 més petit") : L("I \(formatCount(i.more)) més petits")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).padding(.vertical, 8) } } }.scrollIndicators(.never)
         }.padding(14).frame(width: 290).frame(maxHeight: CGFloat(i.list.count) * 43 + 66 + (i.more > 0 ? 32 : 0), alignment: .top).glass(22).frame(maxHeight: .infinity, alignment: .top)
     }
     @ViewBuilder private func row(_ n: Int) -> some View {
@@ -116,9 +116,9 @@ struct Trail: View {
     var body: some View {
         HStack(spacing: 10) {
             Button { m.canGoBack ? m.back() : m.goHome() } label: { HStack(spacing: 6) { Image(systemName: "chevron.left").font(.system(size: 13, weight: .bold)); Text("Enrere").font(.system(size: 13, weight: .semibold)) }.padding(.horizontal, 14).frame(height: 34).contentShape(Capsule()) }
-                .buttonStyle(.plain).glass(17).help(m.canGoBack ? "Torna a la carpeta anterior (Esc)" : "Torna a la pantalla d'inici").spot("back")
+                .buttonStyle(.plain).glass(17).help(m.canGoBack ? L("Torna a la carpeta anterior (Esc)") : L("Torna a la pantalla d'inici")).spot("back")
             if let t = m.tree {
-                let all = m.trail, shown = all.count > 5 ? [all[0], -1] + all.suffix(3) : all, names = shown.map { $0 < 0 ? "" : $0 == 0 && t.rootPath == "/" ? "Tot el disc" : t.title($0) }
+                let all = m.trail, shown = all.count > 5 ? [all[0], -1] + all.suffix(3) : all, names = shown.map { $0 < 0 ? "" : $0 == 0 && t.rootPath == "/" ? L("Tot el disc") : t.title($0) }
                 HStack(spacing: 2) { ForEach(Array(shown.enumerated()), id: \.offset) { i, n in
                     if i > 0 { Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(.white.opacity(0.35)) }
                     if n < 0 { Text("…").foregroundStyle(.white.opacity(0.5)).padding(.horizontal, 5) }
@@ -136,7 +136,7 @@ struct Ranking: View {
             let list = m.query.isEmpty ? m.top : m.results, most = Double(max(1, list.map { t.size[$0] }.max() ?? 1))
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(m.here == 0 && t.rootPath == "/" ? "Tot el disc" : t.title(m.here)).font(.system(size: 14, weight: .medium)).lineLimit(1).truncationMode(.middle).foregroundStyle(.white.opacity(0.75))
+                    Text(m.here == 0 && t.rootPath == "/" ? L("Tot el disc") : t.title(m.here)).font(.system(size: 14, weight: .medium)).lineLimit(1).truncationMode(.middle).foregroundStyle(.white.opacity(0.75))
                 }
                 Text(formatBytes(t.size[m.here])).font(.system(size: 32, weight: .semibold).monospacedDigit()).tracking(-0.6).padding(.bottom, 12).id(m.sizeTick)
                 HStack(spacing: 8) { Image(systemName: "magnifyingglass").font(.system(size: 12)).foregroundStyle(.white.opacity(0.5)); TextField("Cerca", text: $m.query).spot("search").textFieldStyle(.plain).font(.system(size: 13)).focused($typing).onSubmit { if let r = m.results.first { m.pick(r) } }.onExitCommand { m.query = ""; m.view?.window?.makeFirstResponder(m.view) }
@@ -145,7 +145,7 @@ struct Ranking: View {
                 if m.query.isEmpty { MapTabs(m: m).spot("tabs").padding(.bottom, 8) }
                 ScrollViewReader { sv in ScrollView { LazyVStack(spacing: 1) { ForEach(list, id: \.self) { n in Line(m: m, n: n, most: most).id(n).spot("row\(n)") } } }.scrollIndicators(.never).onChange(of: m.selected) { if let n = m.selected { withAnimation { sv.scrollTo(n) } } } }
                 if let n = m.selected { Card(m: m, n: n).padding(.top, 12).transition(.move(edge: .bottom).combined(with: .opacity)) }
-                if list.isEmpty { Text(m.query.isEmpty ? "Aquí no hi ha res que ocupi espai." : "Cap resultat").font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)) }
+                if list.isEmpty { Text(m.query.isEmpty ? L("Aquí no hi ha res que ocupi espai.") : L("Cap resultat")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)) }
             }.padding(16).frame(maxHeight: .infinity, alignment: .top).glass(22)
                 .onChange(of: m.query) { m.runSearch() }.onReceive(NotificationCenter.default.publisher(for: .focusSearch)) { _ in typing = true }
         }
@@ -172,7 +172,7 @@ struct Ranking: View {
 /// The project in gold; when a file belongs to none, the app or tool behind it in grey.
 struct Owner: View {
     let tag: Projects.Tag
-    var body: some View { Text(tag.project ? "Projecte: \(tag.name)" : tag.name).font(.system(size: 11.5, weight: tag.project ? .semibold : .regular)).foregroundStyle(tag.project ? AnyShapeStyle(.tint) : AnyShapeStyle(.white.opacity(0.60))).lineLimit(1).truncationMode(.middle) }
+    var body: some View { Text(tag.project ? L("Projecte: \(tag.name)") : tag.name).font(.system(size: 11.5, weight: tag.project ? .semibold : .regular)).foregroundStyle(tag.project ? AnyShapeStyle(.tint) : AnyShapeStyle(.white.opacity(0.60))).lineLimit(1).truncationMode(.middle) }
 }
 
 struct Card: View {
@@ -185,7 +185,7 @@ struct Card: View {
             Text(t.title(n)).font(.system(size: 12.5, weight: .medium)).lineLimit(2).truncationMode(.middle)
             Owner(tag: t.projects.tag(n)).padding(.vertical, 2)
             Text((t.path(n) as NSString).deletingLastPathComponent).font(.system(size: 11)).foregroundStyle(.white.opacity(0.58)).lineLimit(2).truncationMode(.middle).textSelection(.enabled)
-            HStack(spacing: 6) { OrbButton(icon: "eye.fill", tint: 1, title: "Mira'l", size: 38) { m.quickLook() }.spot("look"); OrbButton(icon: "folder.fill", tint: 3, title: "Finder", size: 38) { m.reveal() }; OrbButton(icon: "trash.fill", tint: 5, title: "Esborra", size: 38) { m.trash() }.spot("trash") }.padding(.top, 9)
+            HStack(spacing: 6) { OrbButton(icon: "eye.fill", tint: 1, title: L("Mira'l"), size: 38) { m.quickLook() }.spot("look"); OrbButton(icon: "folder.fill", tint: 3, title: "Finder", size: 38) { m.reveal() }; OrbButton(icon: "trash.fill", tint: 5, title: L("Esborra"), size: 38) { m.trash() }.spot("trash") }.padding(.top, 9)
         }
     }
 }
@@ -199,7 +199,7 @@ struct LandButton: View {
 /// What the balls are: single files, or whole folders.
 struct MapTabs: View {
     @ObservedObject var m: AppModel
-    var body: some View { HStack(spacing: 0) { tab("Fitxers més grans", false); tab("Carpetes", true) }.padding(3).background(.white.opacity(0.07), in: Capsule()) }
+    var body: some View { HStack(spacing: 0) { tab(L("Fitxers més grans"), false); tab(L("Carpetes"), true) }.padding(3).background(.white.opacity(0.07), in: Capsule()) }
     private func tab(_ s: String, _ f: Bool) -> some View { Button { m.setFolders(f) } label: { Text(s).font(.system(size: 12.5, weight: m.folders == f ? .semibold : .medium)).foregroundStyle(.white.opacity(m.folders == f ? 1 : 0.65)).frame(maxWidth: .infinity).frame(height: 28).background(.white.opacity(m.folders == f ? 0.17 : 0), in: Capsule()).contentShape(Capsule()) }.buttonStyle(.plain).accessibilityAddTraits(m.folders == f ? .isSelected : []) }
 }
 struct Hint: View { var body: some View { Text("Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra").font(.system(size: 12.5, weight: .medium)).foregroundStyle(.white.opacity(0.85)).padding(.horizontal, 16).frame(height: 38).glass(19) } }

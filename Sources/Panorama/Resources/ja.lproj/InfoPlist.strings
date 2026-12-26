@@ -1,0 +1,6 @@
+NSDesktopFolderUsageDescription = "ファイルのサイズを測り、星として表示するためです。";
+NSDocumentsFolderUsageDescription = "ファイルのサイズを測り、星として表示するためです。";
+NSDownloadsFolderUsageDescription = "ファイルのサイズを測り、星として表示するためです。";
+NSRemovableVolumesUsageDescription = "ファイルのサイズを測り、星として表示するためです。";
+NSNetworkVolumesUsageDescription = "ファイルのサイズを測り、星として表示するためです。";
+NSAppleEventsUsageDescription = "ブラウザで開いているタブを一覧表示し、選んだものを閉じるために使います。";

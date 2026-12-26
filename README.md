@@ -8,7 +8,7 @@
 
 <p align="center"><img src="assets/flight.png" width="900" alt="A swan flying over folders drawn as bubbles"></p>
 
-A native, open-source Mac app. The interface is currently in Catalan only; translations are welcome. The pictures come from test folders.
+A native, open-source Mac app. It follows the language of your Mac: Catalan, Spanish, English, French, German or Japanese, and English for the rest. The pictures come from test folders.
 
 ## What it does
 
@@ -38,7 +38,7 @@ The clean-up has been tested on test folders. Cleaning real files, tasks that ne
 
 ## Privacy
 
-Nothing leaves your Mac except what you ask for: "Busca actualitzacions" (look for updates) asks the App Store and the websites of your apps, and "Correu" (mail) talks directly to your mail server. Your mail password is not saved.
+Nothing leaves your Mac except what you ask for: "Check for updates" asks the App Store and the websites of your apps, and "Mail" talks directly to your mail server. Your mail password is not saved.
 
 ## Install
 
@@ -57,6 +57,8 @@ Then drag `dist/Panorama.app` to Applications.
 ```bash
 dist/Panorama.app/Contents/MacOS/Panorama --care-report    # what the clean-up would find, touching nothing
 ```
+
+The texts live in `Sources/*/Resources/<language>.lproj`. `python3 tools/strings.py` checks that no translation is missing.
 
 ## Related apps
 

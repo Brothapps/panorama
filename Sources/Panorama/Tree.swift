@@ -38,7 +38,7 @@ final class FileTree {
     /// Short name for display (the root is stored as a full path).
     func title(_ i: Int) -> String {
         if i != 0 { return name(i) }
-        return rootPath == "/" ? "Disc" : (rootPath as NSString).lastPathComponent
+        return rootPath == "/" ? L("Disc") : (rootPath as NSString).lastPathComponent
     }
     /// A name worth reading: machine-made ones (hashes, UUIDs) give way to the folders that explain them.
     func nick(_ i: Int) -> String {
@@ -112,5 +112,5 @@ func formatBytes(_ b: UInt64) -> String {
     let f = ByteCountFormatter(); f.countStyle = .file; f.allowsNonnumericFormatting = false
     return f.string(fromByteCount: Int64(clamping: b))
 }
-let groupedNumber: NumberFormatter = { let f = NumberFormatter(); f.numberStyle = .decimal; f.locale = Locale(identifier: "ca_ES"); return f }()
+let groupedNumber: NumberFormatter = { let f = NumberFormatter(); f.numberStyle = .decimal; f.locale = language; return f }()
 func formatCount(_ n: Int) -> String { groupedNumber.string(from: n as NSNumber) ?? "\(n)" }

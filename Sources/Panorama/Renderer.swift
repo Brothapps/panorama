@@ -83,7 +83,7 @@ final class Renderer {
         if let r = Bundle.main.resourceURL { c.append(r.appendingPathComponent("Shaders.metal")) }
         c.append(URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Resources/Shaders.metal"))
         for u in c where FileManager.default.fileExists(atPath: u.path) { return try String(contentsOf: u, encoding: .utf8) }
-        throw NSError(domain: "Panorama", code: 1, userInfo: [NSLocalizedDescriptionKey: "No s'ha trobat Shaders.metal"])
+        throw NSError(domain: "Panorama", code: 1, userInfo: [NSLocalizedDescriptionKey: L("No s'ha trobat Shaders.metal")])
     }
 
     private func makeNoise() {
