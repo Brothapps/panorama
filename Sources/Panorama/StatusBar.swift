@@ -123,6 +123,8 @@ struct StatusPanel: View {
             Divider().padding(.horizontal, 8).padding(.vertical, 6)
             opt("trash.fill", 4, "Obre la Paperera") { close(); NSWorkspace.shared.open(FileManager.default.urls(for: .trashDirectory, in: .userDomainMask)[0]) }
             opt("lock.fill", 3, "Permisos d'accés al disc") { close(); AppModel.openPrivacy() }
+            opt("chevron.left.forwardslash.chevron.right", 0, "Codi a GitHub") { close(); Links.shared.openCode() }
+            if Links.coffee != nil { opt("cup.and.saucer.fill", 4, "Convida'ns a un cafè") { close(); Links.shared.openCoffee() } }
             opt("power", 5, "Surt de Panorama") { NSApp.terminate(nil) }
         }.padding(.horizontal, -8)
     }

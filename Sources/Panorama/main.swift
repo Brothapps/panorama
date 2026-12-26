@@ -61,12 +61,12 @@ final class PassthroughHost<V: View>: NSHostingView<V> {
         let main = NSMenu()
         func menu(_ t: String, _ items: [NSMenuItem]) { let i = NSMenuItem(), m = NSMenu(title: t); items.forEach { m.addItem($0) }; i.submenu = m; main.addItem(i) }
         func it(_ t: String, _ a: Selector?, _ k: String = "", _ mod: NSEvent.ModifierFlags = .command, mine: Bool = true) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); i.keyEquivalentModifierMask = mod; if mine { i.target = self }; return i }
-        menu("Panorama", [it("Quant a Panorama", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), mine: false), .separator(), it("Amaga Panorama", #selector(NSApplication.hide(_:)), "h", mine: false), it("Surt de Panorama", #selector(NSApplication.terminate(_:)), "q", mine: false)])
+        menu("Panorama", [Links.shared.aboutItem, .separator(), it("Amaga Panorama", #selector(NSApplication.hide(_:)), "h", mine: false), it("Surt de Panorama", #selector(NSApplication.terminate(_:)), "q", mine: false)])
         menu("Fitxer", [it("Obre una carpeta…", #selector(openFolder), "o"), it("Torna a escanejar", #selector(rescan), "r", [.command, .shift]), .separator(), it("Obre l'element", #selector(openItem), "\u{F701}"), it("Vista Ràpida", #selector(quick), "y"), it("Mostra al Finder", #selector(reveal), "r"), it("Mou a la Paperera", #selector(trash), "\u{8}"), .separator(), it("Tanca la finestra", #selector(NSWindow.performClose(_:)), "w", mine: false)])
         menu("Edició", [it("Retalla", #selector(NSText.cut(_:)), "x", mine: false), it("Copia", #selector(NSText.copy(_:)), "c", mine: false), it("Enganxa", #selector(NSText.paste(_:)), "v", mine: false), it("Selecciona-ho tot", #selector(NSText.selectAll(_:)), "a", mine: false), .separator(), it("Cerca", #selector(find), "f")])
         menu("Vista", [it("Neteja", #selector(clean), "n"), it("Enrere", #selector(back), "["), it("Vola com un ocell", #selector(fly), "b")])
         menu("Finestra", [it("Minimitza", #selector(NSWindow.performMiniaturize(_:)), "m", mine: false), it("Pantalla completa", #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control], mine: false)])
-        menu("Ajuda", [it("Com es vola", #selector(help), "?")])
+        menu("Ajuda", [it("Com es vola", #selector(help), "?"), .separator()] + Links.shared.items)
         NSApp.mainMenu = main
     }
 }

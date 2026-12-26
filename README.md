@@ -1,11 +1,14 @@
 <p align="center"><img src="assets/icon.png" width="160" alt="Panorama"></p>
 <h1 align="center">Panorama</h1>
 <p align="center">Your disk as a world you can fly over,<br>and everything you need to keep your Mac clean.</p>
+<p align="center"><b>The equivalent of CleanMyMac, but free, forever.</b></p>
 <p align="center"><a href="README.ca.md">Català</a></p>
+
+<p align="center"><a href="https://buy.stripe.com/eVq28qdPi7Mh9o56DX24000"><img src="assets/coffee.svg" width="236" alt="Buy us a coffee"></a></p>
 
 <p align="center"><img src="assets/flight.png" width="900" alt="A swan flying over folders drawn as bubbles"></p>
 
-A free, native Mac app. The interface is currently in Catalan only; translations are welcome. The pictures come from test folders.
+A native, open-source Mac app. The interface is currently in Catalan only; translations are welcome. The pictures come from test folders.
 
 ## What it does
 

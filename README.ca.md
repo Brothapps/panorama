@@ -1,11 +1,14 @@
 <p align="center"><img src="assets/icon.png" width="160" alt="Panorama"></p>
 <h1 align="center">Panorama</h1>
 <p align="center">El teu disc com un món que pots sobrevolar,<br>i tot el que cal per tenir el Mac net.</p>
+<p align="center"><b>L'equivalent de CleanMyMac, però gratis, per sempre.</b></p>
 <p align="center"><a href="README.md">English</a></p>
+
+<p align="center"><a href="https://buy.stripe.com/eVq28qdPi7Mh9o56DX24000"><img src="assets/coffee.ca.svg" width="278" alt="Convida'ns a un cafè"></a></p>
 
 <p align="center"><img src="assets/flight.png" width="900" alt="Un cigne sobrevola carpetes dibuixades com a bombolles"></p>
 
-App nativa per a Mac, gratuïta. Les imatges són de carpetes de prova.
+App nativa per a Mac, de codi obert. Les imatges són de carpetes de prova.
 
 ## Què fa
 
