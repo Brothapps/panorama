@@ -75,7 +75,7 @@ final class Projects: @unchecked Sendable {
     }
 
     // ── Apps and tools ──
-    private static let tools: [String: String] = [".ollama": "Ollama", ".codex": "Codex", ".claude": "Claude Code", ".gradle": "Gradle", ".npm": "npm", ".expo": "Expo", ".backcode": "Backcode", ".cocoapods": "CocoaPods", ".cargo": "Rust", ".rustup": "Rust", ".bun": "Bun", ".pnpm-store": "pnpm", ".docker": "Docker", ".vscode": "VS Code", ".cursor": "Cursor", ".nvm": "Node.js", ".android": "Android", ".Trash": "Paperera"]
+    private static let tools: [String: String] = [".ollama": "Ollama", ".codex": "Codex", ".claude": "Claude Code", ".gradle": "Gradle", ".npm": "npm", ".expo": "Expo", ".cocoapods": "CocoaPods", ".cargo": "Rust", ".rustup": "Rust", ".bun": "Bun", ".pnpm-store": "pnpm", ".docker": "Docker", ".vscode": "VS Code", ".cursor": "Cursor", ".nvm": "Node.js", ".android": "Android", ".Trash": "Paperera"]
     private static let places: [String: String] = ["Downloads": "Baixades", "Documents": "Documents", "Desktop": "Escriptori", "Movies": "Vídeos", "Music": "Música", "Pictures": "Imatges", "Applications": "Aplicacions", "Public": "Pública"]
     private static func plain(_ s: String) -> String {      // com.google.Chrome → Chrome
         let p = s.split(separator: "."); let n = p.count >= 3 && ["com", "org", "net", "io", "app", "dev", "group"].contains(p[0]) ? String(p[p[0] == "group" && p.count > 3 ? 3 : 2]) : s; return n.prefix(1).uppercased() + n.dropFirst()
