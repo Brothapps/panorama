@@ -1,0 +1,71 @@
+<p align="center"><img src="assets/icon.png" width="160" alt="Panorama"></p>
+<h1 align="center">Panorama</h1>
+<p align="center">El teu disc com un món que pots sobrevolar,<br>i tot el que cal per tenir el Mac net.</p>
+<p align="center"><a href="README.md">English</a></p>
+
+<p align="center"><img src="assets/flight.png" width="900" alt="Un cigne sobrevola carpetes dibuixades com a bombolles"></p>
+
+App nativa per a Mac, gratuïta. Les imatges són de carpetes de prova.
+
+## Què fa
+
+<p align="center"><img src="assets/map.png" width="760" alt="Mapa del disc, amb les carpetes grans com a esferes més grans i vermelles"></p>
+
+- **Mapa del disc.** Cada fitxer és una esfera: com més ocupa, més gran i més vermella. Diu de quin projecte o app és.
+- **Vol.** Sobrevola'l com un cigne i entra dins de qualsevol bombolla. Dins d'una carpeta hi suren els seus fitxers; dins d'un fitxer, una galàxia feta amb els seus bytes i la seva vista prèvia.
+- **Neteja.** Memòries cau, registres, Xcode, brossa d'eines i models d'IA, papereres, adjunts del Mail, instal·ladors, restes d'apps, idiomes, codi Intel i còpies d'iPhone.
+- **Fitxers.** Duplicats comprovats byte a byte, fotos semblants, grans, oblidats, baixades i còpies locals del núvol.
+- **Apps.** Desinstal·la-les amb tot el que han deixat i busca actualitzacions.
+- **Arrencada, privacitat, pestanyes, correu, manteniment i estat del Mac.**
+
+No inclou antivirus.
+
+<p align="center"><img src="assets/clean.png" width="760" alt="Neteja, amb cada mena de brossa com una esfera"></p>
+
+## Com t'esborra coses
+
+- Res sense el teu clic. El que és dubtós surt sense triar.
+- Les memòries cau esperen un minut abans d'esborrar-se, i pots desfer-ho. Els teus fitxers van a la Paperera.
+- De cada grup de duplicats o fotos semblants sempre en queda un.
+- Només esborra directament en llocs coneguts. Mai no toca claus, contrasenyes, missatges ni fototeques.
+- L'espai que diu és el que recuperes de debò, sense comptar dades compartides.
+- El que demana contrasenya la demana macOS; Panorama no la veu mai.
+
+La neteja s'ha provat amb carpetes de prova. Encara no s'han comprovat la neteja de fitxers reals, les tasques amb contrasenya, el núvol ni el correu real: repassa la llista abans de clicar i tingues una còpia de seguretat.
+
+## Privacitat
+
+No surt res del teu Mac, tret del que demanes: «Busca actualitzacions» pregunta a l'App Store i als webs de les teves apps, i «Correu» parla directament amb el teu servidor. La contrasenya del correu no es desa.
+
+## Instal·lar
+
+Encara no hi ha cap descàrrega: te la compiles tu, amb una sola ordre. Cal macOS 14 o posterior i les eines de Swift (`xcode-select --install`).
+
+```bash
+git clone https://github.com/Brothapps/panorama.git
+cd panorama
+./build.sh          # crea dist/Panorama.app
+```
+
+Després, arrossega `dist/Panorama.app` a Aplicacions.
+
+## Desenvolupament
+
+```bash
+dist/Panorama.app/Contents/MacOS/Panorama --care-report    # què trobaria la neteja, sense tocar res
+```
+
+## Altres apps de la família
+
+- [Cosmorama](https://github.com/Brothapps/cosmorama): allibera el que deixen les eines de desenvolupament
+- [Diorama](https://github.com/Brothapps/diorama): l'Escriptori net amb un clic
+- [Sonorama](https://github.com/Brothapps/sonorama): el volum de cada app per separat
+- [Botview](https://github.com/Brothapps/botview): què fan els teus agents de programació
+
+## Col·laborar
+
+S'accepten incidències i pull requests.
+
+## Llicència
+
+[MIT](LICENSE)
