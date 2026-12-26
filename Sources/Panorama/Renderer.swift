@@ -38,7 +38,9 @@ final class Renderer {
 
     var stage: Stage? { didSet { spotlight = nil; hover = nil } }
     /// The view we are leaving: drawn at `ghostScale` around `ghostAt` while it fades
-    var ghost: Stage?, ghostAt = SIMD3<Double>(), ghostScale = 1.0, ghostFade: Float = 0
+    var ghost: Stage?, ghostAt = SIMD3<Double>(), ghostScale = 1.0, ghostFade: Float = 0, ghostSwell: Float = 0
+    /// 0: the map lies flat. 1: it has the depth of a ball.
+    var swell: Float = 0
     /// The bubble around us (`roomA`) and the one we are going into or coming out of (`roomB`). `inner`: what is on stage lives inside `roomB`. `skin`: that bubble as seen from outside.
     var roomA: Room?, roomB: Room?, inner = false, skin = -1, peek: Peek?
     var feathers: [Feather] = []
@@ -135,7 +137,8 @@ final class Renderer {
         for b in s.bodies { let q = rel(b, cam), along = dot(q, rd), perp = length(q - rd * along); if along > 0, perp < b.r + 3 * ui / focal * along, along < near { best = b.node; near = along } }
         return best
     }
-    private func rel(_ b: Body, _ cam: Camera) -> SIMD3<Float> { SIMD3<Float>(SIMD3<Double>(b.p3) - cam.pos) }
+    func place(_ b: Body) -> SIMD3<Double> { SIMD3<Double>(b.p3 + b.deep * swell) }
+    private func rel(_ b: Body, _ cam: Camera) -> SIMD3<Float> { SIMD3<Float>(place(b) - cam.pos) }
 
     /// Distance to the nearest sphere: sets the pace of flight.
     func localScale(_ p: SIMD3<Double>) -> Float {
@@ -153,7 +156,7 @@ final class Renderer {
             if live { bigs.append((b, r / max(length(q), 1e-6) * focal, q)) }
         }
         func sort(_ a: Int) { heroes[a...].sort { simd_length_squared(SIMD3($0.c.x, $0.c.y, $0.c.z)) > simd_length_squared(SIMD3($1.c.x, $1.c.y, $1.c.z)) } }
-        func ghosts() { if let g = ghost, ghostFade > 0.003 { for b in g.bodies { put(b, SIMD3<Float>(ghostAt + SIMD3<Double>(b.p3) * ghostScale - cam.pos), b.r * Float(ghostScale), ghostFade, false) } } }
+        func ghosts() { if let g = ghost, ghostFade > 0.003 { for b in g.bodies { put(b, SIMD3<Float>(ghostAt + SIMD3<Double>(b.p3 + b.deep * ghostSwell) * ghostScale - cam.pos), b.r * Float(ghostScale), ghostFade, false) } } }
         func lives() { if let s = stage { for (i, b) in s.bodies.enumerated() where b.r > 0 && !hidden.contains(b.node) {
             let x = min(1, max(0, birth * 1.6 - 0.6 * Float(i) / Float(max(1, s.bodies.count)))), k = 1 - pow(1 - x, 3); put(b, rel(b, cam), b.r * (0.35 + 0.65 * k), k, true) } } }
         // What is outside the bubble goes first, then its skin and its air, then what is inside
@@ -177,7 +180,7 @@ final class Renderer {
         func clash(_ b: SIMD4<Float>, _ m: Float) -> Bool { boxes.contains { b.x < $0.z + m && b.z > $0.x - m && b.y < $0.w + m && b.w > $0.y - m } }
         func text(_ g: LabelAtlas.Entry, _ k: Float, _ c: SIMD2<Float>, _ col: SIMD4<Float>) { let sz = SIMD2(Float(g.size.x), Float(g.size.y)) * k, p = c - sz / 2; out.append(GlyphV(rect: [p.x, p.y, sz.x, sz.y], uv: g.uv, col: col)) }
         let air = birdAmount > 0.3, clear = peek?.room.amount ?? 0; func within(_ n: Int) -> Bool { peek?.stage.body(n) != nil }
-        func masked(_ b: Body, _ r: SIMD3<Float>) -> Bool { let far = length(r), rd = r / far; return (birdAmount > 0 || far < 2400) && bigs.contains { let al = dot($0.2, rd); return $0.0.node != b.node && !(within(b.node) && $0.0.node == peek!.node) && al < far && al > 0 && length($0.2 - rd * al) < $0.0.r } }
+        func masked(_ b: Body, _ r: SIMD3<Float>) -> Bool { let far = length(r), rd = r / far; return (birdAmount > 0 || far < 2400 || swell > 0.02) && bigs.contains { let al = dot($0.2, rd); return $0.0.node != b.node && !(within(b.node) && $0.0.node == peek!.node) && al < far && al > 0 && length($0.2 - rd * al) < $0.0.r } }
         // Inside each sphere: its size first, then its name. The lettering grows with the sphere.
         bigs.sort { $0.1 > $1.1 }
         for (b, px, r) in bigs.prefix(110) where px < h * 1.2 {

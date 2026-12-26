@@ -11,7 +11,7 @@ App nativa per a Mac, gratuïta. Les imatges són de carpetes de prova.
 
 <p align="center"><img src="assets/map.png" width="760" alt="Mapa del disc, amb les carpetes grans com a esferes més grans i vermelles"></p>
 
-- **Mapa del disc.** Cada fitxer és una esfera: com més ocupa, més gran i més vermella. Diu de quin projecte o app és.
+- **Mapa del disc.** Cada fitxer és una esfera: com més ocupa, més gran i més vermella. Diu de quin projecte o app és. Arrossega per girar-lo com una bola; amb Maj o el botó dret, el mous.
 - **Vol.** Sobrevola'l com un cigne i entra dins de qualsevol bombolla. Dins d'una carpeta hi suren els seus fitxers; dins d'un fitxer, una galàxia feta amb els seus bytes i la seva vista prèvia.
 - **Neteja.** Memòries cau, registres, Xcode, brossa d'eines i models d'IA, papereres, adjunts del Mail, instal·ladors, restes d'apps, idiomes, codi Intel i còpies d'iPhone.
 - **Fitxers.** Duplicats comprovats byte a byte, fotos semblants, grans, oblidats, baixades i còpies locals del núvol.

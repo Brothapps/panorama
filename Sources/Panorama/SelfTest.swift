@@ -130,7 +130,35 @@ import simd
         await press("fly"); await wait(0.6); check(v.flight.flying, "«Vola» takes off"); await wait(0.6); await press("fly"); await wait(0.8); check(!v.flight.flying, "«Aterra» lands")
         check(d.window.firstResponder === v, "keyboard still drives the map")
         v.pause(true); await wait(0.3); let f0 = v.frames; await wait(0.4); let f1 = v.frames; v.pause(false); await wait(0.5); check(f1 == f0 && v.frames > f1 + 30, "the map stops while hidden and starts again (\(f1 - f0), \(v.frames - f1) frames)")
+        await turns(); await wait(0.3)
+        m.select(nil); check(!m.canGoBack, "at the top there is nowhere to go up"); await press("back"); await wait(0.8); check(m.phase == .welcome, "«Enrere» at the top goes to the start screen"); snap("back-home")
         m.history = keep; AppModel.store.set(try? JSONEncoder().encode(keep), forKey: "history"); exit(0)
+    }
+    /// Turning the ball by hand, moving it, and back to the front.
+    private func turns() async {
+        let m = d.model, v = d.view!, w = d.window!; m.select(nil); v.home(); await wait(1.4)
+        func pull(_ a: NSPoint, _ b: NSPoint, right: Bool = false, slow: Bool = true) async {
+            let k: [NSEvent.EventType] = right ? [.rightMouseDown, .rightMouseDragged, .rightMouseUp] : [.leftMouseDown, .leftMouseDragged, .leftMouseUp]; var was = a
+            func send(_ t: NSEvent.EventType, _ p: NSPoint) {      // through CGEvent, so the event carries its movement
+                let e = NSEvent.mouseEvent(with: t, location: v.convert(p, to: nil), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!, c = e.cgEvent!
+                c.setIntegerValueField(.mouseEventDeltaX, value: Int64((p.x - was.x).rounded())); c.setIntegerValueField(.mouseEventDeltaY, value: Int64((was.y - p.y).rounded())); was = p
+                let q = NSEvent(cgEvent: c)!; switch t { case .leftMouseDown: v.mouseDown(with: q); case .rightMouseDown: v.rightMouseDown(with: q); case .leftMouseDragged: v.mouseDragged(with: q); case .rightMouseDragged: v.rightMouseDragged(with: q); case .leftMouseUp: v.mouseUp(with: q); default: v.rightMouseUp(with: q) }
+            }
+            send(k[0], a); for i in 1...30 { let x = CGFloat(i) / 30; send(k[1], NSPoint(x: a.x + (b.x - a.x) * x, y: a.y + (b.y - a.y) * x)); await wait(0.012) }; if slow { await wait(0.12) }; send(k[2], b)
+        }
+        let c = NSPoint(x: v.bounds.width * 0.35, y: v.bounds.midY), top = v.renderer.stage!.bodies[0], h0 = v.map.half
+        check(v.map.turned < 0.001 && v.renderer.swell == 0, "from the front the map is flat")
+        v.resetStats(); await pull(c, NSPoint(x: c.x + 220, y: c.y)); await wait(0.3); say(v.stats.report("turn", hz: 120)); snap("turn-1")
+        check(v.map.turned > 0.5 && v.renderer.swell > 0.5, String(format: "dragging turns the ball (%.2f rad)", v.map.turned)); check(m.selected == nil, "and chooses nothing")
+        let q = v.map.q; await wait(0.4); check(abs(simd_dot(q.vector, v.map.q.vector)) > 0.99999, "it stays where it is left")
+        let b = v.renderer.stage!.bodies.first { v.aim(at: $0.node); return v.renderer.hover == $0.node }; v.aim(nil); check(b != nil, "turned balls can still be pointed at")
+        let all = v.renderer.stage!.bodies; var touch = 0; for i in all.indices { for j in 0..<i where simd_distance(all[i].p3 + all[i].deep, all[j].p3 + all[j].deep) < (all[i].r + all[j].r) * 0.999 { touch += 1 } }; check(touch == 0, "in the ball nothing overlaps (\(touch))")
+        await pull(c, NSPoint(x: c.x + 200, y: c.y - 60), slow: false); let s0 = v.map.turned; await wait(0.25); check(abs(v.map.turned - s0) > 0.02, "let go in motion, it keeps turning"); await wait(2.6); check(!v.map.busy, "and comes to rest"); snap("turn-2")
+        let p0 = v.map.spot, q1 = v.map.q; await pull(c, NSPoint(x: c.x + 90, y: c.y + 40), right: true); check(simd_distance(p0, v.map.spot) > 20 && abs(simd_dot(q1.vector, v.map.q.vector)) > 0.99999, "the other button moves it without turning")
+        v.map.zoom(-1, at: v.map.spot); await wait(0.8); check(v.map.half < h0 * 0.5, "zoom works while turned"); snap("turn-3")
+        v.home(); await wait(1.8); check(v.map.turned < 0.001 && v.renderer.swell == 0 && simd_length(v.map.spot) < 1, "home brings the front back")
+        await pull(c, NSPoint(x: c.x - 260, y: c.y)); m.pick(top.node); await wait(1.8); check(v.map.turned < 0.001 && m.selected == top.node, "choosing in the list faces the front again"); m.select(nil)
+        await pull(c, NSPoint(x: c.x, y: c.y + 330)); v.takeOff(); await wait(1.3); check(v.flight.flying && v.renderer.swell < 0.01, "taking off flattens it"); snap("turn-4-fly"); v.land(); await wait(1.4); check(v.map.turned < 0.001, "landing too")
     }
     /// How late each way of getting back to the main thread arrives, with the map drawing at full speed.
     private func probe() {
@@ -188,7 +216,7 @@ import simd
             v.aim(nil); await wait(0.9); v.resetStats(); key(53, "\u{1b}"); await wait(1.6); say(v.stats.report("back", hz: hz)); check(m.here == root, "Esc goes back out")
             m.query = "dmg"; await wait(1); snap("8-search"); check(!m.results.isEmpty, "search finds files (\(m.results.count))"); if let r = m.results.first(where: { !t.isDir($0) }) { m.pick(r); await wait(1.8); check(m.selected == r, "search result gets chosen"); snap("9-found") }
             m.enter(root); m.setFolders(false); await wait(1.6); let g = v.renderer.stage!.bodies[8].p
-            v.resetStats(); for k in 0..<50 { v.map.zoom(k < 25 ? -0.09 : 0.09, at: [Double(g.x), Double(g.y)]); await wait(0.05) }; say(v.stats.report("zoom", hz: hz))
+            v.resetStats(); for k in 0..<50 { v.map.zoom(k < 25 ? -0.09 : 0.09, at: [Double(g.x), Double(g.y), 0]); await wait(0.05) }; say(v.stats.report("zoom", hz: hz))
             v.home(); await wait(1); v.aim(NSPoint(x: v.bounds.midX, y: v.bounds.midY * 0.9)); key(49, " "); await wait(1.5); snap("10-takeoff"); await measure("fly", 4); snap("11-fly")
             check(v.flight.flying, "Space takes off"); key(49, " "); v.aim(nil); await wait(1.5); check(!v.flight.flying, "Space lands"); snap("12-landed"); say("final res \(v.resScale) \(v.pixelSize)")
             try? log.write(toFile: a[1] + "/log.txt", atomically: true, encoding: .utf8); exit(0)

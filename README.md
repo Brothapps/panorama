@@ -11,7 +11,7 @@ A free, native Mac app. The interface is currently in Catalan only; translations
 
 <p align="center"><img src="assets/map.png" width="760" alt="Disk map, with bigger folders as bigger, redder spheres"></p>
 
-- **Disk map.** Every file is a sphere: the more space it takes, the bigger and redder it is. Panorama tells you which project or app it belongs to.
+- **Disk map.** Every file is a sphere: the more space it takes, the bigger and redder it is. Panorama tells you which project or app it belongs to. Drag to turn the map into a ball you can spin; Shift-drag or the right button moves it.
 - **Flight.** Fly over it as a swan and enter any bubble. Inside a folder, its files float around you; inside a file, there is a galaxy made of its bytes, with a preview.
 - **Clean-up.** Caches, logs, Xcode, developer junk and AI models, trash cans, Mail attachments, installers, app leftovers, languages, Intel code and iPhone backups.
 - **Files.** Duplicates compared byte by byte, similar photos, large and forgotten files, downloads and local copies of cloud files.

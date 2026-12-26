@@ -31,6 +31,7 @@ enum Headless {
         let tex = dev.makeTexture(descriptor: d)!
         if opt(a, "ui") == "0" { R.overlayHidden = true }; R.ui = Float(H) / 935
         let map = MapCamera(), fl = Flight(); map.aspect = Double(W) / Double(H); map.inset = Double(opt(a, "inset") ?? "0.216")!; map.jump(.zero, 1000 * Double(opt(a, "k") ?? "1.12")!); if let h = opt(a, "hover") { R.hover = sc.bodies[Int(h)!].node }
+        if let v = opt(a, "turn") { let p = v.split(separator: ",").map { Double($0)! }; map.turn([p[0], p[1]]); R.swell = map.swell }
         let time0 = Double(opt(a, "time") ?? "20")!
         if a[0] == "--shot" {
             for i in 0..<Int(opt(a, "frames") ?? "40")! { if i == 40 { R.gpuMin = 1e9 }; R.render(map.pose(), to: tex, time: time0 + Double(i) / 60, dt: i < 30 ? 0.25 : 1.0 / 60, wait: true) }

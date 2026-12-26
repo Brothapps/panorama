@@ -115,8 +115,8 @@ struct Trail: View {
     @ObservedObject var m: AppModel
     var body: some View {
         HStack(spacing: 10) {
-            Button { m.back() } label: { HStack(spacing: 6) { Image(systemName: "chevron.left").font(.system(size: 13, weight: .bold)); Text("Enrere").font(.system(size: 13, weight: .semibold)) }.padding(.horizontal, 14).frame(height: 34).contentShape(Capsule()) }
-                .buttonStyle(.plain).glass(17).opacity(m.canGoBack ? 1 : 0.4).disabled(!m.canGoBack).help("Torna a la carpeta anterior (Esc)").spot("back")
+            Button { m.canGoBack ? m.back() : m.goHome() } label: { HStack(spacing: 6) { Image(systemName: "chevron.left").font(.system(size: 13, weight: .bold)); Text("Enrere").font(.system(size: 13, weight: .semibold)) }.padding(.horizontal, 14).frame(height: 34).contentShape(Capsule()) }
+                .buttonStyle(.plain).glass(17).help(m.canGoBack ? "Torna a la carpeta anterior (Esc)" : "Torna a la pantalla d'inici").spot("back")
             if let t = m.tree {
                 let all = m.trail, shown = all.count > 5 ? [all[0], -1] + all.suffix(3) : all, names = shown.map { $0 < 0 ? "" : $0 == 0 && t.rootPath == "/" ? "Tot el disc" : t.title($0) }
                 HStack(spacing: 2) { ForEach(Array(shown.enumerated()), id: \.offset) { i, n in

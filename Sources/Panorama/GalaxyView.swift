@@ -11,7 +11,9 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
     private(set) lazy var dive: Dive = { let d = Dive(renderer, flight, bird); d.changed = { [weak self] s in self?.model.inside = s.map { AppModel.Inside(name: $0.tree.title($0.root), size: $0.tree.size[$0.root], count: Int($0.tree.sub[$0.root]) - 1, file: !$0.tree.isDir($0.root), list: $0.list, more: $0.tree.isDir($0.root) ? max(0, $0.tree.children(AppModel.unwrap($0.tree, $0.root)).filter { [t = $0.tree] in t.size[$0] > 0 }.count - $0.list.count) : 0) } }; return d }()
     private let ml = CAMetalLayer()
     private var link: CADisplayLink?, last: CFTimeInterval = 0, t0 = CACurrentMediaTime()
-    private var keys = Set<UInt16>(), mouse: NSPoint?, dragged: CGFloat = 0, look = SIMD2<Float>(), grab: SIMD2<Double>?, lastDrag = 0.0, dragV = SIMD2<Double>()
+    private var keys = Set<UInt16>(), mouse: NSPoint?, dragged: CGFloat = 0, look = SIMD2<Float>(), grab: SIMD3<Double>?, turning = false, lastDrag = 0.0, dragV = SIMD3<Double>(), spinV = SIMD2<Double>()
+    /// What the ball turns around when we are close: its depth, so it stays put
+    private var pivot = SIMD3<Float>(), straight = false
     private(set) var cam = Camera(pos: [0, 0, 4000], q: simd_quatf(ix: 0, iy: 0, iz: 0, r: 1), fov: MapCamera.fov)
     /// Blend between the map and the bird's eye
     private var from: Camera?, blend: Float = 1
@@ -64,11 +66,11 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
         if flight.flying { flight.flying = false; from = nil }; if dive.busy { let old = dive.levels.first?.outer; dive.reset(); model.inside = nil; if let old { renderer.stage = old } }
         let old = renderer.stage; renderer.stage = s; renderer.selected = nil; renderer.hidden = []; renderer.novas = []; renderer.labels.reset(); birthT = nil; renderer.birth = 1
         guard let s else { renderer.ghost = nil; return }
-        renderer.ghost = old; ghostT = now; let R = Double(Stage.radius)
+        renderer.ghost = old; renderer.ghostSwell = renderer.swell; ghostT = now; let R = Double(Stage.radius)
         if way == .into, let old, let b = old.body(s.root) ?? old.bodies.first(where: { s.tree.contains($0.node, s.root) }) {
-            let k = R / Double(b.r), c = SIMD2<Double>(b.p); renderer.ghostScale = k; renderer.ghostAt = SIMD3(-c.x * k, -c.y * k, 0); map.jump((map.at - c) * k, map.half * k); map.go(.zero, fit)
+            let k = R / Double(b.r), c = renderer.place(b); renderer.ghostScale = k; renderer.ghostAt = -c * k; map.carry((map.spot - c) * k, map.half * k); map.go(.zero, fit)
         } else if way == .out, let old, let b = s.body(old.root) ?? s.bodies.first(where: { s.tree.contains($0.node, old.root) }) {
-            let k = Double(b.r) / R, c = SIMD2<Double>(b.p); renderer.ghostScale = k; renderer.ghostAt = SIMD3(c.x, c.y, 0); map.jump(c + map.at * k, map.half * k); map.go(.zero, fit)
+            let k = Double(b.r) / R, c = renderer.place(b); renderer.ghostScale = k; renderer.ghostAt = c; map.carry(c + map.spot * k, map.half * k); map.go(.zero, fit)
         } else { renderer.ghostScale = 1; renderer.ghostAt = .zero; way == .fresh ? map.jump(.zero, fit) : map.go(.zero, fit) }
         birthT = now; renderer.birth = 0
     }
@@ -80,24 +82,25 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
     func reveal(_ n: Int) {
         if ground != nil { land() }; guard let b = renderer.stage?.body(n) else { return }
         let r = Double(b.r), p = SIMD2<Double>(b.p), d = p - map.at, px = r / map.half * Double(bounds.height) / 2
+        if map.turned > 0.05, !flight.flying { map.go(p, px < 15 ? r * 26 : map.half); return }      // it may be round the back: face the front again
         if px < 15 || abs(d.x) > map.half * map.aspect * (1 - map.inset) * 0.95 || abs(d.y) > map.half * 0.95 || flight.flying { land(); map.go(p, max(r * 7, min(map.half, r * 26))) }
     }
-    func zoom(_ k: Double) { map.zoom(log(k), at: map.at) }
+    func zoom(_ k: Double) { map.zoom(log(k), at: map.spot) }
     func takeOff() {
         guard !flight.flying, renderer.stage != nil else { return }
         if let s = renderer.stage, !s.folders { let f = Stage(s.tree, root: s.root, folders: true); if !f.bodies.isEmpty { ground = s; swap(to: f) } }
         // Same framing through a wide lens, then the bird takes over
-        let c = map.pose(), fwd = SIMD3<Double>(c.q.act([0, 1, 0])), d = map.half / tan(62 * .pi / 360)
+        map.hold(); straight = map.turned > 0.05; let fwd = MapCamera.front.act([0, 1, 0]), d = map.half / tan(62 * .pi / 360)
         from = cam; blend = 0; flight.place(SIMD3(map.at.x, map.at.y, 0) - simd_normalize(fwd + SIMD3(0, 0.55, 0.25)) * d * 0.9, lookAt: SIMD3(map.at.x, map.at.y, 0)); flight.fov = 62; flight.flying = true
         flight.scale = renderer.localScale(flight.pos); renderer.hover = nil
     }
     func land() {
-        guard flight.flying else { return }; flight.flying = false; dive.calm(); cam = dive.surface(cam); from = cam; blend = 0; if let g = ground { ground = nil; swap(to: g) }
+        guard flight.flying else { return }; flight.flying = false; straight = false; dive.calm(); cam = dive.surface(cam); from = cam; blend = 0; if let g = ground { ground = nil; swap(to: g) }
         map.jump(.zero, fit)        // always back to the whole picture
     }
     func explode(_ n: Int) {
         guard let b = renderer.stage?.body(n) else { return }
-        renderer.hidden.insert(n); renderer.novas.append(Supernova(pos: SIMD3(b.p.x, b.p.y, 0), radius: b.r, color: b.color, start: now))
+        renderer.hidden.insert(n); renderer.novas.append(Supernova(pos: SIMD3<Float>(renderer.place(b)), radius: b.r, color: b.color, start: now))
     }
 
     // ── Frame ──
@@ -135,6 +138,7 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
         if tick % 3 == 0 { localScale = renderer.localScale(flight.pos) }
         renderer.ui = Float((window?.backingScaleFactor ?? 2) * resScale); map.aspect = Double(bounds.width / max(1, bounds.height)); map.inset = model.phase == .galaxy && !model.uiHidden && !flight.flying ? Double((AppModel.panel - Rail.wide) / max(1, bounds.width)) : 0
         var inp = input(fdt); if flight.flying { dive.steer(&inp) }; map.step(Double(fdt))
+        let puff = flight.flying ? renderer.swell * exp(-6 * fdt) : map.swell; if !flight.flying { map.lift(SIMD3<Double>((puff - renderer.swell) * pivot)) }; renderer.swell = puff < 0.001 ? 0 : puff
         if flight.flying {
             flight.step(fdt, inp, localScale: localScale)
             dive.step(dt); dive.ahead(dt)
@@ -143,7 +147,7 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
         if let f = from {
             blend = min(1, blend + fdt / 0.9); let k = blend * blend * blend * (blend * (blend * 6 - 15) + 10)
             // Height eases on a logarithmic scale and the lens widens with it, so the ground never lurches
-            let z = exp(log(max(1e-6, abs(f.pos.z))) * Double(1 - k) + log(max(1e-6, abs(goal.pos.z))) * Double(k)), u = abs(f.pos.z - goal.pos.z) > 1e-6 ? (z - f.pos.z) / (goal.pos.z - f.pos.z) : Double(k)
+            let z = exp(log(max(1e-6, abs(f.pos.z))) * Double(1 - k) + log(max(1e-6, abs(goal.pos.z))) * Double(k)), u = !straight && abs(f.pos.z - goal.pos.z) > 1e-6 ? (z - f.pos.z) / (goal.pos.z - f.pos.z) : Double(k)
             cam = Camera(pos: SIMD3(f.pos.x + (goal.pos.x - f.pos.x) * u, f.pos.y + (goal.pos.y - f.pos.y) * u, z), q: simd_slerp(f.q, goal.q, k), fov: f.fov + (goal.fov - f.fov) * k); if blend >= 1 { from = nil }
         } else { cam = goal }; if flight.flying { dive.seen(goal) }
         renderer.extraLines = bird.lines(flight, cam, now, fdt); renderer.birdMesh = bird.mesh; renderer.feathers = bird.feathers; renderer.birdAmount = bird.opacity
@@ -177,37 +181,60 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
     // ── Mouse and trackpad ──
     private func ndc(_ m: NSPoint) -> SIMD2<Float> { [Float(m.x / bounds.width) * 2 - 1, Float(m.y / bounds.height) * 2 - 1] }
     private func ground(_ m: NSPoint) -> SIMD2<Double>? { Renderer.ground(cam, ndc(m), Float(map.aspect)).map { SIMD2<Double>($0) } }
+    /// The point under the pointer: on the flat map from the front, on whatever is there once it is a ball.
+    private func reach(_ m: NSPoint) -> SIMD3<Double>? {
+        if map.turned < 0.05, let g = ground(m), abs(map.spot.z) < 1 { return [g.x, g.y, 0] }
+        let px = SIMD2(Float(ml.drawableSize.width), Float(ml.drawableSize.height)), (_, r, u, f) = Renderer.basis(cam, Float(map.aspect)), n = ndc(m), d = SIMD3<Double>(f + r * n.x + u * n.y)
+        let far = simd_dot((renderer.pick(cam, n, px).flatMap { renderer.stage?.body($0) }.map(renderer.place) ?? map.spot) - cam.pos, SIMD3<Double>(f)); return far > 0 ? cam.pos + d * far : nil
+    }
     private func point() {
         var f: Int?
-        if renderer.stage != nil, let m = mouse, !overUI, !flight.flying, from == nil, grab == nil || dragged <= 4 { f = renderer.pick(cam, ndc(m), SIMD2(Float(ml.drawableSize.width), Float(ml.drawableSize.height))) }
+        if renderer.stage != nil, let m = mouse, !overUI, !flight.flying, from == nil, !(grab != nil || turning) || dragged <= 4 { f = renderer.pick(cam, ndc(m), SIMD2(Float(ml.drawableSize.width), Float(ml.drawableSize.height))) }
         if f != renderer.hover { renderer.hover = f; model.hovered = f; f == nil ? NSCursor.arrow.set() : NSCursor.pointingHand.set() }
     }
     private func at(_ e: NSEvent) -> NSPoint { convert(e.locationInWindow, from: nil) }
     override func mouseMoved(with e: NSEvent) { mouse = at(e) }
     override func mouseExited(with e: NSEvent) { mouse = nil }
-    override func mouseDown(with e: NSEvent) { window?.makeFirstResponder(self); mouse = at(e); dragged = 0; dragV = .zero; if !flight.flying { grab = ground(at(e)) } }
+    override func mouseDown(with e: NSEvent) { press(e, turn: !e.modifierFlags.contains(.shift)) }
+    private func press(_ e: NSEvent, turn: Bool) {
+        window?.makeFirstResponder(self); mouse = at(e); dragged = 0; dragV = .zero; spinV = .zero; turning = false; grab = nil; guard !flight.flying else { return }; map.hold()
+        guard turn else { grab = reach(at(e)); return }
+        // Close up, it turns around what is in the middle of the view; from afar, around its own centre
+        turning = true; pivot = .zero
+        if map.half < 700 { let c = NSPoint(x: bounds.midX - CGFloat(map.inset) * bounds.width / 2, y: bounds.midY); if let b = renderer.pick(cam, ndc(c), SIMD2(Float(ml.drawableSize.width), Float(ml.drawableSize.height))).flatMap({ renderer.stage?.body($0) }) { pivot = b.deep } }
+    }
     override func mouseDragged(with e: NSEvent) {
-        mouse = at(e); dragged += abs(e.deltaX) + abs(e.deltaY); guard dragged > 4, let g = grab, let p = ground(at(e)) else { return }
-        let d = g - p, t = CACurrentMediaTime(); map.pan(d); cam = map.pose(); dragV = dragV * 0.6 + d / max(0.004, t - lastDrag) * 0.4; lastDrag = t
+        mouse = at(e); dragged += abs(e.deltaX) + abs(e.deltaY); guard dragged > 4, !flight.flying else { return }; let t = CACurrentMediaTime(), dt = max(0.004, t - lastDrag)
+        if turning {      // half the height of the window is a bit more than a quarter turn
+            let d = SIMD2(Double(e.deltaX), Double(e.deltaY)) * (3.6 / Double(max(200, bounds.height))); map.turn(d); spinV = spinV * 0.6 + d / dt * 0.4; lastDrag = t; return
+        }
+        guard let g = grab else { return }
+        // Slides along the plane that faces us and goes through the point we hold
+        let (_, r, u, f) = Renderer.basis(cam, Float(map.aspect)), n = ndc(at(e)), F = SIMD3<Double>(f), p = cam.pos + SIMD3<Double>(f + r * n.x + u * n.y) * simd_dot(g - cam.pos, F)
+        let d = map.turned < 0.05 && abs(g.z) < 1 ? ground(at(e)).map { g - SIMD3($0.x, $0.y, 0) } ?? .zero : g - p
+        map.pan(d); cam = map.pose(); dragV = dragV * 0.6 + d / dt * 0.4; lastDrag = t
     }
     override func mouseUp(with e: NSEvent) {
-        let moved = dragged > 4; grab = nil
-        if moved { if CACurrentMediaTime() - lastDrag < 0.06 { map.fling(dragV) }; return }
+        let moved = dragged > 4, turned = turning; grab = nil; turning = false
+        if moved { if CACurrentMediaTime() - lastDrag < 0.06, !flight.flying { turned ? map.whirl(spinV) : map.fling(dragV) }; return }
         if flight.flying { let m = at(e); if model.phase == .galaxy, let n = renderer.pick(cam, ndc(m), SIMD2(Float(ml.drawableSize.width), Float(ml.drawableSize.height))) { dive.target = n }; return }       // flying: a click sends the bird there
         guard model.phase == .galaxy else { return }; point()
         click(double: e.clickCount == 2)
     }
     /// A folder opens; a file is chosen; empty space lets go.
     func click(double: Bool = false) {
-        guard let n = renderer.hover, let s = renderer.stage else { model.select(nil); return }
+        guard let n = renderer.hover, let s = renderer.stage else { model.select(nil); if double { home() }; return }
         if s.tree.isDir(n) { model.enter(n) } else { model.select(n); if double { model.quickLook() } }
     }
-    override func rightMouseDragged(with e: NSEvent) { if !flight.flying { map.orbit(Double(-e.deltaX) * 0.005, Double(-e.deltaY) * 0.005) } }
+    // The other button (or two fingers pressed, or Shift) moves it instead of turning it
+    override func rightMouseDown(with e: NSEvent) { press(e, turn: false) }
+    override func rightMouseDragged(with e: NSEvent) { mouseDragged(with: e) }
+    override func rightMouseUp(with e: NSEvent) { if dragged > 4 { mouseUp(with: e) }; grab = nil }
     override func scrollWheel(with e: NSEvent) {
         let d = Double(e.hasPreciseScrollingDeltas ? e.scrollingDeltaY * 0.006 : e.scrollingDeltaY * 0.10)
-        if flight.flying { flight.cruise = min(8, max(0.12, flight.cruise * exp(Float(d) * 0.7))) } else if let g = ground(at(e)) { map.zoom(-d, at: g) }
+        if flight.flying { flight.cruise = min(8, max(0.12, flight.cruise * exp(Float(d) * 0.7))) } else if let g = reach(at(e)) { map.zoom(-d, at: g) }
     }
-    override func magnify(with e: NSEvent) { if !flight.flying, let g = ground(at(e)) { map.zoom(-Double(e.magnification) * 1.6, at: g) } }
+    override func magnify(with e: NSEvent) { if !flight.flying, let g = reach(at(e)) { map.zoom(-Double(e.magnification) * 1.6, at: g) } }
 
     // ── Keyboard ──
     override func flagsChanged(with e: NSEvent) { shift = e.modifierFlags.contains(.shift) }
@@ -250,8 +277,8 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
     // ── Test hooks ──
     func press(_ k: UInt16, _ down: Bool) { if down { keys.insert(k) } else { keys.remove(k) } }
     func aim(_ p: NSPoint?) { mouse = p }; var aimed: NSPoint { mouse ?? .zero }
-    func aim(at n: Int) { if let b = renderer.stage?.body(n) { aim(world: b.p) } }
-    func aim(world p: SIMD2<Float>) { let (vp, _, _, _) = Renderer.basis(cam, Float(map.aspect)), c = vp * SIMD4(SIMD3<Float>(SIMD3(Double(p.x), Double(p.y), 0) - cam.pos), 1); mouse = NSPoint(x: bounds.width * CGFloat(c.x / c.w * 0.5 + 0.5), y: bounds.height * CGFloat(c.y / c.w * 0.5 + 0.5)); point() }
+    func aim(at n: Int) { if let b = renderer.stage?.body(n) { let q = renderer.place(b); aim(world: SIMD2(Float(q.x), Float(q.y)), z: q.z) } }
+    func aim(world p: SIMD2<Float>, z: Double = 0) { let (vp, _, _, _) = Renderer.basis(cam, Float(map.aspect)), c = vp * SIMD4(SIMD3<Float>(SIMD3(Double(p.x), Double(p.y), z) - cam.pos), 1); mouse = NSPoint(x: bounds.width * CGFloat(c.x / c.w * 0.5 + 0.5), y: bounds.height * CGFloat(c.y / c.w * 0.5 + 0.5)); point() }
     var pixelSize: CGSize { ml.drawableSize }
     func resetStats() { stats.start() }
     func setShift(_ b: Bool) { shift = b }

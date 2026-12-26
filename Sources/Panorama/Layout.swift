@@ -69,13 +69,14 @@ final class Packer {
     }
 }
 
-struct Body { var node: Int; var p: SIMD2<Float>; var z: Float = 0; var p3: SIMD3<Float> { [p.x, p.y, z] }; var r: Float; var dir: Bool; var color: SIMD3<Float> }
+struct Body { var node: Int; var p: SIMD2<Float>; var z: Float = 0; /// Where it goes, from its place in the flat map, once that is turned into a ball
+    var deep = SIMD3<Float>(); var p3: SIMD3<Float> { [p.x, p.y, z] }; var r: Float; var dir: Bool; var color: SIMD3<Float> }
 
 /// What is on show: one flat family of spheres, the largest in the middle. Disc area is proportional
 /// to bytes with a single scale for all of them, so twice the bytes is always twice the area.
 final class Stage {
     static let radius: Float = 1000
-    let tree: FileTree, root: Int, folders: Bool, bodies: [Body], list: [Int], heat: Heat
+    let tree: FileTree, root: Int, folders: Bool, list: [Int], heat: Heat; private(set) var bodies: [Body]
     private var index: [Int: Int] = [:]
 
     /// `folders`: the direct contents of `root`. Otherwise: the largest files anywhere inside it.
@@ -89,9 +90,27 @@ final class Stage {
         let R = max(k.pack(), 1e-9), s = Double(Self.radius) / R * (keep.count == 1 ? 0.62 : 1)
         let h = Heat(lo: max(1, keep.last.map { Double(t.size[$0]) } ?? 1), hi: max(1, keep.first.map { Double(t.size[$0]) } ?? 1)); heat = h
         bodies = keep.enumerated().map { i, n in Body(node: n, p: [Float(k.x[i] * s), Float(k.y[i] * s)], r: Float(Double(t.size[n]).squareRoot() * s), dir: t.isDir(n), color: h.color(t.size[n])) }
+        for (i, v) in Self.ball(bodies).enumerated() { bodies[i].deep = v }
         for (i, b) in bodies.enumerated() { index[b.node] = i }
     }
     init(_ t: FileTree, root: Int, bodies: [Body], heat: Heat) { tree = t; self.root = root; folders = true; self.bodies = bodies; list = bodies.map(\.node); self.heat = heat; for (i, b) in bodies.enumerated() { index[b.node] = i } }
+    /// Packs the same spheres in depth too: the largest in the middle, each next one touching the others as near the centre as it fits,
+    /// on its own side of the map so that nothing crosses over while it takes shape.
+    static func ball(_ b: [Body]) -> [SIMD3<Float>] {
+        var o: [SIMD3<Float>] = [], far: Float = 1; if b.count < 3 { return b.map { _ in .zero } }
+        for (i, me) in b.enumerated() {
+            if i == 0 { o.append(.zero); far = me.r; continue }
+            let side = simd_length(me.p) > 1 ? simd_normalize(me.p) : SIMD2(1, 0); var best = SIMD3<Float>(), cost = Float.infinity
+            for k in 0..<160 {      // directions spread evenly over a sphere; along each, the first place where it fits coming from the centre
+                let z = 1 - (2 * Float(k) + 1) / 160, a = Float(k) * 2.3999632 + Float(i), w = (1 - z * z).squareRoot(), d = SIMD3(w * cos(a), w * sin(a), z); var t: Float = 0, fits = false
+                for _ in 0..<200 { var out = t; for j in 0..<o.count { let c = o[j], s = (b[j].r + me.r) * 1.03, m = simd_dot(c, d), h = s * s - (simd_length_squared(c) - m * m); if h > 0 { let q = h.squareRoot(); if out > m - q + 0.01, out < m + q - 0.01 { out = m + q } } }; if out == t { fits = true; break }; t = out }; if !fits { continue }
+                let c = t * (1.12 - 0.12 * (d.x * side.x + d.y * side.y)); if c < cost { cost = c; best = d * t }
+            }
+            o.append(best); far = max(far, simd_length(best) + me.r)
+        }
+        // Loose enough to see in between
+        let k = min(1.22, max(1, radius / far)); return zip(o, b).map { SIMD3($0.x * k - $1.p.x, $0.y * k - $1.p.y, $0.z * k) }
+    }
     func body(_ n: Int) -> Body? { index[n].map { bodies[$0] } }
     /// Files of the same folder form a constellation, joined by the shortest set of lines.
     func constellation(_ n: Int) -> [(Body, Body)] {
