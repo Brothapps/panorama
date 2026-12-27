@@ -42,7 +42,11 @@ Nothing leaves your Mac except what you ask for: "Check for updates" asks the Ap
 
 ## Install
 
-There is no download yet: you build it yourself. It takes one command. It needs macOS 14 or later and the Swift tools (`xcode-select --install`).
+**[Download Panorama](https://github.com/Brothapps/panorama/releases/latest/download/Panorama.dmg)**, open the file and drag Panorama to Applications. It needs macOS 14 or later and works on Apple Silicon and Intel Macs. It is signed and checked by Apple.
+
+### Build it yourself
+
+It takes one command. It needs macOS 14 or later and the Swift tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/Brothapps/panorama.git
