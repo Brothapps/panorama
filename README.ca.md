@@ -6,13 +6,13 @@
 
 <p align="center"><a href="https://buy.stripe.com/eVq28qdPi7Mh9o56DX24000"><img src="assets/coffee.ca.svg" width="278" alt="Convida'ns a un cafè"></a></p>
 
-<p align="center"><img src="assets/flight.png" width="900" alt="Un cigne sobrevola carpetes dibuixades com a bombolles"></p>
+<p align="center"><img src="assets/ca/flight.png" width="900" alt="Un cigne sobrevola carpetes dibuixades com a bombolles"></p>
 
 App nativa per a Mac, de codi obert. Segueix l'idioma del Mac: català, castellà, anglès, francès, alemany o japonès, i anglès per a la resta. Al menú Idioma de l'app en pots triar un altre. Les imatges són de carpetes de prova.
 
 ## Què fa
 
-<p align="center"><img src="assets/map.png" width="760" alt="Mapa del disc, amb les carpetes grans com a esferes més grans i vermelles"></p>
+<p align="center"><img src="assets/ca/map.png" width="760" alt="Mapa del disc, amb les carpetes grans com a esferes més grans i vermelles"></p>
 
 - **Mapa del disc.** Cada fitxer és una esfera: com més ocupa, més gran i més vermella. Diu de quin projecte o app és. Arrossega per girar-lo com una bola; amb Maj o el botó dret, el mous.
 - **Vol.** Sobrevola'l com un cigne i entra dins de qualsevol bombolla. Dins d'una carpeta hi suren els seus fitxers; dins d'un fitxer, una galàxia feta amb els seus bytes i la seva vista prèvia.
@@ -23,7 +23,9 @@ App nativa per a Mac, de codi obert. Segueix l'idioma del Mac: català, castell�
 
 No inclou antivirus.
 
-<p align="center"><img src="assets/clean.png" width="760" alt="Neteja, amb cada mena de brossa com una esfera"></p>
+<p align="center"><img src="assets/ca/inside.png" width="760" alt="A dins d'una carpeta, els fitxers floten al voltant del cigne"></p>
+
+<p align="center"><img src="assets/ca/clean.png" width="760" alt="Neteja, amb cada mena de brossa com una esfera"></p>
 
 ## Com t'esborra coses
 
@@ -38,7 +40,7 @@ La neteja s'ha provat amb carpetes de prova. Encara no s'han comprovat la neteja
 
 ## Privacitat
 
-No surt res del teu Mac, tret del que demanes: «Busca actualitzacions» pregunta a l'App Store i als webs de les teves apps, i «Correu» parla directament amb el teu servidor. La contrasenya del correu no es desa.
+No surt res del teu Mac, tret del que demanes: «Busca actualitzacions» pregunta a l'App Store i als webs de les teves apps, i «Correu» parla directament amb el teu servidor. La contrasenya del correu no es desa. A banda d'això, un cop al dia pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
 
 ## Instal·lar
 

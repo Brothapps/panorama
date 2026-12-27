@@ -66,6 +66,8 @@
 "Arxiva" = "Archive";
 "Aterra" = "Land";
 "Atura" = "Quit";
+"Avisa'm de versions noves" = "Tell me about new versions";
+"Baixa la versió %@" = "Download version %@";
 "Baixada" = "Download";
 "Baixades" = "Downloads";
 "Baixades velles" = "Old downloads";
@@ -371,6 +373,7 @@
 "Tanca la finestra" = "Close Window";
 "Tanca-la primer" = "Quit it first";
 "Temperatura" = "Temperature";
+"Tens l'última versió" = "You have the latest version";
 "Text no vàlid." = "Invalid text.";
 "Torna a escanejar" = "Scan again";
 "Torna a la carpeta anterior (Esc)" = "Back to the previous folder (Esc)";

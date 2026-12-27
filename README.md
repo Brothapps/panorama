@@ -23,6 +23,8 @@ A native, open-source Mac app. It follows the language of your Mac: Catalan, Spa
 
 It does not include an antivirus.
 
+<p align="center"><img src="assets/inside.png" width="760" alt="Inside a folder, its files float around the swan"></p>
+
 <p align="center"><img src="assets/clean.png" width="760" alt="Clean-up, with each kind of junk as a sphere"></p>
 
 ## How it deletes things
@@ -38,7 +40,7 @@ The clean-up has been tested on test folders. Cleaning real files, tasks that ne
 
 ## Privacy
 
-Nothing leaves your Mac except what you ask for: "Check for updates" asks the App Store and the websites of your apps, and "Mail" talks directly to your mail server. Your mail password is not saved.
+Nothing leaves your Mac except what you ask for: "Check for updates" asks the App Store and the websites of your apps, and "Mail" talks directly to your mail server. Your mail password is not saved. Besides that, once a day it asks GitHub whether there is a new version, without sending anything about you, and you can turn that off in its menu.
 
 ## Install
 

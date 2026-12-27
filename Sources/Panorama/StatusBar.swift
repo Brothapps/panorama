@@ -50,6 +50,7 @@ final class BarHost<V: View>: NSHostingView<V> { override func acceptsFirstMouse
 }
 
 struct StatusPanel: View {
+    @ObservedObject private var updates = Updates.shared
     @ObservedObject var m: AppModel; let close: () -> Void, window: () -> Void, resized: (CGSize) -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -123,6 +124,7 @@ struct StatusPanel: View {
             Divider().padding(.horizontal, 8).padding(.vertical, 6)
             opt("trash.fill", 4, L("Obre la Paperera")) { close(); NSWorkspace.shared.open(FileManager.default.urls(for: .trashDirectory, in: .userDomainMask)[0]) }
             opt("lock.fill", 3, L("Permisos d'accés al disc")) { close(); AppModel.openPrivacy() }
+            if let v = updates.version { opt("arrow.down.circle.fill", 2, L("Baixa la versió \(v)")) { close(); updates.download() } }
             opt("globe", 1, L("Idioma")) { LanguageMenu.shared.popUp(); close() }.spot("bar-language")
             opt("chevron.left.forwardslash.chevron.right", 0, L("Codi a GitHub")) { close(); Links.shared.openCode() }
             if Links.coffee != nil { opt("cup.and.saucer.fill", 4, L("Convida'ns a un cafè")) { close(); Links.shared.openCoffee() } }

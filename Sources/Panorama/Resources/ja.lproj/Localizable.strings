@@ -66,6 +66,8 @@
 "Arxiva" = "アーカイブ";
 "Aterra" = "着陸";
 "Atura" = "終了";
+"Avisa'm de versions noves" = "新しいバージョンを知らせる";
+"Baixa la versió %@" = "バージョン%@をダウンロード";
 "Baixada" = "ダウンロード速度";
 "Baixades" = "ダウンロード";
 "Baixades velles" = "古いダウンロード";
@@ -371,6 +373,7 @@
 "Tanca la finestra" = "ウインドウを閉じる";
 "Tanca-la primer" = "先に終了する";
 "Temperatura" = "温度";
+"Tens l'última versió" = "最新バージョンです";
 "Text no vàlid." = "無効なテキストです。";
 "Torna a escanejar" = "再スキャン";
 "Torna a la carpeta anterior (Esc)" = "前のフォルダに戻る（Esc）";
