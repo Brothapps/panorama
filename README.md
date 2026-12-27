@@ -8,7 +8,7 @@
 
 <p align="center"><img src="assets/flight.png" width="900" alt="A swan flying over folders drawn as bubbles"></p>
 
-A native, open-source Mac app. It follows the language of your Mac: Catalan, Spanish, English, French, German or Japanese, and English for the rest. The pictures come from test folders.
+A native, open-source Mac app. It follows the language of your Mac: Catalan, Spanish, English, French, German or Japanese, and English for the rest. You can pick another one in the app's Language menu. The pictures come from test folders.
 
 ## What it does
 

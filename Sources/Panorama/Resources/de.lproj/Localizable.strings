@@ -82,6 +82,7 @@
 "Cada pestanya oberta gasta memòria. Aquí veus les repetides i les tanques de cop." = "Jeder offene Tab braucht Speicher. Hier siehst du doppelte und schließt sie auf einmal.";
 "Cal l'accés complet al disc, o no fas servir el Mail." = "Der Festplattenvollzugriff fehlt, oder du nutzt Mail nicht.";
 "Cal la contrasenya" = "Das Passwort wird benötigt";
+"Cal tornar a obrir l'app per canviar l'idioma." = "Die App muss neu geöffnet werden, um die Sprache zu ändern.";
 "Calendari" = "Kalender";
 "Cancel·la" = "Abbrechen";
 "Cap app té permisos especials." = "Keine App hat besondere Berechtigungen.";
@@ -146,6 +147,7 @@
 "El Mac oblidarà %lld xarxes Wi-Fi." = "Der Mac vergisst %lld WLANs.";
 "El Mac oblidarà una xarxa Wi-Fi." = "Der Mac vergisst ein WLAN.";
 "El color diu la mida: blau els més petits, vermell els més grans" = "Die Farbe zeigt die Größe: Blau für die kleinsten, Rot für die größten";
+"El del Mac" = "Wie der Mac";
 "El programa ha canviat" = "Das Programm wurde geändert";
 "El que gasta més memòria" = "Braucht am meisten Speicher";
 "El que ja havies llençat." = "Was du schon weggeworfen hast.";
@@ -205,6 +207,7 @@
 "Historial i memòria cau web" = "Webverlauf und Cache";
 "I %@ més petits" = "Und %@ kleinere";
 "I 1 més petit" = "Und 1 kleineres";
+"Idioma" = "Sprache";
 "Idiomes que no fas servir" = "Ungenutzte Sprachen";
 "Imatges" = "Bilder";
 "Inici" = "Start";
@@ -254,6 +257,7 @@
 "Mou a la Paperera" = "In den Papierkorb legen";
 "Més de 100 MB i més d'un any sense obrir-los." = "Über 100 MB und seit über einem Jahr nicht geöffnet.";
 "Més de 100 MB." = "Über 100 MB.";
+"Més tard" = "Später";
 "Música" = "Musik";
 "Navegadors de Playwright" = "Playwright-Browser";
 "Navegadors de Puppeteer" = "Puppeteer-Browser";
@@ -373,6 +377,7 @@
 "Torna a la pantalla d'inici" = "Zurück zum Startbildschirm";
 "Torna a mirar" = "Erneut prüfen";
 "Torna al mapa (Espai)" = "Zurück zur Karte (Leertaste)";
+"Torna-la a obrir" = "Neu öffnen";
 "Tot el disc" = "Ganze Festplatte";
 "Tot net" = "Alles sauber";
 "Tot torna a ser al seu lloc" = "Alles ist wieder an seinem Platz";

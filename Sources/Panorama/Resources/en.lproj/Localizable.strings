@@ -82,6 +82,7 @@
 "Cada pestanya oberta gasta memòria. Aquí veus les repetides i les tanques de cop." = "Every open tab uses memory. Here you see the repeated ones and close them at once.";
 "Cal l'accés complet al disc, o no fas servir el Mail." = "Full Disk Access is needed, or you don't use Mail.";
 "Cal la contrasenya" = "The password is needed";
+"Cal tornar a obrir l'app per canviar l'idioma." = "The app has to reopen to change the language.";
 "Calendari" = "Calendar";
 "Cancel·la" = "Cancel";
 "Cap app té permisos especials." = "No apps have special permissions.";
@@ -146,6 +147,7 @@
 "El Mac oblidarà %lld xarxes Wi-Fi." = "The Mac will forget %lld Wi-Fi networks.";
 "El Mac oblidarà una xarxa Wi-Fi." = "The Mac will forget one Wi-Fi network.";
 "El color diu la mida: blau els més petits, vermell els més grans" = "Color shows size: blue for the smallest, red for the largest";
+"El del Mac" = "Same as the Mac";
 "El programa ha canviat" = "The program has changed";
 "El que gasta més memòria" = "Using the most memory";
 "El que ja havies llençat." = "What you had already thrown away.";
@@ -205,6 +207,7 @@
 "Historial i memòria cau web" = "Web history and cache";
 "I %@ més petits" = "And %@ smaller ones";
 "I 1 més petit" = "And 1 smaller one";
+"Idioma" = "Language";
 "Idiomes que no fas servir" = "Languages you don't use";
 "Imatges" = "Pictures";
 "Inici" = "Start";
@@ -254,6 +257,7 @@
 "Mou a la Paperera" = "Move to Trash";
 "Més de 100 MB i més d'un any sense obrir-los." = "Over 100 MB and not opened for over a year.";
 "Més de 100 MB." = "Over 100 MB.";
+"Més tard" = "Later";
 "Música" = "Music";
 "Navegadors de Playwright" = "Playwright browsers";
 "Navegadors de Puppeteer" = "Puppeteer browsers";
@@ -373,6 +377,7 @@
 "Torna a la pantalla d'inici" = "Back to the start screen";
 "Torna a mirar" = "Check again";
 "Torna al mapa (Espai)" = "Back to the map (Space)";
+"Torna-la a obrir" = "Reopen";
 "Tot el disc" = "Whole disk";
 "Tot net" = "All clean";
 "Tot torna a ser al seu lloc" = "Everything is back in its place";

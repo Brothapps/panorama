@@ -65,7 +65,7 @@ final class PassthroughHost<V: View>: NSHostingView<V> {
         menu(L("Fitxer"), [it(L("Obre una carpeta…"), #selector(openFolder), "o"), it(L("Torna a escanejar"), #selector(rescan), "r", [.command, .shift]), .separator(), it(L("Obre l'element"), #selector(openItem), "\u{F701}"), it(L("Vista Ràpida"), #selector(quick), "y"), it(L("Mostra al Finder"), #selector(reveal), "r"), it(L("Mou a la Paperera"), #selector(trash), "\u{8}"), .separator(), it(L("Tanca la finestra"), #selector(NSWindow.performClose(_:)), "w", mine: false)])
         menu(L("Edició"), [it(L("Retalla"), #selector(NSText.cut(_:)), "x", mine: false), it(L("Copia"), #selector(NSText.copy(_:)), "c", mine: false), it(L("Enganxa"), #selector(NSText.paste(_:)), "v", mine: false), it(L("Selecciona-ho tot"), #selector(NSText.selectAll(_:)), "a", mine: false), .separator(), it(L("Cerca"), #selector(find), "f")])
         menu(L("Vista"), [it(L("Neteja"), #selector(clean), "n"), it(L("Enrere"), #selector(back), "["), it(L("Vola com un ocell"), #selector(fly), "b")])
-        menu(L("Finestra"), [it(L("Minimitza"), #selector(NSWindow.performMiniaturize(_:)), "m", mine: false), it(L("Pantalla completa"), #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control], mine: false)])
+        menu(L("Idioma"), LanguageMenu.shared.items); menu(L("Finestra"), [it(L("Minimitza"), #selector(NSWindow.performMiniaturize(_:)), "m", mine: false), it(L("Pantalla completa"), #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control], mine: false)])
         menu(L("Ajuda"), [it(L("Com es vola"), #selector(help), "?"), .separator()] + Links.shared.items)
         NSApp.mainMenu = main
     }

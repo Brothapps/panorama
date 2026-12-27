@@ -82,6 +82,7 @@
 "Cada pestanya oberta gasta memòria. Aquí veus les repetides i les tanques de cop." = "Cada pestaña abierta gasta memoria. Aquí ves las repetidas y las cierras de golpe.";
 "Cal l'accés complet al disc, o no fas servir el Mail." = "Hace falta el acceso total al disco, o no usas Mail.";
 "Cal la contrasenya" = "Hace falta la contraseña";
+"Cal tornar a obrir l'app per canviar l'idioma." = "Hay que volver a abrir la app para cambiar el idioma.";
 "Calendari" = "Calendario";
 "Cancel·la" = "Cancelar";
 "Cap app té permisos especials." = "Ninguna app tiene permisos especiales.";
@@ -146,6 +147,7 @@
 "El Mac oblidarà %lld xarxes Wi-Fi." = "El Mac olvidará %lld redes Wi-Fi.";
 "El Mac oblidarà una xarxa Wi-Fi." = "El Mac olvidará una red Wi-Fi.";
 "El color diu la mida: blau els més petits, vermell els més grans" = "El color indica el tamaño: azul los más pequeños, rojo los más grandes";
+"El del Mac" = "El del Mac";
 "El programa ha canviat" = "El programa ha cambiado";
 "El que gasta més memòria" = "Lo que más memoria gasta";
 "El que ja havies llençat." = "Lo que ya habías tirado.";
@@ -205,6 +207,7 @@
 "Historial i memòria cau web" = "Historial y caché web";
 "I %@ més petits" = "Y %@ más pequeños";
 "I 1 més petit" = "Y 1 más pequeño";
+"Idioma" = "Idioma";
 "Idiomes que no fas servir" = "Idiomas que no usas";
 "Imatges" = "Imágenes";
 "Inici" = "Inicio";
@@ -254,6 +257,7 @@
 "Mou a la Paperera" = "Trasladar a la Papelera";
 "Més de 100 MB i més d'un any sense obrir-los." = "Más de 100 MB y más de un año sin abrirlos.";
 "Més de 100 MB." = "Más de 100 MB.";
+"Més tard" = "Más tarde";
 "Música" = "Música";
 "Navegadors de Playwright" = "Navegadores de Playwright";
 "Navegadors de Puppeteer" = "Navegadores de Puppeteer";
@@ -373,6 +377,7 @@
 "Torna a la pantalla d'inici" = "Volver a la pantalla de inicio";
 "Torna a mirar" = "Volver a mirar";
 "Torna al mapa (Espai)" = "Volver al mapa (Espacio)";
+"Torna-la a obrir" = "Volver a abrir";
 "Tot el disc" = "Todo el disco";
 "Tot net" = "Todo limpio";
 "Tot torna a ser al seu lloc" = "Todo vuelve a estar en su sitio";

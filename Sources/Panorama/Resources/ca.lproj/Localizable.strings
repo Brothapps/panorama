@@ -82,6 +82,7 @@
 "Cada pestanya oberta gasta memòria. Aquí veus les repetides i les tanques de cop." = "Cada pestanya oberta gasta memòria. Aquí veus les repetides i les tanques de cop.";
 "Cal l'accés complet al disc, o no fas servir el Mail." = "Cal l'accés complet al disc, o no fas servir el Mail.";
 "Cal la contrasenya" = "Cal la contrasenya";
+"Cal tornar a obrir l'app per canviar l'idioma." = "Cal tornar a obrir l'app per canviar l'idioma.";
 "Calendari" = "Calendari";
 "Cancel·la" = "Cancel·la";
 "Cap app té permisos especials." = "Cap app té permisos especials.";
@@ -146,6 +147,7 @@
 "El Mac oblidarà %lld xarxes Wi-Fi." = "El Mac oblidarà %lld xarxes Wi-Fi.";
 "El Mac oblidarà una xarxa Wi-Fi." = "El Mac oblidarà una xarxa Wi-Fi.";
 "El color diu la mida: blau els més petits, vermell els més grans" = "El color diu la mida: blau els més petits, vermell els més grans";
+"El del Mac" = "El del Mac";
 "El programa ha canviat" = "El programa ha canviat";
 "El que gasta més memòria" = "El que gasta més memòria";
 "El que ja havies llençat." = "El que ja havies llençat.";
@@ -205,6 +207,7 @@
 "Historial i memòria cau web" = "Historial i memòria cau web";
 "I %@ més petits" = "I %@ més petits";
 "I 1 més petit" = "I 1 més petit";
+"Idioma" = "Idioma";
 "Idiomes que no fas servir" = "Idiomes que no fas servir";
 "Imatges" = "Imatges";
 "Inici" = "Inici";
@@ -254,6 +257,7 @@
 "Mou a la Paperera" = "Mou a la Paperera";
 "Més de 100 MB i més d'un any sense obrir-los." = "Més de 100 MB i més d'un any sense obrir-los.";
 "Més de 100 MB." = "Més de 100 MB.";
+"Més tard" = "Més tard";
 "Música" = "Música";
 "Navegadors de Playwright" = "Navegadors de Playwright";
 "Navegadors de Puppeteer" = "Navegadors de Puppeteer";
@@ -373,6 +377,7 @@
 "Torna a la pantalla d'inici" = "Torna a la pantalla d'inici";
 "Torna a mirar" = "Torna a mirar";
 "Torna al mapa (Espai)" = "Torna al mapa (Espai)";
+"Torna-la a obrir" = "Torna-la a obrir";
 "Tot el disc" = "Tot el disc";
 "Tot net" = "Tot net";
 "Tot torna a ser al seu lloc" = "Tot torna a ser al seu lloc";

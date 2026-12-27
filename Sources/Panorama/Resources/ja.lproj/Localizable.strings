@@ -82,6 +82,7 @@
 "Cada pestanya oberta gasta memòria. Aquí veus les repetides i les tanques de cop." = "開いているタブはメモリを使います。重複したタブを確認して、まとめて閉じられます。";
 "Cal l'accés complet al disc, o no fas servir el Mail." = "フルディスクアクセスが必要か、メールを使用していません。";
 "Cal la contrasenya" = "パスワードが必要です";
+"Cal tornar a obrir l'app per canviar l'idioma." = "言語を変更するには、アプリを開き直す必要があります。";
 "Calendari" = "カレンダー";
 "Cancel·la" = "キャンセル";
 "Cap app té permisos especials." = "特別な許可を持つアプリはありません。";
@@ -146,6 +147,7 @@
 "El Mac oblidarà %lld xarxes Wi-Fi." = "Macは%lld件のWi-Fiネットワークの設定を削除します。";
 "El Mac oblidarà una xarxa Wi-Fi." = "Macは1件のWi-Fiネットワークの設定を削除します。";
 "El color diu la mida: blau els més petits, vermell els més grans" = "色はサイズを表します。小さいほど青、大きいほど赤です";
+"El del Mac" = "Macと同じ";
 "El programa ha canviat" = "プログラムが変更されました";
 "El que gasta més memòria" = "メモリを多く使っているもの";
 "El que ja havies llençat." = "すでに捨てたものです。";
@@ -205,6 +207,7 @@
 "Historial i memòria cau web" = "Webの履歴とキャッシュ";
 "I %@ més petits" = "ほかに小さい項目が%@個";
 "I 1 més petit" = "ほかに小さい項目が1個";
+"Idioma" = "言語";
 "Idiomes que no fas servir" = "使っていない言語";
 "Imatges" = "ピクチャ";
 "Inici" = "スタート";
@@ -254,6 +257,7 @@
 "Mou a la Paperera" = "ゴミ箱に入れる";
 "Més de 100 MB i més d'un any sense obrir-los." = "100 MBを超え、1年以上開いていません。";
 "Més de 100 MB." = "100 MBを超えるファイルです。";
+"Més tard" = "あとで";
 "Música" = "ミュージック";
 "Navegadors de Playwright" = "Playwrightのブラウザ";
 "Navegadors de Puppeteer" = "Puppeteerのブラウザ";
@@ -373,6 +377,7 @@
 "Torna a la pantalla d'inici" = "開始画面に戻る";
 "Torna a mirar" = "もう一度確認";
 "Torna al mapa (Espai)" = "マップに戻る（スペース）";
+"Torna-la a obrir" = "開き直す";
 "Tot el disc" = "ディスク全体";
 "Tot net" = "きれいです";
 "Tot torna a ser al seu lloc" = "すべて元の場所に戻りました";

@@ -82,6 +82,7 @@
 "Cada pestanya oberta gasta memòria. Aquí veus les repetides i les tanques de cop." = "Chaque onglet ouvert utilise de la mémoire. Voyez ici les doublons et fermez-les d'un coup.";
 "Cal l'accés complet al disc, o no fas servir el Mail." = "L'accès complet au disque est requis, ou vous n'utilisez pas Mail.";
 "Cal la contrasenya" = "Le mot de passe est nécessaire";
+"Cal tornar a obrir l'app per canviar l'idioma." = "L'app doit être rouverte pour changer de langue.";
 "Calendari" = "Calendrier";
 "Cancel·la" = "Annuler";
 "Cap app té permisos especials." = "Aucune app n'a d'autorisation particulière.";
@@ -146,6 +147,7 @@
 "El Mac oblidarà %lld xarxes Wi-Fi." = "Le Mac oubliera %lld réseaux Wi-Fi.";
 "El Mac oblidarà una xarxa Wi-Fi." = "Le Mac oubliera un réseau Wi-Fi.";
 "El color diu la mida: blau els més petits, vermell els més grans" = "La couleur indique la taille : bleu pour les plus petits, rouge pour les plus gros";
+"El del Mac" = "Celle du Mac";
 "El programa ha canviat" = "Le programme a changé";
 "El que gasta més memòria" = "Ce qui utilise le plus de mémoire";
 "El que ja havies llençat." = "Ce que vous aviez déjà jeté.";
@@ -205,6 +207,7 @@
 "Historial i memòria cau web" = "Historique et cache web";
 "I %@ més petits" = "Et %@ plus petits";
 "I 1 més petit" = "Et 1 plus petit";
+"Idioma" = "Langue";
 "Idiomes que no fas servir" = "Langues inutilisées";
 "Imatges" = "Images";
 "Inici" = "Accueil";
@@ -254,6 +257,7 @@
 "Mou a la Paperera" = "Placer dans la corbeille";
 "Més de 100 MB i més d'un any sense obrir-los." = "Plus de 100 Mo, non ouverts depuis plus d'un an.";
 "Més de 100 MB." = "Plus de 100 Mo.";
+"Més tard" = "Plus tard";
 "Música" = "Musique";
 "Navegadors de Playwright" = "Navigateurs de Playwright";
 "Navegadors de Puppeteer" = "Navigateurs de Puppeteer";
@@ -373,6 +377,7 @@
 "Torna a la pantalla d'inici" = "Revenir à l'écran d'accueil";
 "Torna a mirar" = "Vérifier à nouveau";
 "Torna al mapa (Espai)" = "Revenir à la carte (Espace)";
+"Torna-la a obrir" = "Rouvrir";
 "Tot el disc" = "Tout le disque";
 "Tot net" = "Tout est propre";
 "Tot torna a ser al seu lloc" = "Tout est revenu à sa place";

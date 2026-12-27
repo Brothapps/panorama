@@ -8,7 +8,7 @@
 
 <p align="center"><img src="assets/flight.png" width="900" alt="Un cigne sobrevola carpetes dibuixades com a bombolles"></p>
 
-App nativa per a Mac, de codi obert. Segueix l'idioma del Mac: català, castellà, anglès, francès, alemany o japonès, i anglès per a la resta. Les imatges són de carpetes de prova.
+App nativa per a Mac, de codi obert. Segueix l'idioma del Mac: català, castellà, anglès, francès, alemany o japonès, i anglès per a la resta. Al menú Idioma de l'app en pots triar un altre. Les imatges són de carpetes de prova.
 
 ## Què fa
 
