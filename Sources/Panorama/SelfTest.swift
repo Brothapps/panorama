@@ -177,9 +177,11 @@ import simd
             sleep(1); print(late.report()); fflush(stdout); exit(0)
         }
     }
-    private var stolen = 0, watch: Any?
+    private var stolen = 0, watch: Any?, keys: Any?
     func run() {
         watch = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.stolen += 1; self?.say("FAIL took the focus") } }
+        // A panel can take the keyboard without its app ever becoming active
+        keys = NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.bad += 1; self?.say("FAIL took the keyboard") } }
         Task { @MainActor in
             let v = d.view!, m = d.model; try? FileManager.default.createDirectory(atPath: a[1], withIntermediateDirectories: true)
             

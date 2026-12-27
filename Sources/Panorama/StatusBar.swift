@@ -1,7 +1,8 @@
 import AppKit
 import SwiftUI
 
-final class BarPanel: NSPanel { override var canBecomeKey: Bool { true }; override func cancelOperation(_ s: Any?) { orderOut(nil) } }
+/// The self-tests click on it, and a click would take the keyboard from the app somebody is typing in.
+final class BarPanel: NSPanel { override var canBecomeKey: Bool { !quiet }; override func cancelOperation(_ s: Any?) { orderOut(nil) } }
 final class BarHost<V: View>: NSHostingView<V> { override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true } }
 
 /// The icon in the Mac's menu bar: the state at a glance and every option, without opening the window.
