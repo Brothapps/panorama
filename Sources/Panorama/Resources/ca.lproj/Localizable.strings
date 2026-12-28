@@ -353,6 +353,7 @@
 "Si hi surten apps repetides o que ja no tens." = "Si hi surten apps repetides o que ja no tens.";
 "Si l'esborres, no podràs recuperar l'aparell des d'aquesta còpia." = "Si l'esborres, no podràs recuperar l'aparell des d'aquesta còpia.";
 "Si la cerca no troba fitxers que hi són. Durant una estona el Mac anirà més carregat." = "Si la cerca no troba fitxers que hi són. Durant una estona el Mac anirà més carregat.";
+"Si només tanques la finestra, Panorama continua a la barra de menús." = "Si només tanques la finestra, Panorama continua a la barra de menús.";
 "Si una web no carrega i les altres sí. Buida la memòria DNS." = "Si una web no carrega i les altres sí. Buida la memòria DNS.";
 "Simulador d'iOS" = "Simulador d'iOS";
 "Simulador · %@" = "Simulador · %@";
@@ -413,6 +414,7 @@
 "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra" = "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra";
 "Vola com un ocell" = "Vola com un ocell";
 "Vols moure «%@» a la Paperera?" = "Vols moure «%@» a la Paperera?";
+"Vols sortir de Panorama?" = "Vols sortir de Panorama?";
 "Vídeos" = "Vídeos";
 "Xarxes Wi-Fi desades" = "Xarxes Wi-Fi desades";
 "Xarxes on el Mac es connecta sol." = "Xarxes on el Mac es connecta sol.";

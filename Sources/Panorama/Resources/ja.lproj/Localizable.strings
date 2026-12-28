@@ -353,6 +353,7 @@
 "Si hi surten apps repetides o que ja no tens." = "重複したアプリや、もうないアプリが表示されるときに。";
 "Si l'esborres, no podràs recuperar l'aparell des d'aquesta còpia." = "削除すると、このバックアップからデバイスを復元できません。";
 "Si la cerca no troba fitxers que hi són. Durant una estona el Mac anirà més carregat." = "あるはずのファイルが検索で見つからないときに。しばらくMacの負荷が高くなります。";
+"Si només tanques la finestra, Panorama continua a la barra de menús." = "ウインドウを閉じるだけなら、Panoramaはメニューバーに残ります。";
 "Si una web no carrega i les altres sí. Buida la memòria DNS." = "特定のWebサイトだけ開けないときに。DNSキャッシュを消去します。";
 "Simulador d'iOS" = "iOSシミュレータ";
 "Simulador · %@" = "シミュレータ · %@";
@@ -413,6 +414,7 @@
 "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra" = "バブルへ飛ぶかクリックして中へ   ·   W S 速度   ·   Shift 羽ばたく   ·   スペース 着陸";
 "Vola com un ocell" = "鳥のように飛ぶ";
 "Vols moure «%@» a la Paperera?" = "“%@”をゴミ箱に入れますか？";
+"Vols sortir de Panorama?" = "Panoramaを終了しますか？";
 "Vídeos" = "ムービー";
 "Xarxes Wi-Fi desades" = "保存済みのWi-Fi";
 "Xarxes on el Mac es connecta sol." = "Macが自動で接続するネットワークです。";
