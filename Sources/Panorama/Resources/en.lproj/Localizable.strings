@@ -1,9 +1,12 @@
 "%@ a la Paperera" = "%@ in the Trash";
+"%@ a la Paperera. %@ elements no s'han pogut moure" = "%@ in the Trash. %@ items couldn't be moved";
+"%@ a la Paperera. 1 element no s'ha pogut moure" = "%@ in the Trash. 1 item couldn't be moved";
 "%@ a la Paperera. S'alliberaran quan la buidis" = "%@ in the Trash. Freed when you empty it";
 "%@ alliberats" = "%@ freed";
 "%@ carpetes sense permís. Dona Accés complet al disc per veure-ho tot." = "%@ folders without permission. Allow Full Disk Access to see everything.";
 "%@ carpetes · %@ fitxers" = "%@ folders · %@ files";
 "%@ de brossa" = "%@ junk";
+"%@ elements són del sistema i es quedaran on són." = "%@ items belong to the system and will stay where they are.";
 "%@ esborranys" = "%@ drafts";
 "%@ fitxers" = "%@ files";
 "%@ missatges" = "%@ messages";
@@ -11,6 +14,7 @@
 "%@ missatges de %@ arxivats" = "%@ messages from %@ archived";
 "%@ ocupats" = "%@ used";
 "%@ remitents" = "%@ senders";
+"%@ triats · %@" = "%@ selected · %@";
 "%@ · %@ elements · surt travessant la paret" = "%@ · %@ items · fly through the wall to leave";
 "%@ · 1 element · surt travessant la paret" = "%@ · 1 item · fly through the wall to leave";
 "%@ · còpia temporal" = "%@ · temporary copy";
@@ -30,6 +34,7 @@
 "%lld tancades" = "%lld closed";
 "1 dia" = "1 day";
 "1 element no s'ha pogut acabar d'esborrar" = "1 item couldn't be fully deleted";
+"1 element és del sistema i es quedarà on és." = "1 item belongs to the system and will stay where it is.";
 "1 esborrany" = "1 draft";
 "1 missatge" = "1 message";
 "1 missatge de %@ a la paperera del correu" = "1 message from %@ in the mail trash";
@@ -38,6 +43,7 @@
 "1 oberta" = "1 open";
 "1 remitent" = "1 sender";
 "1 tancada" = "1 closed";
+"1 triat · %@" = "1 selected · %@";
 "A Gmail i iCloud cal una contrasenya d'app, no la teva de sempre. L'Outlook personal no ho permet." = "Gmail and iCloud need an app password, not your usual one. Personal Outlook doesn't allow it.";
 "Abans de fer-ho" = "Before you do it";
 "Accessori" = "Accessory";
@@ -117,6 +123,7 @@
 "Convida'ns a un cafè" = "Buy us a coffee";
 "Copia" = "Copy";
 "Copia el camí" = "Copy Path";
+"Copia els camins" = "Copy Paths";
 "Correu" = "Mail";
 "Crea-la a Apple" = "Create it at Apple";
 "Crea-la a Google" = "Create it at Google";
@@ -161,12 +168,14 @@
 "Elements recents" = "Recent items";
 "Els .dmg i .pkg que ja has fet servir." = "The .dmg and .pkg files you already used.";
 "Els elements del sistema s'esborren de seguida, amb la teva contrasenya." = "System items are deleted right away, with your password.";
+"Els elements triats són en carpetes diferents." = "The selected items are in different folders.";
 "Els fitxers del núvol es tornaran a baixar quan els obris." = "Cloud files will download again when you open them.";
 "Els marcadors es queden" = "Bookmarks stay";
 "Els projectes hi estan enllaçats" = "Projects are linked to it";
 "Els que macOS fa cada dia, setmana i mes." = "The ones macOS runs daily, weekly, and monthly.";
 "Els teus fitxers" = "Your files";
 "Emulador d'Android · %@" = "Android emulator · %@";
+"En total, %@. L'espai s'alliberarà quan buidis la Paperera." = "%@ in total. The space is freed when you empty the Trash.";
 "Enganxa" = "Paste";
 "Enrere" = "Back";
 "Entra a la carpeta" = "Open Folder in Map";
@@ -209,7 +218,9 @@
 "Hauràs de tornar a baixar els models d'IA." = "You'll have to download the AI models again.";
 "Hauràs de tornar a entrar als webs." = "You'll have to sign in to websites again.";
 "Historial i memòria cau web" = "Web history and cache";
+"I %@ més" = "And %@ more";
 "I %@ més petits" = "And %@ smaller ones";
+"I 1 més" = "And 1 more";
 "I 1 més petit" = "And 1 smaller one";
 "Idioma" = "Language";
 "Idiomes que no fas servir" = "Languages you don't use";
@@ -258,6 +269,7 @@
 "Models d'IA al disc" = "AI models on disk";
 "Molt alta" = "Very high";
 "Mostra al Finder" = "Show in Finder";
+"Mou %@ elements a la Paperera" = "Move %@ Items to Trash";
 "Mou a la Paperera" = "Move to Trash";
 "Més de 100 MB i més d'un any sense obrir-los." = "Over 100 MB and not opened for over a year.";
 "Més de 100 MB." = "Over 100 MB.";
@@ -299,10 +311,12 @@
 "Obre la Paperera" = "Open Trash";
 "Obre una altra carpeta" = "Open another folder";
 "Obre una carpeta…" = "Open Folder…";
+"Obre-les" = "Open Them";
 "Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "It takes up %@. The space is freed when you empty the Trash.";
 "Ocupen molt. Si els treus, els hauràs de tornar a baixar." = "They're large. If you remove them, you'll have to download them again.";
 "Ordinadors recents" = "Recent computers";
 "Panorama necessita permís per fer aquest manteniment." = "Panorama needs permission to do this maintenance.";
+"Panorama no pot esborrar res del que has triat: són carpetes del sistema." = "Panorama can't delete anything you selected: they are system folders.";
 "Pantalla completa" = "Full Screen";
 "Pantalla d'inici" = "Start screen";
 "Pantalla negra i tecles apagades durant 2 minuts. Per sortir abans, mantén Esc." = "Black screen and keys off for 2 minutes. To leave sooner, hold Esc.";
@@ -389,6 +403,7 @@
 "Tot torna a ser al seu lloc" = "Everything is back in its place";
 "Tot va bé." = "Everything is fine.";
 "Totes" = "All";
+"Tots" = "All";
 "Tots els fitxers" = "All files";
 "Traduccions dins les apps. En queden el teu idioma i l'anglès." = "Translations inside apps. Your language and English stay.";
 "Treu" = "Remove";
@@ -415,7 +430,9 @@
 "Vola" = "Fly";
 "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra" = "Fly to a bubble or click it to go in   ·   W S speed   ·   Shift flaps   ·   Space lands";
 "Vola com un ocell" = "Fly Like a Bird";
+"Vols moure %@ elements a la Paperera?" = "Move %@ items to the Trash?";
 "Vols moure «%@» a la Paperera?" = "Move “%@” to the Trash?";
+"Vols obrir %@ finestres del Finder?" = "Open %@ Finder windows?";
 "Vols sortir de Panorama?" = "Do you want to quit Panorama?";
 "Vídeos" = "Movies";
 "Xarxes Wi-Fi desades" = "Saved Wi-Fi networks";

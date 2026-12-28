@@ -72,7 +72,7 @@ struct Hud: View {
             if m.flying, let i = m.inside, !i.list.isEmpty { HStack { Spacer(); Within(m: m, i: i) }.padding(12).id(i.name).transition(.move(edge: .trailing).combined(with: .opacity)) }
             if m.flying, let i = m.inside { VStack(spacing: 3) { Text(i.name).font(.system(size: 17, weight: .semibold)).lineLimit(1).truncationMode(.middle); Text(i.file ? L("\(formatBytes(i.size)) · la galàxia són els seus bytes, del centre a la vora") : i.count == 1 ? L("\(formatBytes(i.size)) · 1 element · surt travessant la paret") : L("\(formatBytes(i.size)) · \(formatCount(i.count)) elements · surt travessant la paret")).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.75)) }.padding(.horizontal, 20).padding(.vertical, 10).frame(maxWidth: 560).glass(20).padding(.top, 36).frame(maxWidth: .infinity).id(i.name).transition(.opacity) }
             VStack { Spacer(); ZStack { if m.flying { HStack { LandButton(m: m); Spacer() }; Hint() } else { Legend(m: m) } }.frame(maxWidth: .infinity).padding(.leading, m.flying ? 0 : Rail.wide).padding(.trailing, m.flying ? 0 : AppModel.panel).padding(16) }
-        }.animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.selected).animation(.easeInOut(duration: 0.4), value: m.flying).animation(.easeInOut(duration: 0.5), value: m.inside)
+        }.animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.selected).animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.marks.isEmpty).animation(.easeInOut(duration: 0.4), value: m.flying).animation(.easeInOut(duration: 0.5), value: m.inside)
     }
 }
 
@@ -81,18 +81,20 @@ struct Within: View {
     @ObservedObject var m: AppModel; let i: AppModel.Inside
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Dins de \(i.name)").font(.system(size: 14, weight: .semibold)).lineLimit(1).truncationMode(.middle).padding(.bottom, 10)
+            Text("Dins de \(i.name)").font(.system(size: 14, weight: .semibold)).lineLimit(1).truncationMode(.middle).padding(.bottom, 6)
+            MarkAll(m: m, list: i.list).padding(.bottom, 4)
             ScrollView { LazyVStack(spacing: 1) { ForEach(i.list, id: \.self) { n in row(n) }
                 if i.more > 0 { Text(i.more == 1 ? L("I 1 més petit") : L("I \(formatCount(i.more)) més petits")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6)).padding(.vertical, 8) } } }.scrollIndicators(.never)
-        }.padding(14).frame(width: 290).frame(maxHeight: CGFloat(i.list.count) * 43 + 66 + (i.more > 0 ? 32 : 0), alignment: .top).glass(22).frame(maxHeight: .infinity, alignment: .top)
+            if !m.marks.isEmpty { MarkBar(m: m).padding(.top, 10) }
+        }.padding(14).frame(width: 316).frame(maxHeight: CGFloat(i.list.count) * 43 + 98 + (i.more > 0 ? 32 : 0) + (m.marks.isEmpty ? 0 : 84), alignment: .top).glass(22).frame(maxHeight: .infinity, alignment: .top)
     }
     @ViewBuilder private func row(_ n: Int) -> some View {
         if let t = m.tree, n < t.count, let most = i.list.first.map({ Double(max(1, t.size[$0])) }) {
             let dir = t.isDir(n), share = Double(t.size[n]) / most
-            Button { m.view?.dive.target = n; m.view?.window?.makeFirstResponder(m.view) } label: { HStack(spacing: 10) {
+            HStack(spacing: 2) { MarkOne(m: m, n: n, name: t.name(n)); Button { m.view?.dive.target = n; m.view?.window?.makeFirstResponder(m.view) } label: { HStack(spacing: 10) {
                 ZStack { Bead(color: m.view?.renderer.stage?.body(n)?.color ?? Heat.ramp[0], share: share, box: 30); if dir && share > 0.25 { Image(systemName: "folder.fill").font(.system(size: 9.5)).foregroundStyle(.white.opacity(0.9)) } }
                 VStack(alignment: .leading, spacing: 2) { HStack(spacing: 8) { Text(t.name(n)).font(.system(size: 12.5, weight: .medium)).lineLimit(1).truncationMode(.middle); Spacer(minLength: 6); Text(formatBytes(t.size[n])).font(.system(size: 12.5, weight: .semibold).monospacedDigit()).fixedSize() }; Owner(tag: t.projects.tag(n)) }
-            } }.buttonStyle(MenuRow()).onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n)).contextMenu { ItemMenu(m: m, n: n) }.spot("in\(n)")
+            } }.buttonStyle(MenuRow()).spot("in\(n)") }.onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n)).contextMenu { ItemMenu(m: m, n: n) }
         }
     }
 }
@@ -143,8 +145,10 @@ struct Ranking: View {
                     if !m.query.isEmpty { Button { m.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.5)) }.buttonStyle(.plain).accessibilityLabel("Esborra la cerca") } }
                     .padding(.horizontal, 10).frame(height: 32).background(.white.opacity(0.08), in: Capsule()).padding(.bottom, 8)
                 if m.query.isEmpty { MapTabs(m: m).spot("tabs").padding(.bottom, 8) }
-                ScrollViewReader { sv in ScrollView { LazyVStack(spacing: 1) { ForEach(list, id: \.self) { n in Line(m: m, n: n, most: most).id(n).spot("row\(n)") } } }.scrollIndicators(.never).onChange(of: m.selected) { if let n = m.selected { withAnimation { sv.scrollTo(n) } } } }
-                if let n = m.selected { Card(m: m, n: n).padding(.top, 12).transition(.move(edge: .bottom).combined(with: .opacity)) }
+                if !list.isEmpty { MarkAll(m: m, list: list).padding(.leading, 2).padding(.bottom, 4) }
+                ScrollViewReader { sv in ScrollView { LazyVStack(spacing: 1) { ForEach(list, id: \.self) { n in Line(m: m, n: n, most: most).id(n) } } }.scrollIndicators(.never).onChange(of: m.selected) { if let n = m.selected { withAnimation { sv.scrollTo(n) } } } }
+                if !m.marks.isEmpty { MarkBar(m: m).padding(.top, 12).transition(.move(edge: .bottom).combined(with: .opacity)) }
+                else if let n = m.selected { Card(m: m, n: n).padding(.top, 12).transition(.move(edge: .bottom).combined(with: .opacity)) }
                 if list.isEmpty { Text(m.query.isEmpty ? L("Aquí no hi ha res que ocupi espai.") : L("Cap resultat")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.55)) }
             }.padding(16).frame(maxHeight: .infinity, alignment: .top).glass(22)
                 .onChange(of: m.query) { m.runSearch() }.onReceive(NotificationCenter.default.publisher(for: .focusSearch)) { _ in typing = true }
@@ -156,7 +160,7 @@ struct Ranking: View {
         var body: some View { if let t = m.tree, n < t.count { row(t) } }
         private func row(_ t: FileTree) -> some View {
             let share = Double(t.size[n]) / most, dir = t.isDir(n), on = m.selected == n, hot = m.hovered == n
-            return Button { m.pick(n) } label: {
+            return HStack(spacing: 2) { MarkOne(m: m, n: n, name: t.nick(n)); Button { m.pick(n) } label: {
                 HStack(spacing: 11) {
                     ZStack { Bead(color: m.view?.renderer.stage?.heat.color(t.size[n]) ?? Heat.ramp[0], share: share, box: 36); if dir && share > 0.2 { Image(systemName: "folder.fill").font(.system(size: 11)).foregroundStyle(.white.opacity(0.9)) } }
                     VStack(alignment: .leading, spacing: 3) {
@@ -164,7 +168,7 @@ struct Ranking: View {
                         Owner(tag: t.projects.tag(n))
                     }
                 }.padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 5).background(.white.opacity(on ? 0.18 : hot ? 0.10 : 0), in: RoundedRectangle(cornerRadius: 23, style: .continuous)).contentShape(Rectangle())
-            }.buttonStyle(.plain).onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n)).contextMenu { ItemMenu(m: m, n: n) }
+            }.buttonStyle(.plain).spot("row\(n)") }.onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n)).contextMenu { ItemMenu(m: m, n: n) }
         }
     }
 }

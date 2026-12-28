@@ -1,9 +1,12 @@
 "%@ a la Paperera" = "%@をゴミ箱に入れました";
+"%@ a la Paperera. %@ elements no s'han pogut moure" = "%@をゴミ箱に入れました。%@個の項目は移動できませんでした";
+"%@ a la Paperera. 1 element no s'ha pogut moure" = "%@をゴミ箱に入れました。1個の項目は移動できませんでした";
 "%@ a la Paperera. S'alliberaran quan la buidis" = "%@をゴミ箱に入れました。空にすると解放されます";
 "%@ alliberats" = "%@を解放しました";
 "%@ carpetes sense permís. Dona Accés complet al disc per veure-ho tot." = "%@個のフォルダにアクセスできません。すべて表示するには“フルディスクアクセス”を許可してください。";
 "%@ carpetes · %@ fitxers" = "%@個のフォルダ · %@個のファイル";
 "%@ de brossa" = "迷惑メール%@件";
+"%@ elements són del sistema i es quedaran on són." = "%@個の項目はシステムのものなので、そのまま残ります。";
 "%@ esborranys" = "下書き%@件";
 "%@ fitxers" = "%@個のファイル";
 "%@ missatges" = "メッセージ%@件";
@@ -11,6 +14,7 @@
 "%@ missatges de %@ arxivats" = "%2$@からのメッセージ%1$@件をアーカイブしました";
 "%@ ocupats" = "%@ 使用中";
 "%@ remitents" = "差出人%@人";
+"%@ triats · %@" = "%@個を選択 · %@";
 "%@ · %@ elements · surt travessant la paret" = "%@ · %@項目 · 壁を通り抜けると外に出ます";
 "%@ · 1 element · surt travessant la paret" = "%@ · 1項目 · 壁を通り抜けると外に出ます";
 "%@ · còpia temporal" = "%@ · 一時コピー";
@@ -30,6 +34,7 @@
 "%lld tancades" = "%lld個閉じました";
 "1 dia" = "1日";
 "1 element no s'ha pogut acabar d'esborrar" = "1個の項目を完全に削除できませんでした";
+"1 element és del sistema i es quedarà on és." = "1個の項目はシステムのものなので、そのまま残ります。";
 "1 esborrany" = "下書き1件";
 "1 missatge" = "メッセージ1件";
 "1 missatge de %@ a la paperera del correu" = "%@からのメッセージ1件をメールのゴミ箱に入れました";
@@ -38,6 +43,7 @@
 "1 oberta" = "1個";
 "1 remitent" = "差出人1人";
 "1 tancada" = "1個閉じました";
+"1 triat · %@" = "1個を選択 · %@";
 "A Gmail i iCloud cal una contrasenya d'app, no la teva de sempre. L'Outlook personal no ho permet." = "GmailとiCloudでは、普段のパスワードではなくアプリ用パスワードが必要です。個人用のOutlookは対応していません。";
 "Abans de fer-ho" = "実行する前に";
 "Accessori" = "アクセサリ";
@@ -117,6 +123,7 @@
 "Convida'ns a un cafè" = "コーヒーをおごる";
 "Copia" = "コピー";
 "Copia el camí" = "パスをコピー";
+"Copia els camins" = "パスをコピー";
 "Correu" = "メール";
 "Crea-la a Apple" = "Appleで作成";
 "Crea-la a Google" = "Googleで作成";
@@ -161,12 +168,14 @@
 "Elements recents" = "最近使った項目";
 "Els .dmg i .pkg que ja has fet servir." = "使い終わった.dmgと.pkgです。";
 "Els elements del sistema s'esborren de seguida, amb la teva contrasenya." = "システムの項目は、パスワードを入力するとすぐに削除されます。";
+"Els elements triats són en carpetes diferents." = "選択した項目は別々のフォルダにあります。";
 "Els fitxers del núvol es tornaran a baixar quan els obris." = "クラウドのファイルは、開くと再ダウンロードされます。";
 "Els marcadors es queden" = "ブックマークは残ります";
 "Els projectes hi estan enllaçats" = "プロジェクトからリンクされています";
 "Els que macOS fa cada dia, setmana i mes." = "macOSが毎日、毎週、毎月行うものです。";
 "Els teus fitxers" = "自分のファイル";
 "Emulador d'Android · %@" = "Androidエミュレータ · %@";
+"En total, %@. L'espai s'alliberarà quan buidis la Paperera." = "合計%@です。ゴミ箱を空にすると容量が解放されます。";
 "Enganxa" = "ペースト";
 "Enrere" = "戻る";
 "Entra a la carpeta" = "フォルダの中を見る";
@@ -209,7 +218,9 @@
 "Hauràs de tornar a baixar els models d'IA." = "AIモデルの再ダウンロードが必要になります。";
 "Hauràs de tornar a entrar als webs." = "Webサイトに再度サインインする必要があります。";
 "Historial i memòria cau web" = "Webの履歴とキャッシュ";
+"I %@ més" = "ほか%@個";
 "I %@ més petits" = "ほかに小さい項目が%@個";
+"I 1 més" = "ほか1個";
 "I 1 més petit" = "ほかに小さい項目が1個";
 "Idioma" = "言語";
 "Idiomes que no fas servir" = "使っていない言語";
@@ -258,6 +269,7 @@
 "Models d'IA al disc" = "ディスク上のAIモデル";
 "Molt alta" = "とても高い";
 "Mostra al Finder" = "Finderに表示";
+"Mou %@ elements a la Paperera" = "%@個の項目をゴミ箱に入れる";
 "Mou a la Paperera" = "ゴミ箱に入れる";
 "Més de 100 MB i més d'un any sense obrir-los." = "100 MBを超え、1年以上開いていません。";
 "Més de 100 MB." = "100 MBを超えるファイルです。";
@@ -299,10 +311,12 @@
 "Obre la Paperera" = "ゴミ箱を開く";
 "Obre una altra carpeta" = "別のフォルダを開く";
 "Obre una carpeta…" = "フォルダを開く…";
+"Obre-les" = "開く";
 "Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "サイズは%@です。ゴミ箱を空にすると容量が解放されます。";
 "Ocupen molt. Si els treus, els hauràs de tornar a baixar." = "大容量です。削除すると再ダウンロードが必要です。";
 "Ordinadors recents" = "最近使ったコンピュータ";
 "Panorama necessita permís per fer aquest manteniment." = "このメンテナンスを行うにはPanoramaに許可が必要です。";
+"Panorama no pot esborrar res del que has triat: són carpetes del sistema." = "選択した項目はシステムフォルダのため、Panoramaでは削除できません。";
 "Pantalla completa" = "フルスクリーン";
 "Pantalla d'inici" = "開始画面";
 "Pantalla negra i tecles apagades durant 2 minuts. Per sortir abans, mantén Esc." = "2分間、画面が黒くなりキーが無効になります。途中で終了するにはEscを押し続けます。";
@@ -389,6 +403,7 @@
 "Tot torna a ser al seu lloc" = "すべて元の場所に戻りました";
 "Tot va bé." = "問題ありません。";
 "Totes" = "すべて";
+"Tots" = "すべて";
 "Tots els fitxers" = "すべてのファイル";
 "Traduccions dins les apps. En queden el teu idioma i l'anglès." = "アプリ内の翻訳です。お使いの言語と英語は残ります。";
 "Treu" = "取り消す";
@@ -415,7 +430,9 @@
 "Vola" = "飛ぶ";
 "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra" = "バブルへ飛ぶかクリックして中へ   ·   W S 速度   ·   Shift 羽ばたく   ·   スペース 着陸";
 "Vola com un ocell" = "鳥のように飛ぶ";
+"Vols moure %@ elements a la Paperera?" = "%@個の項目をゴミ箱に入れますか？";
 "Vols moure «%@» a la Paperera?" = "“%@”をゴミ箱に入れますか？";
+"Vols obrir %@ finestres del Finder?" = "Finderのウインドウを%@個開きますか？";
 "Vols sortir de Panorama?" = "Panoramaを終了しますか？";
 "Vídeos" = "ムービー";
 "Xarxes Wi-Fi desades" = "保存済みのWi-Fi";

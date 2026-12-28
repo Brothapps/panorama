@@ -17,23 +17,26 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     @Published var scanBytes: UInt64 = 0
     @Published var scanFraction = 0.0
     @Published var hovered: Int?
+    /// Ticked in the list on the right. A new list starts with none, so nothing out of sight is ever acted on.
+    @Published private(set) var marked: Set<Int> = []
+    @Published private(set) var binning = false
     @Published var selected: Int?
     @Published private(set) var here = 0
     @Published var folders = false
-    @Published private(set) var top: [Int] = []
+    @Published private(set) var top: [Int] = [] { didSet { unmark() } }
     @Published var uiHidden = false
     @Published var query = ""
-    @Published var results: [Int] = []
+    @Published var results: [Int] = [] { didSet { unmark() } }
     @Published var flying = false
     struct Inside: Equatable { var name: String, size: UInt64, count: Int, file: Bool, list: [Int] = [], more = 0 }
     /// The bubble the bird is in
-    @Published var inside: Inside?
+    @Published var inside: Inside? { didSet { unmark() } }
     @Published var fps = 0
     @Published var toast: String?
     /// The message on screen is about permissions: it carries a button to System Settings
     @Published private(set) var toastAccess = false
     @Published var errorText: String?
-    @Published private(set) var tree: FileTree?
+    @Published private(set) var tree: FileTree? { didSet { unmark() } }
     @Published var sizeTick = 0
     /// For the menu bar: the largest files of the whole scan, whatever the window is showing.
     /// They stand on their own, so the panel works while the map is out of memory.
@@ -183,12 +186,13 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
         guard let t = tree, t.isDir(n) else { return }; let m = Self.unwrap(t, n); if m == here { view?.home(); return }
         let way: GalaxyView.Way = !folders ? .swap : t.contains(here, m) ? .into : t.contains(m, here) ? .out : .swap; here = m; set(way)
     }
-    /// One step out: first let go of the chosen file, then the parent folder.
+    /// One step out: first let go of what is ticked, then of the chosen file, then the parent folder.
     func back() {
+        if !marks.isEmpty { unmark(); return }
         if selected != nil { select(nil); view?.home(); return }
         guard let t = tree else { return }; let l = trail; if l.count > 1 { enter(l[l.count - 2]) } else if t.count > 0 { view?.home() }
     }
-    var canGoBack: Bool { selected != nil || trail.count > 1 }
+    var canGoBack: Bool { !marks.isEmpty || selected != nil || trail.count > 1 }
     /// Choosing in the list or in the search results.
     func pick(_ n: Int) {
         guard let t = tree else { return }
@@ -233,6 +237,8 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
         return ["/System/", "/bin/", "/sbin/", "/usr/", "/etc/", "/private/etc/", "/private/var/db/"].contains { (path + "/").hasPrefix($0) && !path.hasPrefix("/usr/local/") }
     }
     var answer: ((NSAlert) -> NSApplication.ModalResponse)?      // only the self-test sets it
+    /// Any sheet brings the app to the front, so the self-test answers without showing it
+    private func ask(_ a: NSAlert, _ w: NSWindow, _ f: @escaping (NSApplication.ModalResponse) -> Void) { if let t = answer { f(t(a)) } else { a.beginSheetModal(for: w, completionHandler: f) } }
     func trash(_ n: Int? = nil) {
         guard let t = tree, let n = n ?? target, let u = existing(n), let w = view?.window else { return }
         view?.land(); if n == 0 || Self.isProtected(u.path) { say(L("«\(u.lastPathComponent)» és una carpeta del sistema: Panorama no la pot esborrar.")); return }
@@ -240,15 +246,56 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
         let k = Int(t.sub[n]) - 1, b = formatBytes(t.size[n])
         a.informativeText = (!t.isDir(n) || k < 1 ? L("Ocupa \(b). L'espai s'alliberarà quan buidis la Paperera.") : k == 1 ? L("La carpeta conté 1 element. Ocupa \(b). L'espai s'alliberarà quan buidis la Paperera.") : L("La carpeta conté \(formatCount(k)) elements. Ocupa \(b). L'espai s'alliberarà quan buidis la Paperera.")) + "\n\n\(u.path)"
         a.addButton(withTitle: L("Mou a la Paperera")); a.addButton(withTitle: L("Cancel·la")); a.buttons[0].hasDestructiveAction = true; a.buttons[0].keyEquivalent = ""; a.buttons[1].keyEquivalent = "\r"
-        // Any sheet brings the app to the front, so the self-test answers without showing it
-        let ask: (@escaping (NSApplication.ModalResponse) -> Void) -> Void = { f in if let t = self.answer { f(t(a)) } else { a.beginSheetModal(for: w, completionHandler: f) } }
-        ask { r in
+        ask(a, w) { r in
             guard r == .alertFirstButtonReturn else { return }
             do {
                 try FileManager.default.trashItem(at: u, resultingItemURL: nil)
                 self.view?.explode(n); let b = t.size[n]; t.remove(n); self.results.removeAll { t.contains(n, $0) }; self.unsaved = true; self.select(nil); self.sizeTick += 1; DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { self.set(.swap) }
                 self.say(L("\(formatBytes(b)) a la Paperera"))
             } catch { self.say(L("No s'ha pogut moure a la Paperera: \(error.localizedDescription)"), 6) }
+        }
+    }
+
+    // ── Several at once ──
+    /// The list on the right, whichever it is now.
+    var listed: [Int] { flying ? inside?.list ?? [] : query.isEmpty ? top : results }
+    var marks: [Int] { marked.isEmpty ? [] : listed.filter(marked.contains) }
+    func mark(_ n: Int) { if marked.contains(n) { marked.remove(n) } else { marked.insert(n) } }
+    func markAll(_ on: Bool) { marked = on ? Set(listed) : [] }
+    private func unmark() { if !marked.isEmpty { marked = [] } }
+    /// Without what is already inside another one of them, as a search can find a folder and its files.
+    static func outer(_ l: [Int], _ t: FileTree) -> [Int] { var o: [Int] = []; for n in l.sorted() where o.last.map({ !t.contains($0, n) }) ?? true { o.append(n) }; return o }
+    var markedBytes: UInt64 { guard let t = tree else { return 0 }; return Self.outer(marks, t).reduce(0) { $0 + t.size[$1] } }
+    func copyMarked() { guard let t = tree, !marks.isEmpty else { return }; NSPasteboard.general.clearContents(); NSPasteboard.general.setString(marks.map(t.path).joined(separator: "\n"), forType: .string) }
+    func revealMarked() {
+        guard let t = tree, let w = view?.window, !marks.isEmpty else { return }
+        let l = marks.map { URL(fileURLWithPath: t.path($0)) }.filter { FileManager.default.fileExists(atPath: $0.path) }
+        if l.isEmpty { say(L("Aquest element ja no hi és. Torna a escanejar per actualitzar-ho.")); return }
+        // The Finder opens a window for each folder
+        let k = Set(l.map { $0.deletingLastPathComponent().path }).count; if k <= 5 { NSWorkspace.shared.activateFileViewerSelecting(l); return }
+        let a = NSAlert(); a.messageText = L("Vols obrir \(formatCount(k)) finestres del Finder?"); a.informativeText = L("Els elements triats són en carpetes diferents."); a.addButton(withTitle: L("Obre-les")); a.addButton(withTitle: L("Cancel·la"))
+        ask(a, w) { r in if r == .alertFirstButtonReturn { NSWorkspace.shared.activateFileViewerSelecting(l) } }
+    }
+    func trashMarked() {
+        guard !binning, let t = tree, let w = view?.window else { return }; let l = marks; if l.count == 1 { trash(l[0]); return }; if l.isEmpty { return }
+        // Never a system folder, nor the one being shown or one that holds it
+        let free = l.filter { $0 != 0 && !t.contains($0, here) && !Self.isProtected(t.path($0)) }, held = l.count - free.count
+        let go = Self.outer(free, t).map { (n: $0, path: t.path($0)) }.filter { FileManager.default.fileExists(atPath: $0.path) }.sorted { t.size[$0.n] > t.size[$1.n] }
+        if go.isEmpty { say(held > 0 ? L("Panorama no pot esborrar res del que has triat: són carpetes del sistema.") : L("Aquest element ja no hi és. Torna a escanejar per actualitzar-ho.")); return }
+        view?.land(); let total = formatBytes(go.reduce(0) { $0 + t.size[$1.n] })
+        let a = NSAlert(); a.alertStyle = .warning; a.messageText = go.count == 1 ? L("Vols moure «\((go[0].path as NSString).lastPathComponent)» a la Paperera?") : L("Vols moure \(formatCount(go.count)) elements a la Paperera?")
+        var s = go.prefix(8).map { "\(t.nick($0.n)) · \(formatBytes(t.size[$0.n]))" }; if go.count > 8 { s.append(go.count == 9 ? L("I 1 més") : L("I \(formatCount(go.count - 8)) més")) }
+        a.informativeText = L("En total, \(total). L'espai s'alliberarà quan buidis la Paperera.") + "\n\n" + s.joined(separator: "\n") + (held == 0 ? "" : "\n\n" + (held == 1 ? L("1 element és del sistema i es quedarà on és.") : L("\(formatCount(held)) elements són del sistema i es quedaran on són.")))
+        a.addButton(withTitle: L("Mou a la Paperera")); a.addButton(withTitle: L("Cancel·la")); a.buttons[0].hasDestructiveAction = true; a.buttons[0].keyEquivalent = ""; a.buttons[1].keyEquivalent = "\r"
+        ask(a, w) { r in
+            guard r == .alertFirstButtonReturn, !self.binning else { return }; self.binning = true
+            Task { let gone = await Task.detached(priority: .userInitiated) { go.filter { (try? FileManager.default.trashItem(at: URL(fileURLWithPath: $0.path), resultingItemURL: nil)) != nil }.map(\.n) }.value
+                self.binning = false; let b = formatBytes(gone.reduce(0) { $0 + t.size[$1] }), bad = go.count - gone.count
+                if self.tree === t, !gone.isEmpty {
+                    for n in gone { self.view?.explode(n); t.remove(n) }
+                    self.results.removeAll { r in gone.contains { t.contains($0, r) } }; self.unsaved = true; self.unmark(); self.select(nil); self.sizeTick += 1; DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { if self.tree === t { self.set(.swap) } }
+                }
+                self.say(bad == 0 ? L("\(b) a la Paperera") : bad == 1 ? L("\(b) a la Paperera. 1 element no s'ha pogut moure") : L("\(b) a la Paperera. \(formatCount(bad)) elements no s'han pogut moure"), bad == 0 ? 4 : 6) }
         }
     }
 

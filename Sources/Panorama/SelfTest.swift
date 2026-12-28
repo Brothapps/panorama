@@ -21,7 +21,9 @@ import simd
     func check(_ ok: Bool, _ s: String) { if !ok { bad += 1 }; say((ok ? "PASS " : "FAIL ") + s) }
     /// Real scan → trash → rescan, only on a throwaway folder given as the third argument.
     private func flow() async {
-        let m = d.model, root = a[2], keep = m.history
+        let m = d.model, root = a[2], keep = m.history, fm = FileManager.default
+        // A folder, a file inside it and another one outside, to throw away together
+        try? fm.createDirectory(atPath: root + "/marca-dir", withIntermediateDirectories: true); for f in ["marca-dir/marca-1.bin", "marca-2.bin"] { fm.createFile(atPath: root + "/" + f, contents: Data(repeating: 7, count: 300_000)) }
         await wait(1); m.startScan(root); check(m.phase == .scanning, "scan starts"); var k = 0
         while m.phase != .galaxy && k < 200 { await wait(0.1); k += 1 }
         check(m.phase == .galaxy, "small folder becomes a galaxy"); guard let t = m.tree else { exit(1) }
@@ -35,6 +37,9 @@ import simd
         check(AppModel.isProtected("/System/Library/x") && AppModel.isProtected(NSHomeDirectory()) && !AppModel.isProtected(NSHomeDirectory() + "/Downloads/x"), "protected list")
         m.refresh(); k = 0; await wait(0.2); while m.phase != .galaxy && k < 200 { await wait(0.1); k += 1 }
         check(m.tree?.search("esborram.bin").isEmpty == true, "rescan no longer sees it")
+        if let t = m.tree { m.query = "marca"; await wait(1); m.markAll(true); check(m.marks.count == 3 && m.markedBytes == t.size[t.search("marca-dir")[0]] + t.size[t.search("marca-2.bin")[0]], "what is inside a ticked folder counts once")
+            let was = t.size[0], b = m.markedBytes; var said = 0; reply = .alertSecondButtonReturn; m.answer = { a in said += 1; return reply }; m.trashMarked(); await wait(0.5); check(said == 1 && fm.fileExists(atPath: root + "/marca-2.bin") && m.marks.count == 3, "saying no keeps them all, still ticked")
+            reply = .alertFirstButtonReturn; m.trashMarked(); await wait(1.5); check(!fm.fileExists(atPath: root + "/marca-dir") && !fm.fileExists(atPath: root + "/marca-2.bin") && t.size[0] == was - b && m.marked.isEmpty, "several go at once and the totals follow"); m.query = "" } else { check(false, "map after the rescan") }
         m.startScan("/nope/does-not-exist"); await wait(1.5); check(m.phase == .welcome && m.errorText != nil, "bad folder reports an error"); snap("flow-error")
         m.history = keep; AppModel.store.set(try? JSONEncoder().encode(keep), forKey: "history"); try? FileManager.default.removeItem(at: AppModel.cacheURL(root)); exit(0)
     }
@@ -131,7 +136,10 @@ import simd
         await press("back"); check(m.selected == nil, "«Enrere» lets go")
         let rowMenu = await menu("row\(big)"), trailMenu = await menu("trail0"), finder = L("Mostra al Finder"), bin = L("Mou a la Paperera")
         check(rowMenu.contains(finder) && rowMenu.contains(bin) && m.selected == nil, "a row has its menu: \(rowMenu)"); check(trailMenu.contains(finder) && !trailMenu.contains(bin), "so does the trail, without the bin: \(trailMenu)")
-        await press("tabs", at: 0.75); await wait(0.6); check(m.folders, "tab «Carpetes»")
+        await press("mark\(big)"); check(m.marks == [big] && m.selected == nil, "a tick marks a row without choosing it"); await press("mark-all"); check(m.marks == m.top, "«Tots» ticks the whole list"); snap("marked")
+        let many = await menu("row\(big)"); check(many.count == 3 && many.contains(L("Copia els camins")), "a ticked row has the menu of all of them: \(many)"); await press("mark-all"); check(m.marks.isEmpty, "and lets go of it all")
+        await press("mark\(big)"); await press("back"); check(m.marks.isEmpty && m.here == 0, "«Enrere» lets go of the ticks first"); await press("mark\(big)")
+        await press("tabs", at: 0.75); await wait(0.6); check(m.folders, "tab «Carpetes»"); check(m.marked.isEmpty, "a new list starts with nothing ticked")
         if let f = m.top.first(where: { t.isDir($0) }) { await press("row\(f)"); await wait(0.8); check(m.here != 0, "a folder row opens it"); await press("back"); await wait(0.8); check(m.here == 0, "«Enrere» goes out") }
         await press("tabs", at: 0.25); await wait(0.6); check(!m.folders, "tab «Fitxers més grans»")
         await press("search"); check(d.window.firstResponder is NSTextView, "search field takes the keyboard"); d.window.makeFirstResponder(v)

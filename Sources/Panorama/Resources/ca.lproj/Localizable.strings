@@ -1,9 +1,12 @@
 "%@ a la Paperera" = "%@ a la Paperera";
+"%@ a la Paperera. %@ elements no s'han pogut moure" = "%@ a la Paperera. %@ elements no s'han pogut moure";
+"%@ a la Paperera. 1 element no s'ha pogut moure" = "%@ a la Paperera. 1 element no s'ha pogut moure";
 "%@ a la Paperera. S'alliberaran quan la buidis" = "%@ a la Paperera. S'alliberaran quan la buidis";
 "%@ alliberats" = "%@ alliberats";
 "%@ carpetes sense permís. Dona Accés complet al disc per veure-ho tot." = "%@ carpetes sense permís. Dona Accés complet al disc per veure-ho tot.";
 "%@ carpetes · %@ fitxers" = "%@ carpetes · %@ fitxers";
 "%@ de brossa" = "%@ de brossa";
+"%@ elements són del sistema i es quedaran on són." = "%@ elements són del sistema i es quedaran on són.";
 "%@ esborranys" = "%@ esborranys";
 "%@ fitxers" = "%@ fitxers";
 "%@ missatges" = "%@ missatges";
@@ -11,6 +14,7 @@
 "%@ missatges de %@ arxivats" = "%@ missatges de %@ arxivats";
 "%@ ocupats" = "%@ ocupats";
 "%@ remitents" = "%@ remitents";
+"%@ triats · %@" = "%@ triats · %@";
 "%@ · %@ elements · surt travessant la paret" = "%@ · %@ elements · surt travessant la paret";
 "%@ · 1 element · surt travessant la paret" = "%@ · 1 element · surt travessant la paret";
 "%@ · còpia temporal" = "%@ · còpia temporal";
@@ -30,6 +34,7 @@
 "%lld tancades" = "%lld tancades";
 "1 dia" = "1 dia";
 "1 element no s'ha pogut acabar d'esborrar" = "1 element no s'ha pogut acabar d'esborrar";
+"1 element és del sistema i es quedarà on és." = "1 element és del sistema i es quedarà on és.";
 "1 esborrany" = "1 esborrany";
 "1 missatge" = "1 missatge";
 "1 missatge de %@ a la paperera del correu" = "1 missatge de %@ a la paperera del correu";
@@ -38,6 +43,7 @@
 "1 oberta" = "1 oberta";
 "1 remitent" = "1 remitent";
 "1 tancada" = "1 tancada";
+"1 triat · %@" = "1 triat · %@";
 "A Gmail i iCloud cal una contrasenya d'app, no la teva de sempre. L'Outlook personal no ho permet." = "A Gmail i iCloud cal una contrasenya d'app, no la teva de sempre. L'Outlook personal no ho permet.";
 "Abans de fer-ho" = "Abans de fer-ho";
 "Accessori" = "Accessori";
@@ -117,6 +123,7 @@
 "Convida'ns a un cafè" = "Convida'ns a un cafè";
 "Copia" = "Copia";
 "Copia el camí" = "Copia el camí";
+"Copia els camins" = "Copia els camins";
 "Correu" = "Correu";
 "Crea-la a Apple" = "Crea-la a Apple";
 "Crea-la a Google" = "Crea-la a Google";
@@ -161,12 +168,14 @@
 "Elements recents" = "Elements recents";
 "Els .dmg i .pkg que ja has fet servir." = "Els .dmg i .pkg que ja has fet servir.";
 "Els elements del sistema s'esborren de seguida, amb la teva contrasenya." = "Els elements del sistema s'esborren de seguida, amb la teva contrasenya.";
+"Els elements triats són en carpetes diferents." = "Els elements triats són en carpetes diferents.";
 "Els fitxers del núvol es tornaran a baixar quan els obris." = "Els fitxers del núvol es tornaran a baixar quan els obris.";
 "Els marcadors es queden" = "Els marcadors es queden";
 "Els projectes hi estan enllaçats" = "Els projectes hi estan enllaçats";
 "Els que macOS fa cada dia, setmana i mes." = "Els que macOS fa cada dia, setmana i mes.";
 "Els teus fitxers" = "Els teus fitxers";
 "Emulador d'Android · %@" = "Emulador d'Android · %@";
+"En total, %@. L'espai s'alliberarà quan buidis la Paperera." = "En total, %@. L'espai s'alliberarà quan buidis la Paperera.";
 "Enganxa" = "Enganxa";
 "Enrere" = "Enrere";
 "Entra a la carpeta" = "Entra a la carpeta";
@@ -209,7 +218,9 @@
 "Hauràs de tornar a baixar els models d'IA." = "Hauràs de tornar a baixar els models d'IA.";
 "Hauràs de tornar a entrar als webs." = "Hauràs de tornar a entrar als webs.";
 "Historial i memòria cau web" = "Historial i memòria cau web";
+"I %@ més" = "I %@ més";
 "I %@ més petits" = "I %@ més petits";
+"I 1 més" = "I 1 més";
 "I 1 més petit" = "I 1 més petit";
 "Idioma" = "Idioma";
 "Idiomes que no fas servir" = "Idiomes que no fas servir";
@@ -258,6 +269,7 @@
 "Models d'IA al disc" = "Models d'IA al disc";
 "Molt alta" = "Molt alta";
 "Mostra al Finder" = "Mostra al Finder";
+"Mou %@ elements a la Paperera" = "Mou %@ elements a la Paperera";
 "Mou a la Paperera" = "Mou a la Paperera";
 "Més de 100 MB i més d'un any sense obrir-los." = "Més de 100 MB i més d'un any sense obrir-los.";
 "Més de 100 MB." = "Més de 100 MB.";
@@ -299,10 +311,12 @@
 "Obre la Paperera" = "Obre la Paperera";
 "Obre una altra carpeta" = "Obre una altra carpeta";
 "Obre una carpeta…" = "Obre una carpeta…";
+"Obre-les" = "Obre-les";
 "Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "Ocupa %@. L'espai s'alliberarà quan buidis la Paperera.";
 "Ocupen molt. Si els treus, els hauràs de tornar a baixar." = "Ocupen molt. Si els treus, els hauràs de tornar a baixar.";
 "Ordinadors recents" = "Ordinadors recents";
 "Panorama necessita permís per fer aquest manteniment." = "Panorama necessita permís per fer aquest manteniment.";
+"Panorama no pot esborrar res del que has triat: són carpetes del sistema." = "Panorama no pot esborrar res del que has triat: són carpetes del sistema.";
 "Pantalla completa" = "Pantalla completa";
 "Pantalla d'inici" = "Pantalla d'inici";
 "Pantalla negra i tecles apagades durant 2 minuts. Per sortir abans, mantén Esc." = "Pantalla negra i tecles apagades durant 2 minuts. Per sortir abans, mantén Esc.";
@@ -389,6 +403,7 @@
 "Tot torna a ser al seu lloc" = "Tot torna a ser al seu lloc";
 "Tot va bé." = "Tot va bé.";
 "Totes" = "Totes";
+"Tots" = "Tots";
 "Tots els fitxers" = "Tots els fitxers";
 "Traduccions dins les apps. En queden el teu idioma i l'anglès." = "Traduccions dins les apps. En queden el teu idioma i l'anglès.";
 "Treu" = "Treu";
@@ -415,7 +430,9 @@
 "Vola" = "Vola";
 "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra" = "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra";
 "Vola com un ocell" = "Vola com un ocell";
+"Vols moure %@ elements a la Paperera?" = "Vols moure %@ elements a la Paperera?";
 "Vols moure «%@» a la Paperera?" = "Vols moure «%@» a la Paperera?";
+"Vols obrir %@ finestres del Finder?" = "Vols obrir %@ finestres del Finder?";
 "Vols sortir de Panorama?" = "Vols sortir de Panorama?";
 "Vídeos" = "Vídeos";
 "Xarxes Wi-Fi desades" = "Xarxes Wi-Fi desades";

@@ -1,9 +1,12 @@
 "%@ a la Paperera" = "%@ im Papierkorb";
+"%@ a la Paperera. %@ elements no s'han pogut moure" = "%@ im Papierkorb. %@ Objekte konnten nicht bewegt werden";
+"%@ a la Paperera. 1 element no s'ha pogut moure" = "%@ im Papierkorb. 1 Objekt konnte nicht bewegt werden";
 "%@ a la Paperera. S'alliberaran quan la buidis" = "%@ im Papierkorb. Wird frei, wenn du ihn leerst";
 "%@ alliberats" = "%@ freigegeben";
 "%@ carpetes sense permís. Dona Accés complet al disc per veure-ho tot." = "%@ Ordner ohne Zugriff. Erlaube den Festplattenvollzugriff, um alles zu sehen.";
 "%@ carpetes · %@ fitxers" = "%@ Ordner · %@ Dateien";
 "%@ de brossa" = "%@ Werbung";
+"%@ elements són del sistema i es quedaran on són." = "%@ Objekte gehören zum System und bleiben, wo sie sind.";
 "%@ esborranys" = "%@ Entwürfe";
 "%@ fitxers" = "%@ Dateien";
 "%@ missatges" = "%@ Nachrichten";
@@ -11,6 +14,7 @@
 "%@ missatges de %@ arxivats" = "%@ Nachrichten von %@ archiviert";
 "%@ ocupats" = "%@ belegt";
 "%@ remitents" = "%@ Absender";
+"%@ triats · %@" = "%@ ausgewählt · %@";
 "%@ · %@ elements · surt travessant la paret" = "%@ · %@ Objekte · hinaus geht es durch die Wand";
 "%@ · 1 element · surt travessant la paret" = "%@ · 1 Objekt · hinaus geht es durch die Wand";
 "%@ · còpia temporal" = "%@ · temporäre Kopie";
@@ -30,6 +34,7 @@
 "%lld tancades" = "%lld geschlossen";
 "1 dia" = "1 Tag";
 "1 element no s'ha pogut acabar d'esborrar" = "1 Objekt konnte nicht ganz gelöscht werden";
+"1 element és del sistema i es quedarà on és." = "1 Objekt gehört zum System und bleibt, wo es ist.";
 "1 esborrany" = "1 Entwurf";
 "1 missatge" = "1 Nachricht";
 "1 missatge de %@ a la paperera del correu" = "1 Nachricht von %@ im E-Mail-Papierkorb";
@@ -38,6 +43,7 @@
 "1 oberta" = "1 offen";
 "1 remitent" = "1 Absender";
 "1 tancada" = "1 geschlossen";
+"1 triat · %@" = "1 ausgewählt · %@";
 "A Gmail i iCloud cal una contrasenya d'app, no la teva de sempre. L'Outlook personal no ho permet." = "Gmail und iCloud brauchen ein App-Passwort, nicht dein übliches. Das private Outlook erlaubt das nicht.";
 "Abans de fer-ho" = "Bevor es losgeht";
 "Accessori" = "Zubehör";
@@ -117,6 +123,7 @@
 "Convida'ns a un cafè" = "Spendier uns einen Kaffee";
 "Copia" = "Kopieren";
 "Copia el camí" = "Pfad kopieren";
+"Copia els camins" = "Pfade kopieren";
 "Correu" = "E-Mail";
 "Crea-la a Apple" = "Bei Apple erstellen";
 "Crea-la a Google" = "Bei Google erstellen";
@@ -161,12 +168,14 @@
 "Elements recents" = "Benutzte Objekte";
 "Els .dmg i .pkg que ja has fet servir." = "Die .dmg und .pkg, die du schon benutzt hast.";
 "Els elements del sistema s'esborren de seguida, amb la teva contrasenya." = "Systemobjekte werden mit deinem Passwort sofort gelöscht.";
+"Els elements triats són en carpetes diferents." = "Die ausgewählten Objekte liegen in verschiedenen Ordnern.";
 "Els fitxers del núvol es tornaran a baixar quan els obris." = "Cloud-Dateien werden beim Öffnen neu geladen.";
 "Els marcadors es queden" = "Lesezeichen bleiben";
 "Els projectes hi estan enllaçats" = "Projekte sind damit verknüpft";
 "Els que macOS fa cada dia, setmana i mes." = "Die, die macOS täglich, wöchentlich und monatlich macht.";
 "Els teus fitxers" = "Deine Dateien";
 "Emulador d'Android · %@" = "Android-Emulator · %@";
+"En total, %@. L'espai s'alliberarà quan buidis la Paperera." = "Insgesamt %@. Der Platz wird frei, wenn du den Papierkorb leerst.";
 "Enganxa" = "Einsetzen";
 "Enrere" = "Zurück";
 "Entra a la carpeta" = "Ordner in der Karte öffnen";
@@ -209,7 +218,9 @@
 "Hauràs de tornar a baixar els models d'IA." = "Du musst die KI-Modelle neu laden.";
 "Hauràs de tornar a entrar als webs." = "Du musst dich auf Websites neu anmelden.";
 "Historial i memòria cau web" = "Webverlauf und Cache";
+"I %@ més" = "Und %@ weitere";
 "I %@ més petits" = "Und %@ kleinere";
+"I 1 més" = "Und 1 weiteres";
 "I 1 més petit" = "Und 1 kleineres";
 "Idioma" = "Sprache";
 "Idiomes que no fas servir" = "Ungenutzte Sprachen";
@@ -258,6 +269,7 @@
 "Models d'IA al disc" = "KI-Modelle auf der Festplatte";
 "Molt alta" = "Sehr hoch";
 "Mostra al Finder" = "Im Finder anzeigen";
+"Mou %@ elements a la Paperera" = "%@ Objekte in den Papierkorb legen";
 "Mou a la Paperera" = "In den Papierkorb legen";
 "Més de 100 MB i més d'un any sense obrir-los." = "Über 100 MB und seit über einem Jahr nicht geöffnet.";
 "Més de 100 MB." = "Über 100 MB.";
@@ -299,10 +311,12 @@
 "Obre la Paperera" = "Papierkorb öffnen";
 "Obre una altra carpeta" = "Anderen Ordner öffnen";
 "Obre una carpeta…" = "Ordner öffnen…";
+"Obre-les" = "Öffnen";
 "Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "Belegt %@. Der Platz wird frei, wenn du den Papierkorb leerst.";
 "Ocupen molt. Si els treus, els hauràs de tornar a baixar." = "Sie sind groß. Entfernst du sie, musst du sie neu laden.";
 "Ordinadors recents" = "Benutzte Computer";
 "Panorama necessita permís per fer aquest manteniment." = "Panorama braucht für diese Wartung deine Erlaubnis.";
+"Panorama no pot esborrar res del que has triat: són carpetes del sistema." = "Panorama kann nichts davon löschen: Es sind Systemordner.";
 "Pantalla completa" = "Vollbild";
 "Pantalla d'inici" = "Startbildschirm";
 "Pantalla negra i tecles apagades durant 2 minuts. Per sortir abans, mantén Esc." = "Schwarzer Bildschirm und Tasten aus für 2 Minuten. Früher beenden: Esc gedrückt halten.";
@@ -389,6 +403,7 @@
 "Tot torna a ser al seu lloc" = "Alles ist wieder an seinem Platz";
 "Tot va bé." = "Alles in Ordnung.";
 "Totes" = "Alle";
+"Tots" = "Alle";
 "Tots els fitxers" = "Alle Dateien";
 "Traduccions dins les apps. En queden el teu idioma i l'anglès." = "Übersetzungen in Apps. Deine Sprache und Englisch bleiben.";
 "Treu" = "Entfernen";
@@ -415,7 +430,9 @@
 "Vola" = "Fliegen";
 "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra" = "Flieg in eine Blase oder klick sie an   ·   W S Tempo   ·   Umschalt Flügelschlag   ·   Leertaste landen";
 "Vola com un ocell" = "Wie ein Vogel fliegen";
+"Vols moure %@ elements a la Paperera?" = "%@ Objekte in den Papierkorb legen?";
 "Vols moure «%@» a la Paperera?" = "„%@“ in den Papierkorb legen?";
+"Vols obrir %@ finestres del Finder?" = "%@ Finder-Fenster öffnen?";
 "Vols sortir de Panorama?" = "Möchtest du Panorama beenden?";
 "Vídeos" = "Filme";
 "Xarxes Wi-Fi desades" = "Gesicherte WLANs";

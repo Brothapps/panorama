@@ -8,7 +8,9 @@ struct Big: ButtonStyle { var quiet = false
         var body: some View { c.label.font(.system(size: quiet ? 12.5 : 15, weight: .semibold)).lineLimit(1).padding(.horizontal, quiet ? 12 : 18).frame(height: quiet ? 30 : 46).foregroundStyle(quiet ? .white : .black.opacity(0.85)).background { if quiet { Capsule().fill(.white.opacity(h ? 0.2 : 0.12)) } else { Capsule().fill(LinearGradient(colors: [Color(Heat.ramp[3]), Color(Heat.ramp[4])], startPoint: .leading, endPoint: .trailing)).brightness(h ? 0.06 : 0) } }.opacity(on ? c.isPressed ? 0.8 : 1 : 0.35).contentShape(Capsule()).onHover { h = $0 } } }
     func makeBody(configuration c: Configuration) -> some View { B(c: c, quiet: quiet) } }
 struct Check: View { let on: Bool, some: Bool; let a: () -> Void
-    var body: some View { Button(action: a) { Image(systemName: on ? "checkmark.circle.fill" : some ? "minus.circle.fill" : "circle").font(.system(size: 17)).foregroundStyle(on || some ? AnyShapeStyle(.tint) : AnyShapeStyle(.white.opacity(0.4))).frame(width: 26, height: 30).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityLabel(on ? L("Triat") : L("No triat")) } }
+    struct Mark: View { let on: Bool, some: Bool
+        var body: some View { Image(systemName: on ? "checkmark.circle.fill" : some ? "minus.circle.fill" : "circle").font(.system(size: 17)).foregroundStyle(on || some ? AnyShapeStyle(.tint) : AnyShapeStyle(.white.opacity(0.4))).frame(width: 26, height: 30).contentShape(Rectangle()) } }
+    var body: some View { Button(action: a) { Mark(on: on, some: some) }.buttonStyle(.plain).accessibilityLabel(on ? L("Triat") : L("No triat")) } }
 
 struct CareRoot: View {
     @ObservedObject var m: AppModel; @ObservedObject var c: Care

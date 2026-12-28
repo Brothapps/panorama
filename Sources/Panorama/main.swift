@@ -61,8 +61,8 @@ final class PassthroughHost<V: View>: NSHostingView<V> {
     @objc func openFolder() { model.chooseFolder() }
     @objc func find() { model.caring = false; if model.phase == .galaxy { model.uiHidden = false; NotificationCenter.default.post(name: .focusSearch, object: nil) } }
     @objc func openItem() { if !model.caring { model.openTarget() } }
-    @objc func reveal() { if !model.caring { model.reveal() } }
-    @objc func trash() { if !model.caring { model.trash() } }
+    @objc func reveal() { if !model.caring { model.marks.isEmpty ? model.reveal() : model.revealMarked() } }
+    @objc func trash() { if !model.caring { model.marks.isEmpty ? model.trash() : model.trashMarked() } }
     @objc func clean() { model.caring = true; model.care.enter(.clean) }
     @objc func rescan() { model.refresh() }
     @objc func help() { model.say(L("Espai enlaira i aterra. Ratolí: dirigeix. W i S: velocitat. A i D: gira. Maj: bat les ales. X: frena. Q i E: tonell."), 12) }
