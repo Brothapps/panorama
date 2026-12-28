@@ -41,11 +41,19 @@ final class PassthroughHost<V: View>: NSHostingView<V> {
     }
     /// Closing the window leaves Panorama in the menu bar.
     func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { false }
+    /// Without a window the app leaves the Dock and stays in the menu bar.
+    private func leaveDock() { DispatchQueue.main.async { [weak self] in if let w = self?.window, !w.isVisible, !w.isMiniaturized { NSApp.setActivationPolicy(.accessory) } } }
+    /// ⌘Q in the window asks first. With only the menu bar icon left, it quits straight away, like the button there.
+    @objc func askQuit() {
+        guard NSApp.modalWindow == nil else { return }; guard window.isVisible || window.isMiniaturized else { NSApp.terminate(nil); return }; bar?.close()
+        let a = NSAlert(); a.messageText = L("Vols sortir de Panorama?"); a.informativeText = L("Si només tanques la finestra, Panorama continua a la barra de menús."); a.addButton(withTitle: L("Surt de Panorama")); a.addButton(withTitle: L("Cancel·la")); NSApp.activate()
+        if a.runModal() == .alertFirstButtonReturn { NSApp.terminate(nil) }
+    }
     func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows v: Bool) -> Bool { showWindow(); return true }
     func windowDidChangeOcclusionState(_ n: Notification) { if !quiet { let on = window.occlusionState.contains(.visible); view.pause(!on || model.caring); model.care.seen = on && model.caring } }
     func applicationWillTerminate(_ n: Notification) { model.care.settle() }
-    func windowWillClose(_ n: Notification) { model.care.seen = false; DispatchQueue.main.async { if !self.window.isVisible { self.model.sleep() } } }
-    func showWindow() { model.wake(); model.care.seen = model.caring; if window.isMiniaturized { window.deminiaturize(nil) }; if quiet { window.orderBack(nil); return }; window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true) }
+    func windowWillClose(_ n: Notification) { leaveDock(); model.care.seen = false; DispatchQueue.main.async { if !self.window.isVisible { self.model.sleep() } } }
+    func showWindow() { model.wake(); model.care.seen = model.caring; if window.isMiniaturized { window.deminiaturize(nil) }; if quiet { window.orderBack(nil); return }; NSApp.setActivationPolicy(.regular); window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true) }
 
     @objc func back() { if !model.caring, model.phase == .galaxy { model.back() } }
     @objc func fly() { if !model.caring, model.phase == .galaxy { view.flight.flying ? view.land() : view.takeOff() } }
@@ -62,7 +70,7 @@ final class PassthroughHost<V: View>: NSHostingView<V> {
         let main = NSMenu()
         func menu(_ t: String, _ items: [NSMenuItem]) { let i = NSMenuItem(), m = NSMenu(title: t); items.forEach { m.addItem($0) }; i.submenu = m; main.addItem(i) }
         func it(_ t: String, _ a: Selector?, _ k: String = "", _ mod: NSEvent.ModifierFlags = .command, mine: Bool = true) -> NSMenuItem { let i = NSMenuItem(title: t, action: a, keyEquivalent: k); i.keyEquivalentModifierMask = mod; if mine { i.target = self }; return i }
-        menu("Panorama", [Links.shared.aboutItem] + Updates.shared.items + [.separator(), it(L("Amaga Panorama"), #selector(NSApplication.hide(_:)), "h", mine: false), it(L("Surt de Panorama"), #selector(NSApplication.terminate(_:)), "q", mine: false)])
+        menu("Panorama", [Links.shared.aboutItem] + Updates.shared.items + [.separator(), it(L("Amaga Panorama"), #selector(NSApplication.hide(_:)), "h", mine: false), it(L("Surt de Panorama"), #selector(askQuit), "q")])
         menu(L("Fitxer"), [it(L("Obre una carpeta…"), #selector(openFolder), "o"), it(L("Torna a escanejar"), #selector(rescan), "r", [.command, .shift]), .separator(), it(L("Obre l'element"), #selector(openItem), "\u{F701}"), it(L("Vista Ràpida"), #selector(quick), "y"), it(L("Mostra al Finder"), #selector(reveal), "r"), it(L("Mou a la Paperera"), #selector(trash), "\u{8}"), .separator(), it(L("Tanca la finestra"), #selector(NSWindow.performClose(_:)), "w", mine: false)])
         menu(L("Edició"), [it(L("Retalla"), #selector(NSText.cut(_:)), "x", mine: false), it(L("Copia"), #selector(NSText.copy(_:)), "c", mine: false), it(L("Enganxa"), #selector(NSText.paste(_:)), "v", mine: false), it(L("Selecciona-ho tot"), #selector(NSText.selectAll(_:)), "a", mine: false), .separator(), it(L("Cerca"), #selector(find), "f")])
         menu(L("Vista"), [it(L("Neteja"), #selector(clean), "n"), it(L("Enrere"), #selector(back), "["), it(L("Vola com un ocell"), #selector(fly), "b")])

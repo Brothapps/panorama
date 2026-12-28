@@ -353,6 +353,7 @@
 "Si hi surten apps repetides o que ja no tens." = "If it shows repeated apps or ones you no longer have.";
 "Si l'esborres, no podràs recuperar l'aparell des d'aquesta còpia." = "If you delete it, you can't restore the device from this backup.";
 "Si la cerca no troba fitxers que hi són. Durant una estona el Mac anirà més carregat." = "If search misses files that are there. The Mac will be busier for a while.";
+"Si només tanques la finestra, Panorama continua a la barra de menús." = "If you just close the window, Panorama stays in the menu bar.";
 "Si una web no carrega i les altres sí. Buida la memòria DNS." = "If one website won't load but others do. Clears the DNS cache.";
 "Simulador d'iOS" = "iOS simulator";
 "Simulador · %@" = "Simulator · %@";
@@ -413,6 +414,7 @@
 "Vola cap a una bombolla o clica-la per entrar-hi   ·   W S velocitat   ·   Maj bat les ales   ·   Espai aterra" = "Fly to a bubble or click it to go in   ·   W S speed   ·   Shift flaps   ·   Space lands";
 "Vola com un ocell" = "Fly Like a Bird";
 "Vols moure «%@» a la Paperera?" = "Move “%@” to the Trash?";
+"Vols sortir de Panorama?" = "Do you want to quit Panorama?";
 "Vídeos" = "Movies";
 "Xarxes Wi-Fi desades" = "Saved Wi-Fi networks";
 "Xarxes on el Mac es connecta sol." = "Networks the Mac joins on its own.";
