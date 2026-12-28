@@ -116,6 +116,7 @@
 "Controlar el Mac" = "Control the Mac";
 "Convida'ns a un cafè" = "Buy us a coffee";
 "Copia" = "Copy";
+"Copia el camí" = "Copy Path";
 "Correu" = "Mail";
 "Crea-la a Apple" = "Create it at Apple";
 "Crea-la a Google" = "Create it at Google";
@@ -168,6 +169,7 @@
 "Emulador d'Android · %@" = "Android emulator · %@";
 "Enganxa" = "Paste";
 "Enrere" = "Back";
+"Entra a la carpeta" = "Open Folder in Map";
 "Es queda la de %@" = "The one in %@ stays";
 "Esborra" = "Delete";
 "Esborra la cerca" = "Clear search";

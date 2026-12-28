@@ -92,7 +92,7 @@ struct Within: View {
             Button { m.view?.dive.target = n; m.view?.window?.makeFirstResponder(m.view) } label: { HStack(spacing: 10) {
                 ZStack { Bead(color: m.view?.renderer.stage?.body(n)?.color ?? Heat.ramp[0], share: share, box: 30); if dir && share > 0.25 { Image(systemName: "folder.fill").font(.system(size: 9.5)).foregroundStyle(.white.opacity(0.9)) } }
                 VStack(alignment: .leading, spacing: 2) { HStack(spacing: 8) { Text(t.name(n)).font(.system(size: 12.5, weight: .medium)).lineLimit(1).truncationMode(.middle); Spacer(minLength: 6); Text(formatBytes(t.size[n])).font(.system(size: 12.5, weight: .semibold).monospacedDigit()).fixedSize() }; Owner(tag: t.projects.tag(n)) }
-            } }.buttonStyle(MenuRow()).onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n)).spot("in\(n)")
+            } }.buttonStyle(MenuRow()).onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n)).contextMenu { ItemMenu(m: m, n: n) }.spot("in\(n)")
         }
     }
 }
@@ -122,7 +122,7 @@ struct Trail: View {
                 HStack(spacing: 2) { ForEach(Array(shown.enumerated()), id: \.offset) { i, n in
                     if i > 0 { Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(.white.opacity(0.35)) }
                     if n < 0 { Text("…").foregroundStyle(.white.opacity(0.5)).padding(.horizontal, 5) }
-                    else { Button { m.enter(n) } label: { Text(names[i]).lineLimit(1).truncationMode(.middle).font(.system(size: 13, weight: i == shown.count - 1 ? .semibold : .regular)).foregroundStyle(.white.opacity(i == shown.count - 1 ? 1 : 0.65)).padding(.horizontal, 7).frame(height: 34).contentShape(Rectangle()) }.buttonStyle(.plain) }
+                    else { Button { m.enter(n) } label: { Text(names[i]).lineLimit(1).truncationMode(.middle).font(.system(size: 13, weight: i == shown.count - 1 ? .semibold : .regular)).foregroundStyle(.white.opacity(i == shown.count - 1 ? 1 : 0.65)).padding(.horizontal, 7).frame(height: 34).contentShape(Rectangle()) }.buttonStyle(.plain).contextMenu { ItemMenu(m: m, n: n) }.spot("trail\(n)") }
                 } }.padding(.horizontal, 7).glass(17)
             }
         }
@@ -164,7 +164,7 @@ struct Ranking: View {
                         Owner(tag: t.projects.tag(n))
                     }
                 }.padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 5).background(.white.opacity(on ? 0.18 : hot ? 0.10 : 0), in: RoundedRectangle(cornerRadius: 23, style: .continuous)).contentShape(Rectangle())
-            }.buttonStyle(.plain).onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n))
+            }.buttonStyle(.plain).onHover { m.view?.renderer.spotlight = $0 ? n : (m.view?.renderer.spotlight == n ? nil : m.view?.renderer.spotlight) }.help(t.path(n)).contextMenu { ItemMenu(m: m, n: n) }
         }
     }
 }

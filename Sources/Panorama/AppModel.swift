@@ -215,14 +215,17 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     var targetURL: URL? { guard let t = tree, let n = target else { return nil }; return URL(fileURLWithPath: t.path(n)) }
 
     // ── Actions on files ──
-    private func existing() -> URL? {
-        guard let u = targetURL else { return nil }
+    /// These act on the chosen file, or on the one given.
+    private func existing(_ n: Int? = nil) -> URL? {
+        guard let t = tree, let n = n ?? target else { return nil }; let u = URL(fileURLWithPath: t.path(n))
         if FileManager.default.fileExists(atPath: u.path) { return u }
         say(L("Aquest element ja no hi és. Torna a escanejar per actualitzar-ho.")); return nil
     }
-    func openTarget() { if let u = existing() { NSWorkspace.shared.open(u) } }
-    func reveal() { if let u = existing() { NSWorkspace.shared.activateFileViewerSelecting([u]) } }
+    func openTarget(_ n: Int? = nil) { if let u = existing(n) { NSWorkspace.shared.open(u) } }
+    func reveal(_ n: Int? = nil) { if let u = existing(n) { NSWorkspace.shared.activateFileViewerSelecting([u]) } }
     func quickLook() { if existing() != nil { view?.toggleQuickLook() } }
+    /// Shows this one, whether or not Quick Look was already open.
+    func preview(_ n: Int) { if existing(n) != nil { select(n); view?.showQuickLook() } }
 
     nonisolated static func isProtected(_ path: String) -> Bool {
         let home = NSHomeDirectory(), exact: Set = ["/", "/Users", "/Applications", "/Library", "/private", "/opt", home, home + "/Library", home + "/Documents", home + "/Desktop", home + "/Downloads", home + "/Pictures", home + "/Movies", home + "/Music", home + "/Applications"]
@@ -230,8 +233,8 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
         return ["/System/", "/bin/", "/sbin/", "/usr/", "/etc/", "/private/etc/", "/private/var/db/"].contains { (path + "/").hasPrefix($0) && !path.hasPrefix("/usr/local/") }
     }
     var answer: ((NSAlert) -> NSApplication.ModalResponse)?      // only the self-test sets it
-    func trash() {
-        guard let t = tree, let n = target, let u = existing(), let w = view?.window else { return }
+    func trash(_ n: Int? = nil) {
+        guard let t = tree, let n = n ?? target, let u = existing(n), let w = view?.window else { return }
         view?.land(); if n == 0 || Self.isProtected(u.path) { say(L("«\(u.lastPathComponent)» és una carpeta del sistema: Panorama no la pot esborrar.")); return }
         let a = NSAlert(); a.alertStyle = .warning; a.messageText = L("Vols moure «\(u.lastPathComponent)» a la Paperera?")
         let k = Int(t.sub[n]) - 1, b = formatBytes(t.size[n])
@@ -243,7 +246,7 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
             guard r == .alertFirstButtonReturn else { return }
             do {
                 try FileManager.default.trashItem(at: u, resultingItemURL: nil)
-                self.view?.explode(n); let b = t.size[n]; t.remove(n); self.unsaved = true; self.select(nil); self.sizeTick += 1; DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { self.set(.swap) }
+                self.view?.explode(n); let b = t.size[n]; t.remove(n); self.results.removeAll { t.contains(n, $0) }; self.unsaved = true; self.select(nil); self.sizeTick += 1; DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { self.set(.swap) }
                 self.say(L("\(formatBytes(b)) a la Paperera"))
             } catch { self.say(L("No s'ha pogut moure a la Paperera: \(error.localizedDescription)"), 6) }
         }

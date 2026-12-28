@@ -116,6 +116,7 @@
 "Controlar el Mac" = "Macを操作";
 "Convida'ns a un cafè" = "コーヒーをおごる";
 "Copia" = "コピー";
+"Copia el camí" = "パスをコピー";
 "Correu" = "メール";
 "Crea-la a Apple" = "Appleで作成";
 "Crea-la a Google" = "Googleで作成";
@@ -168,6 +169,7 @@
 "Emulador d'Android · %@" = "Androidエミュレータ · %@";
 "Enganxa" = "ペースト";
 "Enrere" = "戻る";
+"Entra a la carpeta" = "フォルダの中を見る";
 "Es queda la de %@" = "%@のファイルを残します";
 "Esborra" = "削除";
 "Esborra la cerca" = "検索を消去";

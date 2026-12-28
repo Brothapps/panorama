@@ -218,6 +218,7 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
         let moved = dragged > 4, turned = turning; grab = nil; turning = false
         if moved { if CACurrentMediaTime() - lastDrag < 0.06, !flight.flying { turned ? map.whirl(spinV) : map.fling(dragV) }; return }
         if flight.flying { let m = at(e); if model.phase == .galaxy, let n = renderer.pick(cam, ndc(m), SIMD2(Float(ml.drawableSize.width), Float(ml.drawableSize.height))) { dive.target = n }; return }       // flying: a click sends the bird there
+        if e.modifierFlags.contains(.control) { showMenu(at(e)); return }
         guard model.phase == .galaxy else { return }; point()
         click(double: e.clickCount == 2)
     }
@@ -229,7 +230,14 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
     // The other button (or two fingers pressed, or Shift) moves it instead of turning it
     override func rightMouseDown(with e: NSEvent) { press(e, turn: false) }
     override func rightMouseDragged(with e: NSEvent) { mouseDragged(with: e) }
-    override func rightMouseUp(with e: NSEvent) { if dragged > 4 { mouseUp(with: e) }; grab = nil }
+    override func rightMouseUp(with e: NSEvent) { if dragged > 4 { mouseUp(with: e) } else { grab = nil; showMenu(at(e)) }; grab = nil }
+    var menuShown: ((NSMenu) -> Void)?      // only the self-test sets it: an open menu would stop it
+    /// Pressed without moving, it offers what can be done with the bubble. It stays lit, and the bird flies straight, while the menu is open.
+    private func showMenu(_ p: NSPoint) {
+        guard model.phase == .galaxy, renderer.stage != nil, let n = renderer.pick(cam, ndc(p), SIMD2(Float(ml.drawableSize.width), Float(ml.drawableSize.height))) else { return }
+        let m = model.menu(n); if let f = menuShown { f(m); return }
+        mouse = nil; renderer.spotlight = n; m.popUp(positioning: nil, at: p, in: self); if renderer.spotlight == n { renderer.spotlight = nil }
+    }
     override func scrollWheel(with e: NSEvent) {
         let d = Double(e.hasPreciseScrollingDeltas ? e.scrollingDeltaY * 0.006 : e.scrollingDeltaY * 0.10)
         if flight.flying { flight.cruise = min(8, max(0.12, flight.cruise * exp(Float(d) * 0.7))) } else if let g = reach(at(e)) { map.zoom(-d, at: g) }
@@ -267,6 +275,7 @@ final class GalaxyView: NSView, CALayerDelegate, @preconcurrency QLPreviewPanelD
 
     // ── Quick Look ──
     func toggleQuickLook() { guard let p = QLPreviewPanel.shared() else { return }; if QLPreviewPanel.sharedPreviewPanelExists() && p.isVisible { p.orderOut(nil) } else { window?.makeFirstResponder(self); p.makeKeyAndOrderFront(nil) } }
+    func showQuickLook() { if !(QLPreviewPanel.sharedPreviewPanelExists() && QLPreviewPanel.shared()?.isVisible == true) { toggleQuickLook() } }
     func refreshQuickLook() { if QLPreviewPanel.sharedPreviewPanelExists(), let p = QLPreviewPanel.shared(), p.isVisible { if model.selected == nil { p.orderOut(nil) } else { p.reloadData() } } }
     override func acceptsPreviewPanelControl(_ p: QLPreviewPanel!) -> Bool { true }
     override func beginPreviewPanelControl(_ p: QLPreviewPanel!) { p.dataSource = self; p.delegate = self }

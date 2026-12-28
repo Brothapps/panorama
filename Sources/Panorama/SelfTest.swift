@@ -115,12 +115,22 @@ import simd
         for t in [NSEvent.EventType.mouseMoved, .leftMouseDown, .leftMouseUp] { NSApp.postEvent(NSEvent.mouseEvent(with: t, location: p, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: { self.serial += t == .leftMouseDown ? 1 : 0; return self.serial }(), clickCount: t == .mouseMoved ? 0 : 1, pressure: t == .leftMouseDown ? 1 : 0)!, atStart: false); await wait(0.06) }
         await wait(0.5)
     }
+    /// Opens the menu of a control with the other button, notes what it offers and closes it.
+    private func menu(_ n: String) async -> [String] {
+        guard let r = Surfaces.shared.spots[n], let w = d.window, let h = w.contentView else { check(false, "\(n) is on screen"); return [] }
+        final class Box { var got: [String] = [] }; let box = Box(), p = h.convert(NSPoint(x: r.midX, y: h.isFlipped ? r.midY : h.bounds.height - r.midY), to: nil)
+        let o = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: nil) { e in MainActor.assumeIsolated { let m = e.object as! NSMenu; box.got = m.items.filter { !$0.isSeparatorItem }.map(\.title); RunLoop.main.perform(inModes: [.eventTracking, .common]) { MainActor.assumeIsolated { m.cancelTrackingWithoutAnimation() } } } }
+        for t in [NSEvent.EventType.rightMouseDown, .rightMouseUp] { NSApp.postEvent(NSEvent.mouseEvent(with: t, location: p, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!, atStart: false) }
+        await wait(0.8); NotificationCenter.default.removeObserver(o); return box.got
+    }
     private func clicks() async {
         let m = d.model, v = d.view!, keep = m.history; await wait(1.5)
         for n in ["disk", "home"] { await press(n); check(m.phase == .scanning, "«\(n)» starts a scan"); await press("cancel"); var k = 0; while m.phase != .welcome && k < 40 { await wait(0.1); k += 1 }; check(m.phase == .welcome, "cancel stops it"); await wait(0.6) }
         m.startScan(a[2]); var k = 0; while m.phase != .galaxy && k < 100 { await wait(0.1); k += 1 }; await wait(1.5); guard let t = m.tree else { exit(1) }
         let big = m.top[0]; await press("row\(big)"); check(m.selected == big, "a row chooses its file"); snap("chosen")
         await press("back"); check(m.selected == nil, "«Enrere» lets go")
+        let rowMenu = await menu("row\(big)"), trailMenu = await menu("trail0"), finder = L("Mostra al Finder"), bin = L("Mou a la Paperera")
+        check(rowMenu.contains(finder) && rowMenu.contains(bin) && m.selected == nil, "a row has its menu: \(rowMenu)"); check(trailMenu.contains(finder) && !trailMenu.contains(bin), "so does the trail, without the bin: \(trailMenu)")
         await press("tabs", at: 0.75); await wait(0.6); check(m.folders, "tab «Carpetes»")
         if let f = m.top.first(where: { t.isDir($0) }) { await press("row\(f)"); await wait(0.8); check(m.here != 0, "a folder row opens it"); await press("back"); await wait(0.8); check(m.here == 0, "«Enrere» goes out") }
         await press("tabs", at: 0.25); await wait(0.6); check(!m.folders, "tab «Fitxers més grans»")
@@ -156,6 +166,9 @@ import simd
         let all = v.renderer.stage!.bodies; var touch = 0; for i in all.indices { for j in 0..<i where simd_distance(all[i].p3 + all[i].deep, all[j].p3 + all[j].deep) < (all[i].r + all[j].r) * 0.999 { touch += 1 } }; check(touch == 0, "in the ball nothing overlaps (\(touch))")
         await pull(c, NSPoint(x: c.x + 200, y: c.y - 60), slow: false); let s0 = v.map.turned; await wait(0.25); check(abs(v.map.turned - s0) > 0.02, "let go in motion, it keeps turning"); await wait(2.6); check(!v.map.busy, "and comes to rest"); snap("turn-2")
         let p0 = v.map.spot, q1 = v.map.q; await pull(c, NSPoint(x: c.x + 90, y: c.y + 40), right: true); check(simd_distance(p0, v.map.spot) > 20 && abs(simd_dot(q1.vector, v.map.q.vector)) > 0.99999, "the other button moves it without turning")
+        if let b { var got: [String] = []; v.menuShown = { got = $0.items.map(\.title) }; v.aim(at: b.node); let at = v.aimed; v.aim(nil)
+            for t in [NSEvent.EventType.rightMouseDown, .rightMouseUp] { let e = NSEvent.mouseEvent(with: t, location: v.convert(at, to: nil), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!; if t == .rightMouseDown { v.rightMouseDown(with: e) } else { v.rightMouseUp(with: e) } }
+            v.menuShown = nil; check(got.contains(L("Mostra al Finder")) && m.selected == nil, "without moving, it opens the bubble's menu: \(got)") }
         v.map.zoom(-1, at: v.map.spot); await wait(0.8); check(v.map.half < h0 * 0.5, "zoom works while turned"); snap("turn-3")
         v.home(); await wait(1.8); check(v.map.turned < 0.001 && v.renderer.swell == 0 && simd_length(v.map.spot) < 1, "home brings the front back")
         await pull(c, NSPoint(x: c.x - 260, y: c.y)); m.pick(top.node); await wait(1.8); check(v.map.turned < 0.001 && m.selected == top.node, "choosing in the list faces the front again"); m.select(nil)
