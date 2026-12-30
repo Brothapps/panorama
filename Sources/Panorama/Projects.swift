@@ -8,16 +8,18 @@ final class Projects: @unchecked Sendable {
     private var marks: [Int: Bool] = [:], groups: [Int: Bool] = [:], tags: [Int: Tag] = [:]
     /// Known projects by path, and the same paths the way Claude Code writes them as folder names
     private lazy var known: (byPath: [String: String], coded: [(String, String)], groups: [String]) = findKnown()
+    private let sessions = Sessions()
     init(_ t: FileTree) { self.t = t }
 
     func tag(_ i: Int) -> Tag { lock.lock(); defer { lock.unlock() }; if let x = tags[i] { return x }; let x = work(i); tags[i] = x; return x }
 
     // ── Projects ──
     private static let files: Set = [".git", "package.json", "Package.swift", "Cargo.toml", "pubspec.yaml", "go.mod", "pyproject.toml", "composer.json", "Gemfile", "pom.xml", "build.gradle"]
+    static func mark(_ n: String) -> Bool { files.contains(n) || n.hasSuffix(".xcodeproj") || n.hasSuffix(".xcworkspace") }
     /// A folder is a project when it holds a repository or a build manifest.
     private func isProject(_ d: Int) -> Bool {
         if let m = marks[d] { return m }
-        let m = t.children(d).contains { let n = t.name($0); return Self.files.contains(n) || n.hasSuffix(".xcodeproj") || n.hasSuffix(".xcworkspace") }
+        let m = t.children(d).contains { Self.mark(t.name($0)) }
         marks[d] = m; return m
     }
     /// A folder that gathers projects, such as ~/apps.
@@ -65,11 +67,14 @@ final class Projects: @unchecked Sendable {
         return nil
     }
     /// A linked worktree names its repository inside its `.git` file.
+    static func repository(_ git: String) -> String? {
+        guard let s = try? String(contentsOfFile: git, encoding: .utf8), let a = s.range(of: "gitdir: "), let b = s.range(of: "/.git/worktrees/"), a.upperBound <= b.lowerBound else { return nil }
+        return String(s[a.upperBound..<b.lowerBound])
+    }
     private func worktree(_ line: [Int]) -> String? {
         for d in line.reversed() where t.isDir(d) {
             guard let g = t.children(d).first(where: { !t.isDir($0) && t.name($0) == ".git" }) else { continue }
-            guard let s = try? String(contentsOfFile: t.path(g), encoding: .utf8), let a = s.range(of: "gitdir: "), let b = s.range(of: "/.git/worktrees/") else { return nil }
-            let p = String(s[a.upperBound..<b.lowerBound]); return known.byPath[p] ?? (p as NSString).lastPathComponent
+            guard let p = Self.repository(t.path(g)) else { return nil }; return known.byPath[p] ?? (p as NSString).lastPathComponent
         }
         return nil
     }
@@ -114,6 +119,7 @@ final class Projects: @unchecked Sendable {
     }
 
     private func work(_ i: Int) -> Tag {
+        if let f = Sessions.folder(t.path(i)) { return sessions.project(f).map { Tag(name: $0, project: true) } ?? Tag(name: "Claude Code · " + L("Fitxers temporals"), project: false) }
         let line = Array(t.ancestors(i).reversed())
         if t.isDir(i), gathers(i), !isProject(i) { return Tag(name: L("Carpeta de projectes"), project: false) }
         if let p = findProject(line) { return Tag(name: p, project: true) }
