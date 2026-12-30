@@ -41,7 +41,7 @@ The clean-up has been tested on test folders. Cleaning real files, tasks that ne
 
 ## Privacy
 
-Nothing leaves your Mac except what you ask for: "Check for updates" asks the App Store and the websites of your apps, and "Mail" talks directly to your mail server. Your mail password is not saved. "Ask AI" sends your question to the AI you choose, with the names, paths, sizes, dates and origin of the ticked files and of the largest things inside them. It sends what is written in a file only if you press "Let it read", leaving out key files and covering what looks like a password. With Ollama nothing leaves your Mac. Besides that, once a day it asks GitHub whether there is a new version, without sending anything about you, and you can turn that off in its menu.
+Nothing leaves your Mac except what you ask for: "Check for updates" asks the App Store and the websites of your apps, and "Mail" talks directly to your mail server. Your mail password is not saved. "Ask AI" sends your question to the AI you choose, with the names, paths, sizes, dates and origin of the ticked files and of the largest things inside them. It sends what is written in a file only if you press "Let it read", leaving out key files and covering what looks like a password. With Ollama nothing leaves your Mac. Besides that, when you open it or come back to it, and every hour while it is open, it asks GitHub whether there is a new version, without sending anything about you, and you can turn that off in its menu.
 
 ## Install
 

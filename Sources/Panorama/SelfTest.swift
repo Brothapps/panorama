@@ -128,6 +128,15 @@ import simd
         for t in [NSEvent.EventType.rightMouseDown, .rightMouseUp] { NSApp.postEvent(NSEvent.mouseEvent(with: t, location: p, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!, atStart: false) }
         await wait(0.8); NotificationCenter.default.removeObserver(o); return box.got
     }
+    /// Asks the real GitHub, and a place where nobody answers.
+    private func updatesTest() async {
+        let u = Updates.shared, real = u.source, store = UserDefaults.standard, was = store.object(forKey: "updates.version"); var said = ""; await wait(1); u.answer = { a in said = a.messageText; return .alertSecondButtonReturn }
+        u.source = URL(string: "http://127.0.0.1:9/")!; u.pretend = "1.0.0"; await u.lookNow(); check(said == L("No s'ha pogut preguntar a GitHub si hi ha una versió nova.") && u.version == nil, "without connection it says so: \(said)")
+        u.source = real; u.pretend = "999.0"; await u.lookNow(); check(said == L("Tens l'última versió") && u.version == nil, "with the latest one it says so: \(said)")
+        u.pretend = "1.0.0"; u.check(); await wait(2); check(u.version == nil, "it does not ask again and again"); u.tried = nil; u.check(); var k = 0; while u.version == nil && k < 100 { await wait(0.1); k += 1 }; check(u.version != nil, "on its own it finds the one on GitHub")
+        await u.lookNow(); check(said == L("Hi ha una versió nova de Panorama.") && u.version != nil, "finds the one on GitHub: \(u.version ?? "-")"); let i = NSMenuItem(title: "", action: nil, keyEquivalent: ""); _ = u.validateMenuItem(i); check(i.title == L("Baixa la versió \(u.version ?? "")"), "the menu offers it: \(i.title)")
+        await wait(0.6); snap("updates"); await u.lookNow(); check(d.window.titlebarAccessoryViewControllers.count == 1, "one button, however many times it looks"); store.set(was, forKey: "updates.version"); say(bad == 0 ? "ALL GOOD" : "\(bad) FAILED"); exit(bad == 0 ? 0 : 1)
+    }
     private func clicks() async {
         let m = d.model, v = d.view!, keep = m.history; await wait(1.5)
         for n in ["disk", "home"] { await press(n); check(m.phase == .scanning, "«\(n)» starts a scan"); await press("cancel"); var k = 0; while m.phase != .welcome && k < 40 { await wait(0.1); k += 1 }; check(m.phase == .welcome, "cancel stops it"); await wait(0.6) }
@@ -208,6 +217,7 @@ import simd
             
             if a[0] == "care" { await care(); return }
             if a[0] == "ask" { await askTest(); return }
+            if a[0] == "updates" { await updatesTest(); return }
             if a[0] == "menu" { await menuTest(); return }
             if a[0] == "dive" { await diveTest(); return }
             if a[0] == "flow" { await flow(); return }

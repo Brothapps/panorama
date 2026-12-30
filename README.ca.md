@@ -41,7 +41,7 @@ La neteja s'ha provat amb carpetes de prova. Encara no s'han comprovat la neteja
 
 ## Privacitat
 
-No surt res del teu Mac, tret del que demanes: «Busca actualitzacions» pregunta a l'App Store i als webs de les teves apps, i «Correu» parla directament amb el teu servidor. La contrasenya del correu no es desa. «Pregunta a la IA» envia la pregunta a la IA que triïs, amb els noms, les rutes, les mides, les dates i l'origen dels fitxers marcats i del més gran que hi ha a dins. El que hi ha escrit en un fitxer només s'envia si cliques «Deixa-li llegir», sense els fitxers de claus i tapant el que sembla una contrasenya. Amb Ollama no surt res del Mac. A banda d'això, un cop al dia pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
+No surt res del teu Mac, tret del que demanes: «Busca actualitzacions» pregunta a l'App Store i als webs de les teves apps, i «Correu» parla directament amb el teu servidor. La contrasenya del correu no es desa. «Pregunta a la IA» envia la pregunta a la IA que triïs, amb els noms, les rutes, les mides, les dates i l'origen dels fitxers marcats i del més gran que hi ha a dins. El que hi ha escrit en un fitxer només s'envia si cliques «Deixa-li llegir», sense els fitxers de claus i tapant el que sembla una contrasenya. Amb Ollama no surt res del Mac. A banda d'això, quan l'obres o hi tornes, i cada hora mentre és oberta, pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
 
 ## Instal·lar
 

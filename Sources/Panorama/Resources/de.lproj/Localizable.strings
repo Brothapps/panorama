@@ -124,6 +124,7 @@
 "Compartida per tots els usuaris. macOS et demanarà la contrasenya." = "Von allen Benutzern geteilt. macOS fragt nach deinem Passwort.";
 "Compilacions i dades de depuració. Es refan en compilar." = "Builds und Debug-Daten. Entstehen beim Bauen neu.";
 "Compilació de %@" = "Build von %@";
+"Comprova la connexió i torna-ho a provar." = "Prüfe die Verbindung und versuche es noch einmal.";
 "Connexió tancada." = "Verbindung geschlossen.";
 "Contactes" = "Kontakte";
 "Contingut idèntic, comprovat byte a byte. Sempre en queda un." = "Gleicher Inhalt, Byte für Byte geprüft. Eine Datei bleibt immer.";
@@ -234,6 +235,7 @@
 "Has cancel·lat la contrasenya." = "Du hast die Passworteingabe abgebrochen.";
 "Hauràs de tornar a baixar els models d'IA." = "Du musst die KI-Modelle neu laden.";
 "Hauràs de tornar a entrar als webs." = "Du musst dich auf Websites neu anmelden.";
+"Hi ha una versió nova de Panorama." = "Es gibt eine neue Version von Panorama.";
 "Historial i memòria cau web" = "Webverlauf und Cache";
 "I %@ més" = "Und %@ weitere";
 "I %@ més petits" = "Und %@ kleinere";
@@ -316,6 +318,7 @@
 "No s'ha pogut fer." = "Das hat nicht geklappt.";
 "No s'ha pogut llegir el correu." = "Die E-Mails konnten nicht gelesen werden.";
 "No s'ha pogut moure a la Paperera: %@" = "Konnte nicht in den Papierkorb gelegt werden: %@";
+"No s'ha pogut preguntar a GitHub si hi ha una versió nova." = "GitHub konnte nicht nach einer neuen Version gefragt werden.";
 "No s'ha pogut preparar" = "Konnte nicht vorbereitet werden";
 "No s'ha pogut preparar la neteja" = "Das Aufräumen konnte nicht vorbereitet werden";
 "No s'ha tret res" = "Nichts wurde entfernt";

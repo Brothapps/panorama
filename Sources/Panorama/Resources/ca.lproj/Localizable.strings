@@ -124,6 +124,7 @@
 "Compartida per tots els usuaris. macOS et demanarà la contrasenya." = "Compartida per tots els usuaris. macOS et demanarà la contrasenya.";
 "Compilacions i dades de depuració. Es refan en compilar." = "Compilacions i dades de depuració. Es refan en compilar.";
 "Compilació de %@" = "Compilació de %@";
+"Comprova la connexió i torna-ho a provar." = "Comprova la connexió i torna-ho a provar.";
 "Connexió tancada." = "Connexió tancada.";
 "Contactes" = "Contactes";
 "Contingut idèntic, comprovat byte a byte. Sempre en queda un." = "Contingut idèntic, comprovat byte a byte. Sempre en queda un.";
@@ -234,6 +235,7 @@
 "Has cancel·lat la contrasenya." = "Has cancel·lat la contrasenya.";
 "Hauràs de tornar a baixar els models d'IA." = "Hauràs de tornar a baixar els models d'IA.";
 "Hauràs de tornar a entrar als webs." = "Hauràs de tornar a entrar als webs.";
+"Hi ha una versió nova de Panorama." = "Hi ha una versió nova de Panorama.";
 "Historial i memòria cau web" = "Historial i memòria cau web";
 "I %@ més" = "I %@ més";
 "I %@ més petits" = "I %@ més petits";
@@ -316,6 +318,7 @@
 "No s'ha pogut fer." = "No s'ha pogut fer.";
 "No s'ha pogut llegir el correu." = "No s'ha pogut llegir el correu.";
 "No s'ha pogut moure a la Paperera: %@" = "No s'ha pogut moure a la Paperera: %@";
+"No s'ha pogut preguntar a GitHub si hi ha una versió nova." = "No s'ha pogut preguntar a GitHub si hi ha una versió nova.";
 "No s'ha pogut preparar" = "No s'ha pogut preparar";
 "No s'ha pogut preparar la neteja" = "No s'ha pogut preparar la neteja";
 "No s'ha tret res" = "No s'ha tret res";
