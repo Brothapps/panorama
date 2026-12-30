@@ -1,3 +1,4 @@
+"%@ (no instal·lat)" = "%@ (non installé)";
 "%@ a la Paperera" = "%@ dans la corbeille";
 "%@ a la Paperera. %@ elements no s'han pogut moure" = "%@ dans la corbeille. %@ éléments n'ont pas pu être déplacés";
 "%@ a la Paperera. 1 element no s'ha pogut moure" = "%@ dans la corbeille. 1 élément n'a pas pu être déplacé";
@@ -6,14 +7,21 @@
 "%@ carpetes sense permís. Dona Accés complet al disc per veure-ho tot." = "%@ dossiers sans autorisation. Activez l'accès complet au disque pour tout voir.";
 "%@ carpetes · %@ fitxers" = "%@ dossiers · %@ fichiers";
 "%@ de brossa" = "%@ indésirables";
+"%@ elements" = "%@ éléments";
 "%@ elements són del sistema i es quedaran on són." = "%@ éléments appartiennent au système et resteront en place.";
 "%@ esborranys" = "%@ brouillons";
 "%@ fitxers" = "%@ fichiers";
+"%@ ha trigat massa. Torna-ho a provar." = "%@ a mis trop de temps. Réessayez.";
 "%@ missatges" = "%@ messages";
 "%@ missatges de %@ a la paperera del correu" = "%@ messages de %@ dans la corbeille de la messagerie";
 "%@ missatges de %@ arxivats" = "%@ messages de %@ archivés";
+"%@ no ha pogut respondre: %@" = "%@ n’a pas pu répondre : %@";
+"%@ no ha respost. Torna-ho a provar." = "%@ n’a pas répondu. Réessayez.";
+"%@ no té la sessió iniciada. Obre'l un cop al Terminal amb l'ordre «%@», entra amb el teu compte i torna-ho a provar." = "%@ n’est pas connecté. Ouvrez-le une fois dans le Terminal avec la commande « %@ », connectez-vous à votre compte et réessayez.";
 "%@ ocupats" = "%@ utilisés";
 "%@ remitents" = "%@ expéditeurs";
+"%@ rep els noms, les rutes, les mides i les dates, però no el contingut." = "%@ reçoit les noms, les chemins, les tailles et les dates, mais pas le contenu.";
+"%@ rep també el contingut dels fitxers que li has deixat llegir." = "%@ reçoit aussi le contenu des fichiers que vous l’avez autorisé à lire.";
 "%@ triats · %@" = "%@ sélectionnés · %@";
 "%@ · %@ elements · surt travessant la paret" = "%@ · %@ éléments · traversez la paroi pour sortir";
 "%@ · 1 element · surt travessant la paret" = "%@ · 1 élément · traversez la paroi pour sortir";
@@ -66,6 +74,7 @@
 "Aquest Mac no és compatible amb Metal." = "Ce Mac n'est pas compatible avec Metal.";
 "Aquest correu no té paperera coneguda." = "Cette messagerie n'a pas de corbeille connue.";
 "Aquest element ja no hi és. Torna a escanejar per actualitzar-ho." = "Cet élément n'existe plus. Relancez l'analyse pour actualiser.";
+"Aquesta versió de %@ és massa antiga. Actualitza-la i torna-ho a provar." = "Cette version de %@ est trop ancienne. Mettez-la à jour et réessayez.";
 "Aquí no hi ha res que ocupi espai." = "Rien n'occupe d'espace ici.";
 "Arrencada" = "Démarrage";
 "Arxius per publicar" = "Archives de publication";
@@ -102,6 +111,7 @@
 "Carpetes" = "Dossiers";
 "Carpetes de comptes que es van eliminar." = "Dossiers de comptes supprimés.";
 "Cerca" = "Rechercher";
+"Claude o Codex" = "Claude ou Codex";
 "Codi a GitHub" = "Code sur GitHub";
 "Codi obert, fet per Brothapps S.L." = "Open source, créé par Brothapps S.L.";
 "Codi per a Mac Intel" = "Code pour Mac Intel";
@@ -135,6 +145,9 @@
 "Còpies locals del núvol" = "Copies locales du cloud";
 "Dades d'apps que ja no tens. Revisa-ho abans." = "Données d'apps que vous n'avez plus. Vérifiez avant.";
 "Dades que no es toquen mai" = "Données auxquelles on ne touche jamais";
+"De quina app o projecte és?" = "À quelle app ou à quel projet cela appartient-il ?";
+"Deixa-li llegir %@ fitxers" = "Le laisser lire %@ fichiers";
+"Deixa-li llegir «%@»" = "Le laisser lire « %@ »";
 "Del %@" = "Du %@";
 "Demana a macOS que tregui instantànies antigues del disc. No toca el disc de còpies." = "Demande à macOS de retirer d'anciens instantanés du disque. Le disque de sauvegarde n'est pas touché.";
 "Des de la mateixa app" = "Depuis l'app elle-même";
@@ -179,9 +192,12 @@
 "Enganxa" = "Coller";
 "Enrere" = "Retour";
 "Entra a la carpeta" = "Entrer dans le dossier";
+"Envia" = "Envoyer";
+"Es pot esborrar" = "Peut être supprimé";
 "Es queda la de %@" = "Celui de %@ reste";
 "Esborra" = "Supprimer";
 "Esborra la cerca" = "Effacer la recherche";
+"Esborra…" = "Supprimer…";
 "Escaneja" = "Analyser";
 "Escanejant" = "Analyse en cours";
 "Escriptori" = "Bureau";
@@ -213,6 +229,7 @@
 "Galetes i sessions" = "Cookies et sessions";
 "Gravar el so" = "Enregistrer le son";
 "Gravar la pantalla" = "Enregistrer l'écran";
+"Has arribat al límit d'ús de %@. Torna-ho a provar més tard o tria una altra IA aquí sota." = "Vous avez atteint votre limite d’utilisation de %@. Réessayez plus tard ou choisissez une autre IA ci-dessous.";
 "Has cancel·lat la contrasenya" = "Vous avez annulé le mot de passe";
 "Has cancel·lat la contrasenya." = "Vous avez annulé le mot de passe.";
 "Hauràs de tornar a baixar els models d'IA." = "Vous devrez retélécharger les modèles d'IA.";
@@ -235,6 +252,7 @@
 "L'app no ho admet: s'ha deixat com estava" = "L'app ne le permet pas : laissée telle quelle";
 "L'app és oberta: tanca-la abans" = "L'app est ouverte : quittez-la d'abord";
 "L'historial de Firefox no es pot recuperar." = "L'historique de Firefox ne peut pas être récupéré.";
+"La IA es pot equivocar." = "L’IA peut se tromper.";
 "La bateria ha perdut capacitat (%@)" = "La batterie a perdu de sa capacité (%@)";
 "La bústia ha canviat. Torna a mirar-la." = "La boîte de réception a changé. Vérifiez-la de nouveau.";
 "La carpeta conté %@ elements. Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "Le dossier contient %@ éléments. Taille : %@. L'espace sera libéré quand vous viderez la corbeille.";
@@ -246,6 +264,8 @@
 "Les apps ho tornen a crear quan ho necessiten." = "Les apps le recréent quand elles en ont besoin.";
 "Les llistes de documents i apps recents." = "Les listes de documents et d'apps récents.";
 "Les pròximes compilacions seran més lentes" = "Les prochaines compilations seront plus lentes";
+"Llegeix aquests %@ fitxers i torna a respondre." = "Lis ces %@ fichiers et réponds à nouveau.";
+"Llegeix «%@» i torna a respondre." = "Lis « %@ » et réponds à nouveau.";
 "Llença" = "Jeter";
 "Manteniment" = "Maintenance";
 "Mantén premuda Esc 2 segons per sortir" = "Maintenez Échap 2 secondes pour quitter";
@@ -265,6 +285,7 @@
 "Mira què sobra" = "Voir le superflu";
 "Mira què sobra al Mac" = "Voir ce qui est superflu sur le Mac";
 "Mira'l" = "Aperçu";
+"Mira-t'ho abans" = "À vérifier avant";
 "Mirant…" = "Vérification…";
 "Models d'IA al disc" = "Modèles d'IA sur le disque";
 "Molt alta" = "Très élevée";
@@ -286,7 +307,10 @@
 "No ha deixat res més al disc." = "Elle n'a rien laissé d'autre sur le disque.";
 "No ha funcionat: %@" = "Échec : %@";
 "No he pogut llegir «%@». Comprova els permisos de la carpeta." = "Impossible de lire « %@ ». Vérifiez les autorisations du dossier.";
+"No he trobat %@ en aquest Mac. Instal·la'l, o tria una altra IA aquí sota." = "%@ est introuvable sur ce Mac. Installez-le ou choisissez une autre IA ci-dessous.";
+"No he trobat Claude Code ni Codex en aquest Mac. Instal·la'n un, o tria una altra IA aquí sota." = "Ni Claude Code ni Codex n’ont été trouvés sur ce Mac. Installez-en un ou choisissez une autre IA ci-dessous.";
 "No he trobat cap actualització. Algunes apps no diuen quina és la seva última versió." = "Aucune mise à jour trouvée. Certaines apps n'indiquent pas leur dernière version.";
+"No l'esborris" = "Ne pas supprimer";
 "No puc connectar amb el servidor de correu." = "Connexion au serveur de messagerie impossible.";
 "No s'ha pogut canviar %@" = "Impossible de modifier %@";
 "No s'ha pogut fer." = "L'opération a échoué.";
@@ -314,6 +338,9 @@
 "Obre-les" = "Les ouvrir";
 "Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "Taille : %@. L'espace sera libéré quand vous viderez la corbeille.";
 "Ocupen molt. Si els treus, els hauràs de tornar a baixar." = "Très volumineux. Si vous les retirez, il faudra les retélécharger.";
+"Ollama no està engegat. Obre'l, o escriu «ollama serve» al Terminal, i torna-ho a provar." = "Ollama n’est pas lancé. Ouvrez-le, ou saisissez « ollama serve » dans le Terminal, puis réessayez.";
+"Ollama no té cap model en aquest Mac. Baixa'n un amb «ollama pull» i torna-ho a provar." = "Ollama n’a aucun modèle sur ce Mac. Téléchargez-en un avec « ollama pull » et réessayez.";
+"Ollama respon des d'aquest Mac: no en surt res." = "Ollama répond depuis ce Mac : rien n’en sort.";
 "Ordinadors recents" = "Ordinateurs récents";
 "Panorama necessita permís per fer aquest manteniment." = "Panorama a besoin d'une autorisation pour effectuer cette opération.";
 "Panorama no pot esborrar res del que has triat: són carpetes del sistema." = "Panorama ne peut rien supprimer de votre sélection : ce sont des dossiers système.";
@@ -321,13 +348,18 @@
 "Pantalla d'inici" = "Écran d'accueil";
 "Pantalla negra i tecles apagades durant 2 minuts. Per sortir abans, mantén Esc." = "Écran noir et touches désactivées pendant 2 minutes. Pour quitter avant, maintenez Échap.";
 "Paperera" = "Corbeille";
+"Pensant…" = "Réflexion…";
+"Per respondre't, li cal llegir el que hi ha a dins." = "Pour vous répondre, il lui faut lire le contenu.";
 "Permisos d'accés al disc" = "Autorisations d'accès au disque";
 "Permisos de les apps" = "Autorisations des apps";
 "Personal" = "Perso";
 "Pestanyes" = "Onglets";
 "Pot fer més ràpida la cerca al Mail. Cal tenir-lo tancat." = "Peut accélérer la recherche dans Mail. Mail doit être fermé.";
 "Preferències i inicis trencats" = "Préférences cassées";
+"Pregunta" = "Demander";
 "Pregunta a l'App Store i als llocs web de les teves apps" = "Interroge l'App Store et les sites web de vos apps";
+"Pregunta a la IA" = "Demander à l’IA";
+"Pregunta el que vulguis" = "Posez votre question";
 "Privacitat" = "Confidentialité";
 "Processador" = "Processeur";
 "Procés %d" = "Processus %d";
@@ -337,7 +369,10 @@
 "Pàgines visitades i fitxers temporals del navegador." = "Pages visitées et fichiers temporaires du navigateur.";
 "Pública" = "Public";
 "Quant a Panorama" = "À propos de Panorama";
+"Qui respon" = "Qui répond";
+"Què passaria si l'esborrés?" = "Que se passerait-il si je le supprimais ?";
 "Què pot fer cada app. Si en treus un, l'app te'l tornarà a demanar." = "Ce que chaque app peut faire. Si vous en retirez une, l'app vous la redemandera.";
+"Què és i el puc esborrar?" = "Qu’est-ce que c’est, et puis-je le supprimer ?";
 "Rarament cal: macOS ja la gestiona sol, i just després pot anar més lent." = "Rarement utile : macOS la gère seul, et le Mac peut ralentir juste après.";
 "Rastres" = "Traces";
 "Recents" = "Récents";
@@ -409,6 +444,7 @@
 "Treu" = "Retirer";
 "Treu la còpia del Mac. El fitxer continua al núvol." = "Retire la copie du Mac. Le fichier reste dans le cloud.";
 "Tria la carpeta o el disc que vols convertir en galàxia" = "Choisissez le dossier ou le disque à transformer en galaxie";
+"Tria primer un fitxer o una carpeta." = "Choisissez d’abord un fichier ou un dossier.";
 "Tria què vols treure" = "Choisissez quoi retirer";
 "Tria'n una per treure-la amb tot el que ha anat deixant." = "Choisissez-en une pour la retirer avec tout ce qu'elle a laissé.";
 "Triat" = "Sélectionné";

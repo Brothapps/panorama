@@ -11,7 +11,7 @@ import glob, hashlib, json, os, plistlib, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["ca", "es", "en", "fr", "de", "ja"]
-NOT_SHOWN = ("SelfTest", "Bench", "RealTest", "Headless", "CareTest")
+NOT_SHOWN = ("SelfTest", "Bench", "RealTest", "Headless", "CareTest", "AskTest")
 
 def sources():
     return [f for f in glob.glob(ROOT + "/Sources/**/*.swift", recursive=True)]

@@ -24,6 +24,7 @@ struct MarkBar: View {
             HStack(spacing: 6) {
                 OrbButton(icon: "folder.fill", tint: 3, title: "Finder", size: 38) { m.revealMarked() }.help(L("Mostra al Finder")).spot("marks-finder")
                 OrbButton(icon: "doc.on.doc.fill", tint: 1, title: L("Copia"), size: 38) { m.copyMarked() }.help(m.marks.count == 1 ? L("Copia el camí") : L("Copia els camins")).spot("marks-copy")
+                OrbButton(icon: "questionmark.bubble.fill", tint: 2, title: L("Pregunta"), size: 38) { m.askAbout() }.help(L("Pregunta a la IA")).spot("marks-ask")
                 OrbButton(icon: "trash.fill", tint: 5, title: L("Esborra"), size: 38) { m.trashMarked() }.help(L("Mou a la Paperera")).disabled(m.binning).spot("marks-trash")
             } }
     }

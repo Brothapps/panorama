@@ -18,6 +18,7 @@ App nativa per a Mac, de codi obert. Segueix l'idioma del Mac: català, castell�
 - **Vol.** Sobrevola'l com un cigne i entra dins de qualsevol bombolla. Dins d'una carpeta hi suren els seus fitxers; dins d'un fitxer, una galàxia feta amb els seus bytes i la seva vista prèvia.
 - **Neteja.** Memòries cau, registres, Xcode, brossa d'eines i models d'IA, papereres, adjunts del Mail, instal·ladors, restes d'apps, idiomes, codi Intel i còpies d'iPhone.
 - **Fitxers.** Duplicats comprovats byte a byte, fotos semblants, grans, oblidats, baixades i còpies locals del núvol.
+- **Pregunta a la IA.** Marca fitxers i pregunta què són i si els pots esborrar. Respon Claude o Codex amb el compte que ja tens al Mac; també pots triar Gemini, o Ollama, que funciona dins del mateix Mac. Només aconsella: no pot obrir ni esborrar res.
 - **Apps.** Desinstal·la-les amb tot el que han deixat i busca actualitzacions.
 - **Arrencada, privacitat, pestanyes, correu, manteniment i estat del Mac.**
 
@@ -40,7 +41,7 @@ La neteja s'ha provat amb carpetes de prova. Encara no s'han comprovat la neteja
 
 ## Privacitat
 
-No surt res del teu Mac, tret del que demanes: «Busca actualitzacions» pregunta a l'App Store i als webs de les teves apps, i «Correu» parla directament amb el teu servidor. La contrasenya del correu no es desa. A banda d'això, un cop al dia pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
+No surt res del teu Mac, tret del que demanes: «Busca actualitzacions» pregunta a l'App Store i als webs de les teves apps, i «Correu» parla directament amb el teu servidor. La contrasenya del correu no es desa. «Pregunta a la IA» envia la pregunta a la IA que triïs, amb els noms, les rutes, les mides, les dates i l'origen dels fitxers marcats i del més gran que hi ha a dins. El que hi ha escrit en un fitxer només s'envia si cliques «Deixa-li llegir», sense els fitxers de claus i tapant el que sembla una contrasenya. Amb Ollama no surt res del Mac. A banda d'això, un cop al dia pregunta a GitHub si hi ha una versió nova, sense enviar res sobre tu, i ho pots desactivar al menú de l'app.
 
 ## Instal·lar
 
@@ -62,6 +63,10 @@ Després, arrossega `dist/Panorama.app` a Aplicacions.
 
 ```bash
 dist/Panorama.app/Contents/MacOS/Panorama --care-report    # què trobaria la neteja, sense tocar res
+```
+
+```bash
+dist/Panorama.app/Contents/MacOS/Panorama --ask-check "$(mktemp -d)"    # comprova l'assistent amb programes simulats
 ```
 
 ## Altres apps de la família

@@ -1,3 +1,4 @@
+"%@ (no instal·lat)" = "%@（未インストール）";
 "%@ a la Paperera" = "%@をゴミ箱に入れました";
 "%@ a la Paperera. %@ elements no s'han pogut moure" = "%@をゴミ箱に入れました。%@個の項目は移動できませんでした";
 "%@ a la Paperera. 1 element no s'ha pogut moure" = "%@をゴミ箱に入れました。1個の項目は移動できませんでした";
@@ -6,14 +7,21 @@
 "%@ carpetes sense permís. Dona Accés complet al disc per veure-ho tot." = "%@個のフォルダにアクセスできません。すべて表示するには“フルディスクアクセス”を許可してください。";
 "%@ carpetes · %@ fitxers" = "%@個のフォルダ · %@個のファイル";
 "%@ de brossa" = "迷惑メール%@件";
+"%@ elements" = "%@項目";
 "%@ elements són del sistema i es quedaran on són." = "%@個の項目はシステムのものなので、そのまま残ります。";
 "%@ esborranys" = "下書き%@件";
 "%@ fitxers" = "%@個のファイル";
+"%@ ha trigat massa. Torna-ho a provar." = "%@の応答に時間がかかりすぎました。もう一度お試しください。";
 "%@ missatges" = "メッセージ%@件";
 "%@ missatges de %@ a la paperera del correu" = "%2$@からのメッセージ%1$@件をメールのゴミ箱に入れました";
 "%@ missatges de %@ arxivats" = "%2$@からのメッセージ%1$@件をアーカイブしました";
+"%@ no ha pogut respondre: %@" = "%@は回答できませんでした：%@";
+"%@ no ha respost. Torna-ho a provar." = "%@から応答がありませんでした。もう一度お試しください。";
+"%@ no té la sessió iniciada. Obre'l un cop al Terminal amb l'ordre «%@», entra amb el teu compte i torna-ho a provar." = "%@にサインインしていません。ターミナルでコマンド「%@」を実行して一度開き、アカウントでサインインしてから、もう一度お試しください。";
 "%@ ocupats" = "%@ 使用中";
 "%@ remitents" = "差出人%@人";
+"%@ rep els noms, les rutes, les mides i les dates, però no el contingut." = "%@には名前、パス、サイズ、日付が送られますが、中身は送られません。";
+"%@ rep també el contingut dels fitxers que li has deixat llegir." = "%@には、読み取りを許可したファイルの中身も送られます。";
 "%@ triats · %@" = "%@個を選択 · %@";
 "%@ · %@ elements · surt travessant la paret" = "%@ · %@項目 · 壁を通り抜けると外に出ます";
 "%@ · 1 element · surt travessant la paret" = "%@ · 1項目 · 壁を通り抜けると外に出ます";
@@ -66,6 +74,7 @@
 "Aquest Mac no és compatible amb Metal." = "このMacはMetalに対応していません。";
 "Aquest correu no té paperera coneguda." = "このメールのゴミ箱が見つかりません。";
 "Aquest element ja no hi és. Torna a escanejar per actualitzar-ho." = "この項目はもうありません。再スキャンして更新してください。";
+"Aquesta versió de %@ és massa antiga. Actualitza-la i torna-ho a provar." = "この%@のバージョンは古すぎます。アップデートしてから、もう一度お試しください。";
 "Aquí no hi ha res que ocupi espai." = "ここには容量を使う項目がありません。";
 "Arrencada" = "起動";
 "Arxius per publicar" = "公開用アーカイブ";
@@ -102,6 +111,7 @@
 "Carpetes" = "フォルダ";
 "Carpetes de comptes que es van eliminar." = "削除されたアカウントのフォルダです。";
 "Cerca" = "検索";
+"Claude o Codex" = "ClaudeまたはCodex";
 "Codi a GitHub" = "GitHubのコード";
 "Codi obert, fet per Brothapps S.L." = "オープンソース、制作: Brothapps S.L.";
 "Codi per a Mac Intel" = "Intel Mac用のコード";
@@ -135,6 +145,9 @@
 "Còpies locals del núvol" = "クラウドのローカルコピー";
 "Dades d'apps que ja no tens. Revisa-ho abans." = "もうないアプリのデータです。先に確認してください。";
 "Dades que no es toquen mai" = "決して変更しないデータです";
+"De quina app o projecte és?" = "どのアプリやプロジェクトのものですか？";
+"Deixa-li llegir %@ fitxers" = "%@個のファイルの読み取りを許可";
+"Deixa-li llegir «%@»" = "「%@」の読み取りを許可";
 "Del %@" = "%@の項目";
 "Demana a macOS que tregui instantànies antigues del disc. No toca el disc de còpies." = "古いスナップショットの削除をmacOSに依頼します。バックアップディスクには触れません。";
 "Des de la mateixa app" = "アプリ内で更新";
@@ -179,9 +192,12 @@
 "Enganxa" = "ペースト";
 "Enrere" = "戻る";
 "Entra a la carpeta" = "フォルダの中を見る";
+"Envia" = "送信";
+"Es pot esborrar" = "削除できます";
 "Es queda la de %@" = "%@のファイルを残します";
 "Esborra" = "削除";
 "Esborra la cerca" = "検索を消去";
+"Esborra…" = "削除…";
 "Escaneja" = "スキャン";
 "Escanejant" = "スキャン中";
 "Escriptori" = "デスクトップ";
@@ -213,6 +229,7 @@
 "Galetes i sessions" = "Cookieとセッション";
 "Gravar el so" = "オーディオを録音";
 "Gravar la pantalla" = "画面を収録";
+"Has arribat al límit d'ús de %@. Torna-ho a provar més tard o tria una altra IA aquí sota." = "%@の使用上限に達しました。後でもう一度試すか、下で別のAIを選んでください。";
 "Has cancel·lat la contrasenya" = "パスワードの入力がキャンセルされました";
 "Has cancel·lat la contrasenya." = "パスワードの入力がキャンセルされました。";
 "Hauràs de tornar a baixar els models d'IA." = "AIモデルの再ダウンロードが必要になります。";
@@ -235,6 +252,7 @@
 "L'app no ho admet: s'ha deixat com estava" = "アプリが対応していないため、元のままにしました";
 "L'app és oberta: tanca-la abans" = "アプリが開いています。先に終了してください";
 "L'historial de Firefox no es pot recuperar." = "Firefoxの履歴は元に戻せません。";
+"La IA es pot equivocar." = "AIは間違えることがあります。";
 "La bateria ha perdut capacitat (%@)" = "バッテリーの容量が低下しています（%@）";
 "La bústia ha canviat. Torna a mirar-la." = "メールボックスが変わりました。もう一度確認してください。";
 "La carpeta conté %@ elements. Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "このフォルダには%@個の項目があります。サイズは%@です。ゴミ箱を空にすると容量が解放されます。";
@@ -246,6 +264,8 @@
 "Les apps ho tornen a crear quan ho necessiten." = "必要になるとアプリが作り直します。";
 "Les llistes de documents i apps recents." = "最近使った書類とアプリの一覧です。";
 "Les pròximes compilacions seran més lentes" = "次回以降のビルドが遅くなります";
+"Llegeix aquests %@ fitxers i torna a respondre." = "この%@個のファイルを読んで、もう一度答えてください。";
+"Llegeix «%@» i torna a respondre." = "「%@」を読んで、もう一度答えてください。";
 "Llença" = "捨てる";
 "Manteniment" = "メンテナンス";
 "Mantén premuda Esc 2 segons per sortir" = "終了するにはEscを2秒間押し続けます";
@@ -265,6 +285,7 @@
 "Mira què sobra" = "不要なものを確認";
 "Mira què sobra al Mac" = "Macの不要なものを確認";
 "Mira'l" = "見る";
+"Mira-t'ho abans" = "先に確認してください";
 "Mirant…" = "確認中…";
 "Models d'IA al disc" = "ディスク上のAIモデル";
 "Molt alta" = "とても高い";
@@ -286,7 +307,10 @@
 "No ha deixat res més al disc." = "ディスクにほかのファイルは残っていません。";
 "No ha funcionat: %@" = "失敗しました: %@";
 "No he pogut llegir «%@». Comprova els permisos de la carpeta." = "“%@”を読み込めませんでした。フォルダのアクセス権を確認してください。";
+"No he trobat %@ en aquest Mac. Instal·la'l, o tria una altra IA aquí sota." = "このMacに%@が見つかりません。インストールするか、下で別のAIを選んでください。";
+"No he trobat Claude Code ni Codex en aquest Mac. Instal·la'n un, o tria una altra IA aquí sota." = "このMacにClaude CodeもCodexも見つかりません。どちらかをインストールするか、下で別のAIを選んでください。";
 "No he trobat cap actualització. Algunes apps no diuen quina és la seva última versió." = "アップデートは見つかりませんでした。最新バージョンを公開していないアプリもあります。";
+"No l'esborris" = "削除しないでください";
 "No puc connectar amb el servidor de correu." = "メールサーバに接続できません。";
 "No s'ha pogut canviar %@" = "%@を変更できませんでした";
 "No s'ha pogut fer." = "実行できませんでした。";
@@ -314,6 +338,9 @@
 "Obre-les" = "開く";
 "Ocupa %@. L'espai s'alliberarà quan buidis la Paperera." = "サイズは%@です。ゴミ箱を空にすると容量が解放されます。";
 "Ocupen molt. Si els treus, els hauràs de tornar a baixar." = "大容量です。削除すると再ダウンロードが必要です。";
+"Ollama no està engegat. Obre'l, o escriu «ollama serve» al Terminal, i torna-ho a provar." = "Ollamaが起動していません。Ollamaを開くか、ターミナルで「ollama serve」と入力してから、もう一度お試しください。";
+"Ollama no té cap model en aquest Mac. Baixa'n un amb «ollama pull» i torna-ho a provar." = "このMacのOllamaにはモデルがありません。「ollama pull」でダウンロードしてから、もう一度お試しください。";
+"Ollama respon des d'aquest Mac: no en surt res." = "OllamaはこのMac上で回答します。外部には何も送られません。";
 "Ordinadors recents" = "最近使ったコンピュータ";
 "Panorama necessita permís per fer aquest manteniment." = "このメンテナンスを行うにはPanoramaに許可が必要です。";
 "Panorama no pot esborrar res del que has triat: són carpetes del sistema." = "選択した項目はシステムフォルダのため、Panoramaでは削除できません。";
@@ -321,13 +348,18 @@
 "Pantalla d'inici" = "開始画面";
 "Pantalla negra i tecles apagades durant 2 minuts. Per sortir abans, mantén Esc." = "2分間、画面が黒くなりキーが無効になります。途中で終了するにはEscを押し続けます。";
 "Paperera" = "ゴミ箱";
+"Pensant…" = "考え中…";
+"Per respondre't, li cal llegir el que hi ha a dins." = "回答するには、中身を読む必要があります。";
 "Permisos d'accés al disc" = "ディスクのアクセス許可";
 "Permisos de les apps" = "アプリの許可";
 "Personal" = "ホーム";
 "Pestanyes" = "タブ";
 "Pot fer més ràpida la cerca al Mail. Cal tenir-lo tancat." = "メールの検索が速くなることがあります。メールを終了しておいてください。";
 "Preferències i inicis trencats" = "壊れた設定と起動項目";
+"Pregunta" = "質問";
 "Pregunta a l'App Store i als llocs web de les teves apps" = "App Storeと各アプリのWebサイトに問い合わせます";
+"Pregunta a la IA" = "AIに質問";
+"Pregunta el que vulguis" = "何でも質問してください";
 "Privacitat" = "プライバシー";
 "Processador" = "プロセッサ";
 "Procés %d" = "プロセス%d";
@@ -337,7 +369,10 @@
 "Pàgines visitades i fitxers temporals del navegador." = "閲覧したページとブラウザの一時ファイルです。";
 "Pública" = "パブリック";
 "Quant a Panorama" = "Panoramaについて";
+"Qui respon" = "回答するAI";
+"Què passaria si l'esborrés?" = "削除するとどうなりますか？";
 "Què pot fer cada app. Si en treus un, l'app te'l tornarà a demanar." = "各アプリに許可されていることです。取り消すと、アプリがもう一度許可を求めます。";
+"Què és i el puc esborrar?" = "これは何ですか？削除できますか？";
 "Rarament cal: macOS ja la gestiona sol, i just després pot anar més lent." = "ほとんど必要ありません。macOSが自動で管理しており、直後は遅くなることがあります。";
 "Rastres" = "履歴";
 "Recents" = "最近使った項目";
@@ -409,6 +444,7 @@
 "Treu" = "取り消す";
 "Treu la còpia del Mac. El fitxer continua al núvol." = "Mac上のコピーを削除します。クラウドには残ります。";
 "Tria la carpeta o el disc que vols convertir en galàxia" = "銀河に変えるフォルダまたはディスクを選んでください";
+"Tria primer un fitxer o una carpeta." = "先にファイルかフォルダを選んでください。";
 "Tria què vols treure" = "削除する項目を選択";
 "Tria'n una per treure-la amb tot el que ha anat deixant." = "選んだアプリを、残したファイルごと削除します。";
 "Triat" = "選択済み";

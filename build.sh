@@ -15,6 +15,7 @@ cat > "$A/Contents/Info.plist" <<'P'
 <key>CFBundleIconFile</key><string>AppIcon</string><key>CFBundleDevelopmentRegion</key><string>en</string><key>CFBundleLocalizations</key><array><string>en</string><string>ca</string><string>es</string><string>fr</string><string>de</string><string>ja</string></array><key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/><key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 <key>GCSupportsControllerUserInteraction</key><true/>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 <key>NSAppleEventsUsageDescription</key><string>To list the open tabs of your browsers and close the ones you choose.</string>
 <key>NSDesktopFolderUsageDescription</key><string>To measure your files and show them as stars.</string>
 <key>NSDocumentsFolderUsageDescription</key><string>To measure your files and show them as stars.</string>

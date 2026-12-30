@@ -30,7 +30,7 @@ struct RootUI: View {
             if m.caring { CareRoot(m: m, c: m.care).transition(.opacity) } else { switch m.phase {
             case .welcome: Welcome(m: m).transition(.opacity.combined(with: .scale(scale: 0.98)))
             case .scanning, .building: Progress(m: m).transition(.opacity)
-            case .galaxy: if !m.uiHidden { Hud(m: m).transition(.opacity) }
+            case .galaxy: if !m.uiHidden { Hud(m: m, a: m.ask).transition(.opacity) }
             } }
             if let t = m.toast {
                 VStack { Spacer(); HStack(spacing: 12) { Text(t); if m.toastAccess { Button("Obre Configuració") { AppModel.openPrivacy() }.buttonStyle(.link) } }
@@ -61,18 +61,19 @@ extension Color { init(_ p: SIMD3<Float>) { self.init(red: Double(p.x), green: D
 
 /// Three things only: where you are, what takes up the most space, and what to do with it.
 struct Hud: View {
-    @ObservedObject var m: AppModel
+    @ObservedObject var m: AppModel; @ObservedObject var a: Ask
     var body: some View {
         ZStack(alignment: .topLeading) {
             if !m.flying {
-                Trail(m: m).padding(.top, 38).padding(.leading, 16).padding(.trailing, AppModel.panel + 8).transition(.opacity)
+                Trail(m: m).padding(.top, 38).padding(.leading, 16).padding(.trailing, AppModel.panel + 8 + (a.open ? AskPanel.wide : 0)).transition(.opacity)
                 HStack { Rail(m: m).padding(.leading, 14); Spacer() }.frame(maxHeight: .infinity).padding(.top, 44).transition(.move(edge: .leading).combined(with: .opacity))
                 HStack { Spacer(); Ranking(m: m).frame(width: AppModel.panel - 24).padding(12) }.transition(.move(edge: .trailing).combined(with: .opacity))
+                if a.open { HStack { Spacer(); AskPanel(m: m, a: a).padding(.vertical, 12).padding(.trailing, AppModel.panel - 4) }.transition(.move(edge: .trailing).combined(with: .opacity)) }
             }
             if m.flying, let i = m.inside, !i.list.isEmpty { HStack { Spacer(); Within(m: m, i: i) }.padding(12).id(i.name).transition(.move(edge: .trailing).combined(with: .opacity)) }
             if m.flying, let i = m.inside { VStack(spacing: 3) { Text(i.name).font(.system(size: 17, weight: .semibold)).lineLimit(1).truncationMode(.middle); Text(i.file ? L("\(formatBytes(i.size)) · la galàxia són els seus bytes, del centre a la vora") : i.count == 1 ? L("\(formatBytes(i.size)) · 1 element · surt travessant la paret") : L("\(formatBytes(i.size)) · \(formatCount(i.count)) elements · surt travessant la paret")).font(.system(size: 12.5)).foregroundStyle(.white.opacity(0.75)) }.padding(.horizontal, 20).padding(.vertical, 10).frame(maxWidth: 560).glass(20).padding(.top, 36).frame(maxWidth: .infinity).id(i.name).transition(.opacity) }
-            VStack { Spacer(); ZStack { if m.flying { HStack { LandButton(m: m); Spacer() }; Hint() } else { Legend(m: m) } }.frame(maxWidth: .infinity).padding(.leading, m.flying ? 0 : Rail.wide).padding(.trailing, m.flying ? 0 : AppModel.panel).padding(16) }
-        }.animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.selected).animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.marks.isEmpty).animation(.easeInOut(duration: 0.4), value: m.flying).animation(.easeInOut(duration: 0.5), value: m.inside)
+            VStack { Spacer(); ZStack { if m.flying { HStack { LandButton(m: m); Spacer() }; Hint() } else if !a.open { Legend(m: m) } }.frame(maxWidth: .infinity).padding(.leading, m.flying ? 0 : Rail.wide).padding(.trailing, m.flying ? 0 : AppModel.panel).padding(16) }
+        }.animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.selected).animation(.spring(response: 0.3, dampingFraction: 0.9), value: m.marks.isEmpty).animation(.spring(response: 0.3, dampingFraction: 0.9), value: a.open).animation(.easeInOut(duration: 0.4), value: m.flying).animation(.easeInOut(duration: 0.5), value: m.inside)
     }
 }
 
@@ -189,7 +190,7 @@ struct Card: View {
             Text(t.title(n)).font(.system(size: 12.5, weight: .medium)).lineLimit(2).truncationMode(.middle)
             Owner(tag: t.projects.tag(n)).padding(.vertical, 2)
             Text((t.path(n) as NSString).deletingLastPathComponent).font(.system(size: 11)).foregroundStyle(.white.opacity(0.58)).lineLimit(2).truncationMode(.middle).textSelection(.enabled)
-            HStack(spacing: 6) { OrbButton(icon: "eye.fill", tint: 1, title: L("Mira'l"), size: 38) { m.quickLook() }.spot("look"); OrbButton(icon: "folder.fill", tint: 3, title: "Finder", size: 38) { m.reveal() }; OrbButton(icon: "trash.fill", tint: 5, title: L("Esborra"), size: 38) { m.trash() }.spot("trash") }.padding(.top, 9)
+            HStack(spacing: 6) { OrbButton(icon: "eye.fill", tint: 1, title: L("Mira'l"), size: 38) { m.quickLook() }.spot("look"); OrbButton(icon: "folder.fill", tint: 3, title: "Finder", size: 38) { m.reveal() }; OrbButton(icon: "questionmark.bubble.fill", tint: 2, title: L("Pregunta"), size: 38) { m.askAbout() }.help(L("Pregunta a la IA")).spot("ask"); OrbButton(icon: "trash.fill", tint: 5, title: L("Esborra"), size: 38) { m.trash() }.spot("trash") }.padding(.top, 9)
         }
     }
 }

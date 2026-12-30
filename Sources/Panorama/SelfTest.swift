@@ -137,7 +137,7 @@ import simd
         let rowMenu = await menu("row\(big)"), trailMenu = await menu("trail0"), finder = L("Mostra al Finder"), bin = L("Mou a la Paperera")
         check(rowMenu.contains(finder) && rowMenu.contains(bin) && m.selected == nil, "a row has its menu: \(rowMenu)"); check(trailMenu.contains(finder) && !trailMenu.contains(bin), "so does the trail, without the bin: \(trailMenu)")
         await press("mark\(big)"); check(m.marks == [big] && m.selected == nil, "a tick marks a row without choosing it"); await press("mark-all"); check(m.marks == m.top, "«Tots» ticks the whole list"); snap("marked")
-        let many = await menu("row\(big)"); check(many.count == 3 && many.contains(L("Copia els camins")), "a ticked row has the menu of all of them: \(many)"); await press("mark-all"); check(m.marks.isEmpty, "and lets go of it all")
+        let many = await menu("row\(big)"); check(many.count == 4 && many.contains(L("Pregunta a la IA")) && many.contains(L("Copia els camins")), "a ticked row has the menu of all of them: \(many)"); await press("mark-all"); check(m.marks.isEmpty, "and lets go of it all")
         await press("mark\(big)"); await press("back"); check(m.marks.isEmpty && m.here == 0, "«Enrere» lets go of the ticks first"); await press("mark\(big)")
         await press("tabs", at: 0.75); await wait(0.6); check(m.folders, "tab «Carpetes»"); check(m.marked.isEmpty, "a new list starts with nothing ticked")
         if let f = m.top.first(where: { t.isDir($0) }) { await press("row\(f)"); await wait(0.8); check(m.here != 0, "a folder row opens it"); await press("back"); await wait(0.8); check(m.here == 0, "«Enrere» goes out") }
@@ -207,6 +207,7 @@ import simd
             let v = d.view!, m = d.model; try? FileManager.default.createDirectory(atPath: a[1], withIntermediateDirectories: true)
             
             if a[0] == "care" { await care(); return }
+            if a[0] == "ask" { await askTest(); return }
             if a[0] == "menu" { await menuTest(); return }
             if a[0] == "dive" { await diveTest(); return }
             if a[0] == "flow" { await flow(); return }

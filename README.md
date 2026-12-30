@@ -18,6 +18,7 @@ A native, open-source Mac app. It follows the language of your Mac: Catalan, Spa
 - **Flight.** Fly over it as a swan and enter any bubble. Inside a folder, its files float around you; inside a file, there is a galaxy made of its bytes, with a preview.
 - **Clean-up.** Caches, logs, Xcode, developer junk and AI models, trash cans, Mail attachments, installers, app leftovers, languages, Intel code and iPhone backups.
 - **Files.** Duplicates compared byte by byte, similar photos, large and forgotten files, downloads and local copies of cloud files.
+- **Ask AI.** Tick some files and ask what they are and whether you can delete them. Claude or Codex answers with the account you already have on your Mac; you can also choose Gemini, or Ollama, which runs on the Mac itself. It only gives advice: it cannot open or delete anything.
 - **Apps.** Uninstall them with everything they left behind, and look for updates.
 - **Startup items, privacy, browser tabs, mail, maintenance and the state of your Mac.**
 
@@ -40,7 +41,7 @@ The clean-up has been tested on test folders. Cleaning real files, tasks that ne
 
 ## Privacy
 
-Nothing leaves your Mac except what you ask for: "Check for updates" asks the App Store and the websites of your apps, and "Mail" talks directly to your mail server. Your mail password is not saved. Besides that, once a day it asks GitHub whether there is a new version, without sending anything about you, and you can turn that off in its menu.
+Nothing leaves your Mac except what you ask for: "Check for updates" asks the App Store and the websites of your apps, and "Mail" talks directly to your mail server. Your mail password is not saved. "Ask AI" sends your question to the AI you choose, with the names, paths, sizes, dates and origin of the ticked files and of the largest things inside them. It sends what is written in a file only if you press "Let it read", leaving out key files and covering what looks like a password. With Ollama nothing leaves your Mac. Besides that, once a day it asks GitHub whether there is a new version, without sending anything about you, and you can turn that off in its menu.
 
 ## Install
 
@@ -62,6 +63,10 @@ Then drag `dist/Panorama.app` to Applications.
 
 ```bash
 dist/Panorama.app/Contents/MacOS/Panorama --care-report    # what the clean-up would find, touching nothing
+```
+
+```bash
+dist/Panorama.app/Contents/MacOS/Panorama --ask-check "$(mktemp -d)"    # checks the assistant with pretend programs
 ```
 
 The texts live in `Sources/*/Resources/<language>.lproj`. `python3 tools/strings.py` checks that no translation is missing.

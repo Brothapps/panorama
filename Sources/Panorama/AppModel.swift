@@ -9,6 +9,7 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     @Published var phase = Phase.welcome
     /// The cleaning screens, over the map. The map stops drawing meanwhile.
     let care = Care()
+    private(set) lazy var ask = Ask(care.place)
     @Published var caring = false { didSet { if caring != oldValue { view?.pause(caring); view?.window?.makeFirstResponder(caring ? nil : view); care.seen = caring; if !caring { care.watch(false, "page") } else { care.enter(care.page) } } } }
     @Published var history: [HistoryItem] = []
     @Published var scanPath = ""
@@ -82,7 +83,7 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
     private var scan: OpaquePointer?, scanRoot = "", timer: Timer?, searchTask: Task<Void, Never>?
 
     /// Self-tests keep their history and their maps apart from the user's.
-    nonisolated static let testing = CommandLine.arguments.contains("--selftest")
+    nonisolated static let testing = CommandLine.arguments.contains("--selftest") || CommandLine.arguments.contains("--ask-check")
     static let store: UserDefaults = testing ? UserDefaults(suiteName: "app.panorama.selftest") ?? .standard : .standard
 
     init() {
@@ -276,8 +277,9 @@ struct HistoryItem: Codable, Identifiable, Equatable { var path: String; var dat
         let a = NSAlert(); a.messageText = L("Vols obrir \(formatCount(k)) finestres del Finder?"); a.informativeText = L("Els elements triats són en carpetes diferents."); a.addButton(withTitle: L("Obre-les")); a.addButton(withTitle: L("Cancel·la"))
         ask(a, w) { r in if r == .alertFirstButtonReturn { NSWorkspace.shared.activateFileViewerSelecting(l) } }
     }
-    func trashMarked() {
-        guard !binning, let t = tree, let w = view?.window else { return }; let l = marks; if l.count == 1 { trash(l[0]); return }; if l.isEmpty { return }
+    /// Those ticked, or the ones given.
+    func trashMarked(_ these: [Int]? = nil) {
+        guard !binning, let t = tree, let w = view?.window else { return }; let l = these ?? marks; if l.count == 1 { trash(l[0]); return }; if l.isEmpty { return }
         // Never a system folder, nor the one being shown or one that holds it
         let free = l.filter { $0 != 0 && !t.contains($0, here) && !Self.isProtected(t.path($0)) }, held = l.count - free.count
         let go = Self.outer(free, t).map { (n: $0, path: t.path($0)) }.filter { FileManager.default.fileExists(atPath: $0.path) }.sorted { t.size[$0.n] > t.size[$1.n] }
